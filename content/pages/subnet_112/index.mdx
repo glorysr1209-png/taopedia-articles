@@ -73,10 +73,6 @@ competition is over the solver logic that makes the outcome better, valid, and r
 why the article treats Minotaur as an intent-execution subnet rather than simply another liquidity
 venue.
 
-References:
-[Minotaur README](https://raw.githubusercontent.com/subnet112/minotaur_subnet/main/README.md),
-[Minotaur website](https://minotaursubnet.com)
-
 ## Verification Context
 
 Minotaur's validator side exists because an intent solver has to be checked before its plan can be
@@ -113,21 +109,6 @@ repository. Live SN112 subnet data is available on [TaoStats](https://taostats.i
 mechanism context in this article is tied to the project site and public README rather than to live
 identity fields alone.
 
-## Relationship to Yuma Consensus
-
-Subnet 112 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert
-the solver-performance weight vectors that validators submit into the emission shares distributed to
-miners and validators within the subnet each tempo. The
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) documentation describes how
-validator weight submissions are aggregated into consensus weights for each miner registered on the
-subnet.
-
-In Minotaur's context, validators simulate swap intent execution plans, score miners on how well
-their solver engines satisfy intent constraints, and translate those results into weight vectors for
-the subnet. The [Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes
-how those consensus weights determine each participant's share of the subnet's accumulated emission
-each tempo.
-
 ## Development Stage Context
 
 The
@@ -152,6 +133,41 @@ applies on the production network.
 The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. An intent execution result or emission outcome from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Quotes Are Not Verified Execution Plans
+
+The same README frames app intents as outcomes plus scoring rules, with validators simulating
+proposed plans to confirm they satisfy constraints. A displayed swap quote or route suggestion does
+not substitute for a validated execution plan that passed the subnet's checking process.
+
+## Champion Solvers, Not One-Off Routes
+
+The README's champion language describes miners competing over the best current solving engine
+rather than isolated route suggestions that disappear after one request. Validator weights follow
+simulated, constraint-satisfying execution quality rather than miner-claimed route quality alone.
+
+Validator weights still flow through Yuma Consensus to determine emissions each tempo
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+## Distinction from Yuma Consensus
+
+Minotaur on netuid 112 runs a swap intent-solving and DEX aggregation subnet where miners compete to
+fill token-swap requests on the best terms and validators simulate and score the result. That subnet
+scoring produces the validator weights Yuma Consensus later aggregates into emission shares each
+tempo; it does not replace Yuma's role in turning submitted weights into miner and validator
+emissions
+([Minotaur README source](https://raw.githubusercontent.com/subnet112/minotaur_subnet/main/README.md),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+## Reader Boundary
+
+Subnet 112 Minotaur should not be read as a single decentralized exchange frontend or as proof that
+an unaudited route quote earns weight. The
+[Minotaur README](https://raw.githubusercontent.com/subnet112/minotaur_subnet/main/README.md)
+describes a distributed intent-execution platform where miners compete over solving engines and
+validators verify plans before they become reward evidence.
 
 ## Further Reading
 

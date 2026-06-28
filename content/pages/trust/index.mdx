@@ -24,116 +24,127 @@ support remains after validator weights are clipped by consensus
 [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
 The term belongs to Yuma Consensus vocabulary because it is read after validator weight signals have
-been filtered and aggregated. It is not a standalone miner reputation label.
-
-In plain language, trust answers: how much validator support did this miner retain after consensus
-clipping removed outlier weight signals? A miner with high trust received broad support that
-survived the consensus filtering step, not just a few validators rating it highly
+been filtered and aggregated. It is not a standalone miner reputation label
 ([Glossary: Trust](https://docs.learnbittensor.org/resources/glossary#trust)).
 
-For a reader, trust differs from raw validator weight totals. Raw weight totals count all support
-before filtering; trust reflects the miner-side support that consensus considers reliable after
-comparing validator signals across the set
+## What It Represents
+
+Trust answers how much validator support a miner retained after consensus clipping removed outlier
+weight signals. Raw validator weight totals count support before filtering; trust reflects the
+miner-side support consensus considers reliable after comparing validator signals across the set
 ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-Trust therefore sits after validator weights and consensus score. Validator weights provide input,
-consensus score supports clipping, and trust describes the miner-side support left after that
-filtering step
-([Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights),
-[Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score)).
+On netuid 1, trust examples illustrate one subnet's clipping outcome. They should not be read as
+representing production behavior on another network
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
 
-## Consensus Clipping
+## Distinction from Rank
 
-Validators set weight signals after evaluating miner work. Consensus filtering can reduce outlier
-support before the final miner-side result is read
-([Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score),
-[Glossary: Trust](https://docs.learnbittensor.org/resources/glossary#trust)).
-
-Trust describes the miner-side effect of that filtering. It is therefore about consensus-adjusted
-support, not a separate label outside the consensus process.
-
-Trust describes what remains of miner-side support after consensus filtering. Validator weights name
-the original input signals, and emissions describe later reward flow
-([Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score),
-[Glossary: Trust](https://docs.learnbittensor.org/resources/glossary#trust),
-[Emission](https://docs.learnbittensor.org/learn/emissions)).
-
-## Rank and Pre-Rank
-
-Rank and trust are connected but not identical. Rank names the consensus-adjusted miner result,
-while trust describes how much support is preserved between pre-rank and final rank
+Rank is the miner-side aggregate standing after Yuma Consensus filters and combines validator
+weights. Trust is the ratio of final rank to pre-rank that shows how much support survived clipping
 ([Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank),
-[Glossary: Trust](https://docs.learnbittensor.org/resources/glossary#trust)).
-
-Rank says where the miner lands after aggregation. Trust says how much clipping changed the
-pre-rank-to-rank relationship.
-
-That relationship keeps the result and the comparison separate. Rank is the adjusted miner-side
-outcome, while trust describes the preservation of support between the pre-clipping signal and final
-rank ([Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank),
+[Glossary: Trust](https://docs.learnbittensor.org/resources/glossary#trust),
 [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-That makes trust a comparison term inside the Yuma process. It is meaningful because pre-rank and
-rank can differ after clipping.
+- **Rank** — miner-side standing after aggregation.
+- **Trust** — ratio showing how much pre-rank support survived filtering.
 
-## Validator Trust
+## Distinction from Consensus Score
 
-Trust is read from the evaluated miner's side of the process. Validator trust is read from the
-validator side, describing validator influence after clipping
+Consensus score is the stake-weighted benchmark used to clip outlier validator weights. Trust is
+read after that benchmark has shaped miner-side support on the selected subnet
+([Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score),
+[Glossary: Trust](https://docs.learnbittensor.org/resources/glossary#trust),
+[Yuma Consensus: Clipping](https://docs.learnbittensor.org/learn/yuma-consensus#clipping)).
+
+- **Consensus score** — stake-weighted agreement benchmark for clipping.
+- **Trust** — miner-side support preservation after that benchmark applies.
+
+## Distinction from Validator Trust
+
+Validator trust measures validator-side clipped influence across neurons. Trust measures miner-side
+support preservation between pre-rank and final rank
 ([Glossary: Validator Trust](https://docs.learnbittensor.org/resources/glossary#validator-trust),
 [Glossary: Trust](https://docs.learnbittensor.org/resources/glossary#trust)).
 
-Keeping the two terms separate avoids treating trust as a universal quality score for every role in
-a subnet.
+- **Validator trust** — validator-side clipped influence measure.
+- **Trust** — miner-side support preservation through clipping.
 
-The distinction is role direction. Trust concerns support for an evaluated miner. Validator trust
-concerns validator-side influence reflected by clipped weights
-([Glossary: Validator Trust](https://docs.learnbittensor.org/resources/glossary#validator-trust),
-[Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights)).
+## Distinction from Weight Vector
 
-## Weights and Scores
+A weight vector is one validator's submitted evaluation signals. Trust is interpreted after the full
+validator set is filtered and aggregated into miner-side outcomes
+([Glossary: Weight Vector](https://docs.learnbittensor.org/resources/glossary#weight-vector),
+[Glossary: Trust](https://docs.learnbittensor.org/resources/glossary#trust)).
 
-Validator weights are the input signals, and consensus score is the benchmark used to clip outlier
-weights. Trust is read after those filtering steps affect miner-side support
-([Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights),
-[Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score)).
+- **Weight vector** — one validator's input signal before aggregation.
+- **Trust** — miner-side clipping impact after those signals are processed.
 
-This makes trust downstream of weight input language. A validator weight can contribute to the
-process, but trust describes the miner-side relationship after consensus filtering.
+## Distinction from Weight Matrix
 
-Weight matrix terminology is also earlier than trust. The matrix collects validator weight vectors,
-while trust is interpreted after the Yuma process has filtered and aggregated those signals
+A weight matrix stacks validator weight vectors into the grouped input Yuma Consensus processes.
+Trust is read after that grouped input is clipped and aggregated into miner-side rank outcomes on
+the selected subnet
 ([Glossary: Weight Matrix](https://docs.learnbittensor.org/resources/glossary#weight-matrix),
-[Glossary: Trust](https://docs.learnbittensor.org/resources/glossary#trust)).
+[Glossary: Trust](https://docs.learnbittensor.org/resources/glossary#trust),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-This order keeps input and result terms separate. Weights and matrices describe submitted evaluation
-material; trust describes a miner-side result after filtering.
+- **Weight matrix** — assembled validator input entering consensus.
+- **Trust** — how much miner-side support survived clipping after processing.
 
-## Same-Subnet Comparison
+## Distinction from Incentives
 
-Trust comparisons are most meaningful when the compared values come from the same subnet consensus
-setting. Yuma Consensus operates over validator weights inside a subnet, so miner-side trust values
-are clearest when read against the process that produced them
+Incentives name miner-side emission outcomes credited after rank is normalized. Trust names the
+pre-rank to final-rank ratio that shows clipping impact inside the same pass
+([Glossary: Incentives](https://docs.learnbittensor.org/resources/glossary#incentives),
+[Glossary: Trust](https://docs.learnbittensor.org/resources/glossary#trust),
+[Yuma Consensus: Miner emissions](https://docs.learnbittensor.org/learn/yuma-consensus#miner-emissions)).
+
+- **Trust** — support preservation through clipping in the same pass.
+- **Incentives** — credited miner emission outcomes after normalization.
+
+## Distinction from Weight Copying
+
+Weight copying concerns whether a validator derived its submission from independent miner evaluation
+or from another validator's visible scores. Trust is a miner-side ratio read after Yuma Consensus
+clips and aggregates validator weights into rank
+([Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor),
+[Glossary: Trust](https://docs.learnbittensor.org/resources/glossary#trust),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+- **Weight copying** — reuse of another validator's published scores.
+- **Trust** — miner-side measure of how much pre-rank support survived clipping.
+
+## Distinction from Yuma Consensus
+
+Trust is the miner-side ratio of final rank to pre-rank after Yuma clips validator weights. That
+clipping-outcome metric is separate from the tempo pass that reads the weight matrix and credits
+emission shares ([Glossary: Trust](https://docs.learnbittensor.org/resources/glossary#trust),
+[Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank)).
+
+Yuma Consensus aggregates submitted weights, applies clipping and bonding, and credits miner
+incentives and validator dividends when the epoch boundary arrives
 ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
-[Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score)).
+[Emission: Distribution](https://docs.learnbittensor.org/learn/emissions#distribution)).
 
-Across different subnets, the task, validator set, incentive mechanism, and weight pattern can
-differ. Trust keeps the same definition, but the surrounding consensus setting can change what a
-particular value is telling the reader.
+Validator trust measures alignment with consensus after clipping on the validator side. Trust names
+how much miner pre-rank support survived that same clipping pass
+([Glossary: Validator Trust](https://docs.learnbittensor.org/resources/glossary#validator-trust),
+[Yuma Consensus: Clipping](https://docs.learnbittensor.org/learn/yuma-consensus#clipping)).
 
-A trust value is most informative when the subnet task, validator set, and consensus process remain
-part of the comparison ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
-[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
+Weight copying and self-weighting describe risky submission patterns validators may use before
+aggregation. Trust measures whether miner pre-rank support still appears in credited outcomes once
+those patterns pass through clipping
+([Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor),
+[Glossary: Self-Weighting](https://docs.learnbittensor.org/resources/glossary#self-weighting)).
 
-## Incentive Role
+Readers should keep miner-side trust vocabulary and full settlement vocabulary separate. Trust
+reports clipping impact on one participant; Yuma names the complete pass that applies the consensus
+score benchmark and credits incentives on the relevant netuid
+([Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score)).
 
-Trust belongs near emissions vocabulary because miner-side support, rank, and clipping all feed into
-the broader Yuma Consensus path for incentives
-([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
-[Emission](https://docs.learnbittensor.org/learn/emissions)).
-
-Trust explains a consensus relationship between pre-rank and rank, while emissions describe the
-broader reward-flow setting.
+- **Trust** — miner-side support preserved through Yuma clipping.
+- **Yuma Consensus** — tempo step that turns submitted weights into emission shares.
 
 ## Reader Boundary
 
@@ -141,57 +152,9 @@ Trust is a miner-side consensus metric after clipping. It is not rank itself, va
 reward guarantee ([Glossary: Trust](https://docs.learnbittensor.org/resources/glossary#trust),
 [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-Specific trust values belong to the subnet, network, and consensus run that produced them.
-
-## Consensus Score Sets the Clipping Benchmark
-
-The [Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score)
-names the stake-weighted benchmark Yuma Consensus uses when validator weights are combined into
-final rank results. [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) describes
-weights that exceed that benchmark as candidates for clipping before aggregation continues.
-
-Trust is read after that filtering step on the miner side. Consensus score names the agreement
-benchmark; trust describes how much miner-side support remains once outlier validator signals have
-been reduced ([Glossary: Trust](https://docs.learnbittensor.org/resources/glossary#trust)).
-
-## Trust Compares Pre-Rank Support to Final Rank
-
-The [Glossary: Trust](https://docs.learnbittensor.org/resources/glossary#trust) describes trust as a
-measure of how much miner-side support remains after consensus clipping, comparing support before
-and after the final rank result is produced. A miner can receive strong raw validator weights yet
-see trust fall if many of those signals were treated as outliers relative to the consensus
-benchmark.
-
-That comparison keeps trust distinct from rank itself. Rank names where the miner lands after
-aggregation; trust names how much support survived the clipping step that shaped that result
-([Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank)).
-
-## Validator Trust Reads the Validator Side Instead
-
-[Validator trust](https://docs.learnbittensor.org/resources/glossary#validator-trust) measures how
-consistently a validator's weights align with consensus over time on the validator side of the
-process. Trust instead stays on the evaluated miner's side and describes retained support after
-clipping.
-
-The two terms share one Yuma pass but point in different directions. Validator trust concerns
-validator-side influence after filtering; trust concerns miner-side support preservation after the
-same filtering step ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
-
-## Network Examples
-
-Trust examples from one environment are not evidence for another
-([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
-
 ## Further Reading
 
 - [Glossary: Trust](https://docs.learnbittensor.org/resources/glossary#trust)
 - [Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank)
-- [Glossary: Validator Trust](https://docs.learnbittensor.org/resources/glossary#validator-trust)
-- [Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights)
-- [Glossary: Weight Matrix](https://docs.learnbittensor.org/resources/glossary#weight-matrix)
-- [Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score)
 - [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
 - [Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)
-- [Emission](https://docs.learnbittensor.org/learn/emissions)
-- [Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)
-- [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)

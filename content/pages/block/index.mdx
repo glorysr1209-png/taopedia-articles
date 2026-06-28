@@ -31,7 +31,121 @@ storage can then supply runtime-record and state context around that included ac
 ([Subtensor Events](https://docs.learnbittensor.org/subtensor-api/events),
 [Subtensor Storage](https://docs.learnbittensor.org/subtensor-api/storage)).
 
-## Chain Unit Context
+## Development Stage Context
+
+The
+[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction#subnet-development)
+describes subnet development as moving from localnet to testnet and then mainnet. Block examples on
+a subnet such as netuid 1 need that context because chain history, inclusion records, and metagraph
+snapshots belong to the network where they were observed
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
+
+In localnet, block examples are isolated development records. Local block cadence and metagraph
+snapshots for netuid 1 reflect local chain configuration rather than production Subtensor history.
+
+On testnet, block inclusion and metagraph snapshots can be observed in a shared non-production
+network. Testnet block heights and tempo readings for netuid 1 are separate from mainnet chain state
+([The Subnet Metagraph](https://docs.learnbittensor.org/subnets/metagraph)).
+
+On mainnet, block interpretation concerns production Subtensor records on the active network,
+including subnet timing and weight-setting history on live subnets such as netuid 1.
+
+A block example from one environment should not be treated as proof about another environment. They
+use the same block concept, but not the same chain history.
+
+## Distinction from Tempo
+
+A block is one chain record. Tempo counts how many blocks pass before the next subnet emission step
+([Glossary: Block](https://docs.learnbittensor.org/resources/glossary#block),
+[Glossary: Tempo](https://docs.learnbittensor.org/resources/glossary#tempo),
+[The Subnet Metagraph](https://docs.learnbittensor.org/subnets/metagraph)).
+
+- **Block** — one ordered unit of chain history.
+- **Tempo** — the block interval between subnet emission steps.
+
+## Distinction from Epoch
+
+Epoch names longer subnet timing windows that group many blocks. A block height still marks where an
+included extrinsic sits inside that wider cadence
+([Glossary: Epoch](https://docs.learnbittensor.org/resources/glossary#epoch),
+[Glossary: Block](https://docs.learnbittensor.org/resources/glossary#block)).
+
+Use block when locating one inclusion point; use epoch when naming the wider consensus window.
+
+## Distinction from Extrinsics
+
+An extrinsic is a submitted runtime action. A block is the container that records which extrinsics
+were included at one height
+([Subtensor extrinsics](https://docs.learnbittensor.org/subtensor-api/extrinsics),
+[Glossary: Block](https://docs.learnbittensor.org/resources/glossary#block)).
+
+Extrinsic vocabulary names the action; block vocabulary names the inclusion record.
+
+Readers use block height when they need to locate when an extrinsic became chain history.
+
+## Distinction from Mempool
+
+The mempool holds pending transactions before inclusion. A block names the point where accepted
+transactions become chain history
+([Glossary: Mempool](https://docs.learnbittensor.org/resources/glossary#mempool),
+[Glossary: Block](https://docs.learnbittensor.org/resources/glossary#block)).
+
+Pending and included are different stages: mempool first, block after inclusion.
+
+A pending extrinsic is not yet chain history; a block record is.
+
+## Distinction from Coinbase
+
+Coinbase is the per-block emission process inside block production. Block vocabulary names the chain
+record itself, not the emission step within it
+([Coinbase documentation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase),
+[Glossary: Block](https://docs.learnbittensor.org/resources/glossary#block)).
+
+- **Block** — one ordered unit of chain history.
+- **Coinbase** — per-block emission process inside production.
+
+Record vocabulary locates chain history; coinbase vocabulary names emission inside that cadence
+([Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+## Distinction from Bittensor Logging Levels
+
+A logging level and a block answer different questions about the same run: how software classified a
+message versus what the chain recorded as finalized state. A logging level marks severity in local
+diagnostic output, while a block is the on-chain record that confirms included extrinsics and
+finalized outcomes, so styled terminal output alone does not prove a chain result
+([Logging](https://docs.learnbittensor.org/concepts/bt-logging-levels),
+[Glossary: Block](https://docs.learnbittensor.org/resources/glossary#block),
+[Subtensor Error Codes](https://docs.learnbittensor.org/errors)).
+
+- **Bittensor logging levels** — local severity labels that help readers scan diagnostic messages.
+- **Block** — the confirmed on-chain record that shows what Subtensor finalized at a given height.
+
+## Distinction from Yuma Consensus
+
+A block is one unit of chain progression on Subtensor. Yuma Consensus settles incentives from
+eligible validator weights at a tempo boundary
+([Glossary: Block](https://docs.learnbittensor.org/resources/glossary#block),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+- **Block** — one chain record and inclusion point.
+- **Yuma Consensus** — epoch settlement from validator weights into emission shares.
+
+Block height locates one moment; Yuma vocabulary names subnet settlement at the tempo boundary
+([Glossary: Tempo](https://docs.learnbittensor.org/resources/glossary#tempo)).
+
+## Distinction from Fast Blocks
+
+Fast blocks and a block name a timing configuration and the unit it schedules. A block is the chain
+unit in which transactions are included and chain state advances, while fast blocks are a
+local-development mode that produces those blocks at an accelerated 250 millisecond interval, so
+fast blocks change how often blocks are produced on a local chain rather than what a block is
+([Glossary: Block](https://docs.learnbittensor.org/resources/glossary#block),
+[Glossary: Fast blocks](https://docs.learnbittensor.org/resources/glossary#fast-blocks)).
+
+- **Block** — the chain unit in which transactions are included and state advances.
+- **Fast blocks** — the local mode that produces blocks at an accelerated 250 ms interval.
+
+## Distinction from Block
 
 Blocks give chain activity an ordered record. In Bittensor, the block concept belongs to Subtensor,
 the layer 1 blockchain and system of record for transactions and rankings
@@ -46,90 +160,10 @@ transactions inside the block remain separate runtime actions with their own mea
 ([Glossary: Block](https://docs.learnbittensor.org/resources/glossary#block),
 [Subtensor extrinsics](https://docs.learnbittensor.org/subtensor-api/extrinsics)).
 
-## Block Hash Boundary
-
-A block hash identifies the block as an ordered chain-history unit; it is not the same thing as the
-runtime action inside that block. The block glossary places the hash on the block itself, while
-extrinsic documentation describes the submitted calls that can be included within block history.
-
-For readers, that means a block hash is useful for locating the chain context around activity. The
-meaning of the included transaction or call still comes from the relevant extrinsic, event, storage,
-or mechanism reference.
-
-References: [Glossary: Block](https://docs.learnbittensor.org/resources/glossary#block),
-[Subtensor extrinsics](https://docs.learnbittensor.org/subtensor-api/extrinsics)
-
-## Timing Context
-
-Bittensor documentation presents ordinary public-network block processing around a twelve-second
-cadence, while local development context can use different local timing modes
-([Glossary: Block](https://docs.learnbittensor.org/resources/glossary#block),
-[Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
-[Glossary: Fast blocks](https://docs.learnbittensor.org/resources/glossary#fast-blocks)).
-
-That timing context should be read with the network environment attached. Mainnet, testnet, and
-localnet examples are not interchangeable just because they all use block vocabulary.
-
-## Mempool Boundary
-
-The mempool is the pending-transaction holding area before block inclusion. A block is the ordered
-unit that includes accepted transactions
-([Glossary: Mempool](https://docs.learnbittensor.org/resources/glossary#mempool),
-[Glossary: Block](https://docs.learnbittensor.org/resources/glossary#block)).
-
-This distinction is the most useful way to read the pair: mempool means waiting before inclusion;
-block means recorded after inclusion.
-
-That is why mempool visibility and block evidence support different safety questions. Mempool
-visibility concerns exposed pending details; a block confirms that accepted transactions were
-included in chain history ([MEV Shield](https://docs.learnbittensor.org/concepts/mev-shield/),
-[Glossary: Block](https://docs.learnbittensor.org/resources/glossary#block)).
-
-## Extrinsic Boundary
-
-Extrinsics are runtime actions. Blocks are the chain data units that can include and order accepted
-extrinsics ([Subtensor extrinsics](https://docs.learnbittensor.org/subtensor-api/extrinsics),
-[Glossary: Block](https://docs.learnbittensor.org/resources/glossary#block)).
-
-Extrinsic names the action surface, while block names the ordered record that can contain accepted
-actions.
-
-## Fee Boundary
-
-Transaction fees belong to state-changing actions that the chain processes. Blocks are where
-accepted transaction records are ordered, so fee-bearing actions and block inclusion are adjacent
-concepts rather than synonyms
-([Transaction Fees in Bittensor](https://docs.learnbittensor.org/learn/fees),
-[Glossary: Block](https://docs.learnbittensor.org/resources/glossary#block)).
-
-The block itself names the chain unit. Fee rules describe cost accounting for state-changing
-actions.
-
-## Storage and Event Boundary
-
-Storage entries and events are related chain-observation surfaces, but they do not mean the same
-thing as a block. Storage describes recorded state, while events describe emitted runtime records
-([Subtensor Storage](https://docs.learnbittensor.org/subtensor-api/storage),
-[Subtensor Events](https://docs.learnbittensor.org/subtensor-api/events)).
-
-A block can provide the ordered context in which chain activity is recorded. Storage and events help
-interpret what the chain contains or emitted around that context.
-
-For a concrete included transaction, the surrounding references each add a different kind of detail.
-The extrinsic reference names the runtime action, fee documentation explains cost components for
-state-changing actions, events name runtime records, and storage exposes readable state surfaces
+A block hash is therefore useful for locating the chain context around activity, but the meaning of
+an included transaction or call still comes from the relevant extrinsic, event, or storage reference
 ([Subtensor extrinsics](https://docs.learnbittensor.org/subtensor-api/extrinsics),
-[Transaction Fees in Bittensor](https://docs.learnbittensor.org/learn/fees),
-[Subtensor Events](https://docs.learnbittensor.org/subtensor-api/events),
-[Subtensor Storage](https://docs.learnbittensor.org/subtensor-api/storage)).
-
-## Network Boundary
-
-Bittensor network vocabulary separates mainnet, testnet, and localnet contexts
-([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
-
-A block example from one environment should not be treated as proof about another environment. They
-use the same block concept, but not the same chain history.
+[Subtensor Events](https://docs.learnbittensor.org/subtensor-api/events)).
 
 ## Reader Boundary
 
@@ -140,36 +174,6 @@ contains transactions and has a block hash
 
 Mempool, extrinsic, fee, storage, event, and network references remain useful because they explain
 nearby questions that the block term alone does not answer.
-
-## Metagraph Snapshots Anchor to One Block Height
-
-The [Subnet Metagraph](https://docs.learnbittensor.org/subnets/metagraph) documentation describes
-the metagraph as subnet state at a particular block height and lists a `block` field for the height
-when the snapshot was retrieved. On a subnet such as netuid 1, that number ties incentive fields to
-one point in chain history rather than to a timeless summary.
-
-Block vocabulary therefore locates subnet snapshots in time. A metagraph reading should keep both
-the selected netuid and the block height attached when neuron fields are interpreted.
-
-## Registration Records Include Block Heights
-
-The metagraph reference includes `block_at_registration` as registration blocks for each neuron,
-used for [immunity period](https://docs.learnbittensor.org/resources/glossary#immunity-period)
-calculations. A [block](https://docs.learnbittensor.org/resources/glossary#block) number therefore
-marks when a participant entered a subnet, not only when a snapshot was taken.
-
-That timing field connects block units to participant lifecycle vocabulary. Registration block
-heights belong to chain history, while pending mempool activity still waits before inclusion.
-
-## Tempo Counts Blocks Between Emission Steps
-
-The [Glossary: Tempo](https://docs.learnbittensor.org/resources/glossary#tempo) defines tempo as the
-subnet-specific block interval over which Yuma Consensus calculates emissions from the latest
-available ranking weight matrix. Metagraph metadata also exposes tempo and blocks-since-last-step
-fields tied to subnet update rhythm.
-
-Block numbers therefore mark both inclusion history and subnet timing boundaries. A tempo interval
-is measured in blocks, while each included transaction still lands inside one ordered block record.
 
 ## Further Reading
 

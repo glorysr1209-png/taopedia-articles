@@ -28,166 +28,116 @@ weight inside a subnet
 The term is part of stake-weight vocabulary. It is not a separate token, staking role, or validator
 score by itself.
 
-## Stake-Weight Role
+## What It Represents
 
-Stake weight is the computed value used for validator consensus power and emissions. TAO weight
-explains the relative role of the TAO-stake component inside that value
+TAO weight is a protocol-level parameter that governs how TAO stake counts relative to alpha stake
+when stake weight is formed. Stake weight combines alpha stake, TAO stake, and TAO weight; that
+merged value scales validator influence in Yuma Consensus aggregation and validator permit ranking
 ([Glossary: Stake Weight](https://docs.learnbittensor.org/resources/glossary#stake-weight),
-[Glossary: TAO Weight](https://docs.learnbittensor.org/resources/glossary#tao-weight)).
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Glossary: Validator Permit](https://docs.learnbittensor.org/resources/glossary#validator-permit)).
 
-This keeps the concept narrow. TAO weight helps interpret stake weight before stake-derived
-influence is read inside subnet consensus.
+TAO-weight examples from one network environment should not be read as representing production
+stake-weight conditions on another
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
 
-Stake weight combines stake components into validator influence. TAO weight only describes the
-relative weighting of the TAO component in that calculation.
+## Distinction from Stake Weight
 
-## TAO Stake and Alpha Stake
-
-The term exists because validator influence in a subnet can involve both TAO stake and alpha stake.
-TAO weight describes how the TAO side is weighted relative to the alpha side
+TAO weight names the relative role of TAO stake when stake weight is formed. Stake weight is the
+computed influence value that combines alpha stake, TAO stake, and TAO weight inside a subnet
 ([Glossary: TAO Weight](https://docs.learnbittensor.org/resources/glossary#tao-weight),
-[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+[Glossary: Stake Weight](https://docs.learnbittensor.org/resources/glossary#stake-weight)).
 
-That boundary matters because TAO stake and alpha stake are related inputs, not interchangeable
-ones. TAO weight is the relative-weighting term between them.
+- **TAO weight** — the protocol parameter that weights the TAO-stake component.
+- **Stake weight** — the merged influence measure used in subnet consensus context.
 
-Alpha stake belongs to the subnet-specific token side of Dynamic TAO, while TAO stake belongs to the
-network asset side. TAO weight describes how the TAO side contributes when those inputs are read for
-stake weight.
+## Distinction from Validator Weights
 
-## Subnet Consensus Context
-
-TAO weight matters because validator influence is used inside subnet consensus. Validators evaluate
-miner work according to subnet rules, and Yuma Consensus aggregates weighted signals into subnet
-outcomes ([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+TAO weight helps determine stake-derived influence. Validator weights express a validator's miner
+evaluations inside Yuma Consensus
+([Glossary: TAO Weight](https://docs.learnbittensor.org/resources/glossary#tao-weight),
+[Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#weight-vector),
 [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-Within that setting, TAO weight helps explain how TAO stake contributes to a validator's influence.
-It is not a standalone description of what miners do or how validators judge work quality.
+- **TAO weight** — how TAO stake counts when forming stake weight.
+- **Validator weights** — the validator's submitted miner evaluations.
 
-The consensus context also keeps TAO weight separate from a general asset-amount statement. The term
-is about stake-derived influence inside subnet consensus.
+## Distinction from Root Proportion
 
-## Root-Proportion Boundary
-
-TAO weight and root proportion both involve TAO stake, but they answer different questions. TAO
-weight is the relative-influence parameter for TAO stake, while root proportion is a subnet-level
-dividend-context measure
+TAO weight is the relative-influence parameter for TAO stake when stake weight is formed. Root
+proportion is a subnet-level dividend-context measure of how much of a subnet's dividend split is
+attributed to TAO staked through Root
 ([Glossary: TAO Weight](https://docs.learnbittensor.org/resources/glossary#tao-weight),
 [Glossary: Root Proportion](https://docs.learnbittensor.org/resources/glossary#root-proportion)).
 
-They should not be treated as interchangeable values. TAO weight is used when stake weight is read
-as validator influence; root proportion belongs to a different subnet-level dividend context.
+- **TAO weight** — protocol parameter weighting the TAO-stake component in stake weight.
+- **Root proportion** — subnet-level split reading for root-routed TAO dividends.
 
-This boundary keeps component weighting separate from dividend-context vocabulary. The two terms can
-appear near each other, but they do not name the same calculation.
+## Distinction from Relative Stake Weight
 
-## Relative-Stake-Weight Boundary
+TAO weight governs how TAO stake counts when stake weight is formed. Relative stake weight expresses
+one validator's stake weight as a proportion of the validator set on the same subnet
+([Glossary: TAO Weight](https://docs.learnbittensor.org/resources/glossary#tao-weight),
+[Glossary: Relative Stake Weight](https://docs.learnbittensor.org/resources/glossary#relative-stake-weight)).
 
-TAO weight also differs from relative stake weight. TAO weight helps form the stake-weight value,
-while relative stake weight describes validator influence as a proportional measure inside a
-subnet's validator set
-([Glossary: Relative Stake Weight](https://docs.learnbittensor.org/resources/glossary#relative-stake-weight),
+- **TAO weight** — parameter weighting the TAO-stake component in stake weight.
+- **Relative stake weight** — proportional share of merged stake weight within the validator set.
+
+## Distinction from Root Claims
+
+Root claims handle the alpha dividends earned through Root Subnet staking. TAO weight is the global
+multiplier that sets how much root (TAO) stake counts relative to a subnet's alpha stake when stake
+weight is computed
+([Root Claims](https://docs.learnbittensor.org/staking-and-delegation/root-claims),
 [Glossary: TAO Weight](https://docs.learnbittensor.org/resources/glossary#tao-weight)).
 
-This boundary keeps component weighting separate from proportional influence. TAO weight belongs to
-stake-weight interpretation; relative stake weight belongs to subnet-local comparison.
+- **Root claims** — the handling rule for alpha dividends earned through Root staking.
+- **TAO weight** — the multiplier that scales how much root stake counts against alpha stake.
 
-Relative stake weight is downstream of the component relationship. It is easier to interpret after
-stake weight has already been formed for the subnet context.
+## Distinction from Yuma Consensus
 
-## Validator-Influence Boundary
+TAO weight names stake-mix policy inside stake-weight formation. That global multiplier vocabulary
+shapes how root TAO stake counts toward influence; it is not the tempo pass that credits emission
+shares from aggregated validator weights
+([Glossary: TAO Weight](https://docs.learnbittensor.org/resources/glossary#tao-weight),
+[Glossary: Stake Weight](https://docs.learnbittensor.org/resources/glossary#stake-weight)).
 
-TAO weight should also stay separate from validator weights. TAO weight helps determine stake-based
-influence, while validator weights express the validator's miner evaluations
-([Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights),
-[Glossary: TAO Weight](https://docs.learnbittensor.org/resources/glossary#tao-weight)).
+Yuma Consensus reads validator weights, applies stake weighting, clipping, and bonding, and converts
+the result into miner incentives and validator dividends on the selected netuid
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
 
-This keeps influence and evaluation vocabulary separate. TAO weight concerns how stake contributes
-to influence; validator weights concern what the validator evaluates.
+TAO weight adjusts one part of stake-weight computation across the network. Validator weight
+submissions still determine evaluation signals Yuma aggregates each tempo
+([Glossary: Weight Vector](https://docs.learnbittensor.org/resources/glossary#weight-vector)).
 
-Rank, trust, and dividends are later result terms. TAO weight sits earlier, as part of the
-stake-weight context that shapes how validator signals are interpreted
-([Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank),
-[Glossary: Dividends](https://docs.learnbittensor.org/resources/glossary#dividends)).
-
-## Emission Weight Scope
-
-TAO weight belongs to emission and weighting context, not to ordinary balance vocabulary. Emissions
-documentation describes reward distribution, while staking references explain how TAO stake
-participates in validator support ([Emission](https://docs.learnbittensor.org/learn/emissions),
-[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
-
-Use TAO weight when the focus is the relative role of TAO stake in stake weight. Use stake weight
-when the focus is the combined validator influence value, and use root proportion when the focus is
-that separate dividend-context measure.
+- **TAO weight** — multiplier weighting root (TAO) stake in stake-weight calculation.
+- **Yuma Consensus** — epoch-boundary settlement from validator weights to emission shares.
 
 ## Reader Boundary
 
 TAO weight names the relative role of TAO stake inside stake-weight computation, not validator
-weights, rank, trust, dividends, or a standalone influence score
+weights, rank, trust, dividends, or a standalone influence score. It is a single global network
+parameter that applies wherever stake weight is calculated
 ([Glossary: TAO Weight](https://docs.learnbittensor.org/resources/glossary#tao-weight),
 [Glossary: Stake Weight](https://docs.learnbittensor.org/resources/glossary#stake-weight)).
 
-TAO weight is also a single global network parameter, not a per-subnet setting or a live validator
-score: the same documented figure (currently 0.18) applies wherever stake weight is calculated,
-rather than varying subnet by subnet
-([Glossary: TAO Weight](https://docs.learnbittensor.org/resources/glossary#tao-weight)).
+## Distinction from Root Staker
 
-## Stake Weight Combines Alpha and TAO Components
+TAO weight and a root staker relate as a parameter and a participant it affects. TAO weight is the
+global coefficient setting how much root (TAO-denominated) stake counts relative to subnet alpha
+stake in consensus, while a root staker is a participant who stakes on the root subnet and whose
+influence that coefficient scales
+([Glossary: TAO Weight](https://docs.learnbittensor.org/resources/glossary#tao-weight),
+[Glossary: Root Subnet/Subnet Zero](https://docs.learnbittensor.org/resources/glossary#root-subnetsubnet-zero),
+[Glossary: Root Proportion](https://docs.learnbittensor.org/resources/glossary#root-proportion)).
 
-The [Glossary: Stake Weight](https://docs.learnbittensor.org/resources/glossary#stake-weight)
-describes stake weight as a computed value that combines alpha stake, TAO stake, and TAO weight
-inside a subnet. TAO weight names the relative role of the TAO side in that combination rather than
-a separate influence score on its own
-([Glossary: TAO Weight](https://docs.learnbittensor.org/resources/glossary#tao-weight)).
-
-Readers comparing terms should keep component and total separate. TAO weight adjusts how TAO stake
-counts; stake weight is the merged influence measure Yuma reads during aggregation.
-
-## Yuma Rank Uses Stake-Weighted Post-Clip Weights
-
-[Yuma Consensus: Miner emissions](https://docs.learnbittensor.org/learn/yuma-consensus#miner-emissions)
-documentation calculates each miner's aggregate rank as the stake-weighted sum of post-clip
-validator weights. Stake-derived influence therefore scales how much each validator's evaluation can
-move the merged miner result inside a subnet
-([Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank)).
-
-That formula connects TAO-weight context to outcomes. Component weighting helps form stake weight;
-stake weight then scales how submitted evaluations count after clipping.
-
-## Validator Permits Follow Stake-Weight Ranking
-
-The
-[Glossary: Validator Permit](https://docs.learnbittensor.org/resources/glossary#validator-permit)
-describes permits as awarded to the top neurons by stake weight within a subnet. TAO weight is
-therefore part of the stake context that can affect not only aggregation influence but also which
-neurons hold validation rights
-([Understanding Subnets: Validator stake weight](https://docs.learnbittensor.org/subnets/understanding-subnets#validator-stake-weight)).
-
-Permit vocabulary answers whether weight submission rights exist. Stake-weight ranking, shaped in
-part by TAO weight, helps determine who can receive those rights.
-
-## Environment Scope
-
-Bittensor separates localnet, testnet, and mainnet environments. TAO-weight examples from one
-environment should not be treated as evidence for another because subnet tasks, stake conditions,
-and validator sets can differ
-([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
-[Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)).
+- **TAO weight** — the coefficient scaling root stake against alpha stake.
+- **Root staker** — a participant staking on the root subnet, scaled by TAO weight.
 
 ## Further Reading
 
 - [Glossary: TAO Weight](https://docs.learnbittensor.org/resources/glossary#tao-weight)
-- [Glossary: TAO](https://docs.learnbittensor.org/resources/glossary#tao-tau)
 - [Glossary: Stake Weight](https://docs.learnbittensor.org/resources/glossary#stake-weight)
-- [Glossary: Relative Stake Weight](https://docs.learnbittensor.org/resources/glossary#relative-stake-weight)
-- [Glossary: Root Proportion](https://docs.learnbittensor.org/resources/glossary#root-proportion)
-- [Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights)
-- [Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank)
-- [Glossary: Dividends](https://docs.learnbittensor.org/resources/glossary#dividends)
 - [Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)
 - [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
-- [Emission](https://docs.learnbittensor.org/learn/emissions)
-- [Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)
-- [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)

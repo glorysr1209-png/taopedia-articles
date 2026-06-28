@@ -91,15 +91,81 @@ a positive completion label just above ordinary info.
 That means the custom labels are not separate log systems. They are additional severity labels
 inside the same ordered scale used to decide which messages appear.
 
-## Logs and Error Codes
+## Development Stage Context
 
-Logging levels and Subtensor error codes answer different questions. A logging level describes
-message severity or verbosity; an error code identifies a rule family or failure category from the
-Subtensor layer ([Subtensor Error Codes](https://docs.learnbittensor.org/errors),
+The
+[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction#subnet-development)
+describes subnet development as moving from localnet to testnet and then mainnet. Bittensor logging
+examples should stay attached to the environment where they occurred
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
+[Logging](https://docs.learnbittensor.org/concepts/bt-logging-levels)).
+
+Localnet log examples can test diagnostics in isolation. Testnet examples add shared non-production
+network context. Mainnet logging interpretation concerns production Subtensor activity on the active
+network.
+
+The level labels severity; the network context tells readers where the message belongs. A warning in
+a local run and a warning while connected to a shared network can deserve different follow-up.
+
+## Distinction from Subtensor Error Codes
+
+Bittensor logging levels and Subtensor error codes answer different diagnostic questions. A logging
+level describes how the software classified a message's severity or verbosity, while a Subtensor
+error code names the rule family or failure category returned from the chain layer when validation
+or execution fails ([Logging](https://docs.learnbittensor.org/concepts/bt-logging-levels),
+[Subtensor Error Codes](https://docs.learnbittensor.org/errors),
 [Subtensor Standard Errors](https://docs.learnbittensor.org/errors/subtensor)).
 
-Reading them together can be useful. A log may point attention toward a failure, while the error
-code explains the Subtensor rule family involved.
+- **Bittensor logging levels** — how the software labels message severity and verbosity in local
+  output.
+- **Subtensor error codes** — chain-layer classifications that identify which rule failed or which
+  failure family applies.
+
+Reading the two together can be useful: a log line may point attention toward a failure, while the
+matching error code explains the Subtensor rule family involved
+([Subtensor Error Codes](https://docs.learnbittensor.org/errors),
+[Subtensor Standard Errors](https://docs.learnbittensor.org/errors/subtensor)).
+
+## Distinction from Block
+
+A logging level and a block answer different questions about the same run: how software classified a
+message versus what the chain recorded as finalized state. A logging level marks severity in local
+diagnostic output, while a block is the on-chain record that confirms included extrinsics and
+finalized outcomes, so styled terminal output alone does not prove a chain result
+([Logging](https://docs.learnbittensor.org/concepts/bt-logging-levels),
+[Glossary: Block](https://docs.learnbittensor.org/resources/glossary#block),
+[Subtensor Error Codes](https://docs.learnbittensor.org/errors)).
+
+- **Bittensor logging levels** — local severity labels that help readers scan diagnostic messages.
+- **Block** — the confirmed on-chain record that shows what Subtensor finalized at a given height.
+
+## Distinction from Subtensor Events
+
+Bittensor logging levels classify local diagnostic message severity. Subtensor events are runtime
+records emitted after successful extrinsic processing on chain
+([Logging](https://docs.learnbittensor.org/concepts/bt-logging-levels),
+[Subtensor Events](https://docs.learnbittensor.org/subtensor-api/events)).
+
+- **Bittensor logging levels** — local severity labels in software output.
+- **Subtensor events** — on-chain records of runtime activity after inclusion.
+
+Log levels help triage local output; events confirm what the chain recorded
+([Glossary: Block](https://docs.learnbittensor.org/resources/glossary#block)).
+
+## Distinction from Yuma Consensus
+
+BT logging levels name verbosity settings for Bittensor client diagnostics. Yuma Consensus is the
+on-chain mechanism that converts validator weight submissions into emission shares each tempo and is
+not client-logging configuration
+([BT Logging Levels](https://docs.learnbittensor.org/resources/glossary#bt-logging-levels),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Logging-level vocabulary belongs to client diagnostics. Yuma Consensus vocabulary belongs to
+validator weight settlement on a subnet.
+
+- **BT logging level** — verbosity setting for Bittensor client diagnostics.
+- **Yuma Consensus** — on-chain mechanism that turns validator weights into emission shares.
 
 ## Reader Boundary
 
@@ -173,18 +239,6 @@ relevant network context and, when needed,
 
 References: [Environment Variables](https://docs.learnbittensor.org/sdk/env-vars),
 [Logging](https://docs.learnbittensor.org/concepts/bt-logging-levels)
-
-## Environment Scope
-
-Bittensor logging examples should stay attached to the environment where they occurred. Mainnet,
-testnet, and localnet are separate network contexts, and a diagnostic message from one environment
-should not be treated as proof of behavior in another
-([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
-[Logging](https://docs.learnbittensor.org/concepts/bt-logging-levels)).
-
-The level labels severity; the network context tells readers where the message belongs. A warning in
-a local run and a warning while connected to a shared network can deserve different follow-up
-([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
 
 ## Further Reading
 

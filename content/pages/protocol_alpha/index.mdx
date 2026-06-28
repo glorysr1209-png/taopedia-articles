@@ -30,109 +30,127 @@ ordinary staking position, or the alpha reserve side of the liquidity pool
 ([Glossary: Stake](https://docs.learnbittensor.org/resources/glossary#stake),
 [Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
 
-## Reserve Injection Origin
+## Distinction from Alpha Halving
 
-Protocol alpha arises from reserve injection. Coinbase runs per block and advances emission
-processing, including TAO and alpha movement around subnet liquidity pools. During that process,
-chain-side TAO buys can leave alpha attributed to the protocol
-([Coinbase Implementation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase),
-[Emission: TAO reserve injection](https://docs.learnbittensor.org/learn/emissions#tao-reserve-injection)).
+Protocol alpha is subnet alpha the Bittensor protocol accumulates during reserve injection and
+caches per subnet. Alpha halving is a scheduled reduction in a subnet's alpha emission rate at
+supply milestones
+([Glossary: Protocol Alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha),
+[Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving),
+[Glossary: Halving](https://docs.learnbittensor.org/resources/glossary#halving)).
 
-This makes protocol alpha an accounting result of the protocol process. It is related to emission
-and reserve injection, but it is not the same as miner incentives, validator dividends, or ordinary
-staker alpha ([Emissions](https://docs.learnbittensor.org/learn/emissions),
-[Glossary: Protocol Alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha)).
+Use protocol alpha for the protocol-held alpha balance. Use alpha halving for the scheduled slowdown
+in how fast new subnet alpha is emitted; one names an amount the protocol holds, the other names a
+rate change over time.
 
-The important point is attribution. Protocol alpha is alpha attributed to the protocol during
-reserve-injection activity, not alpha distributed through the ordinary emission path.
+## Distinction from Slippage
 
-That attribution makes protocol alpha useful accounting vocabulary. It gives a name to alpha that
-arises near reserve injection but stays associated with the protocol for the relevant subnet
-([Glossary: Protocol Alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha)).
+Protocol alpha is subnet alpha accumulated by the Bittensor protocol during reserve injection.
+Slippage names the received-amount gap when TAO and subnet alpha move through a pool conversion
+([Glossary: Protocol Alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha),
+[Understanding Slippage](https://docs.learnbittensor.org/learn/slippage)).
 
-The coinbase context also keeps the timing clear. Protocol alpha is tied to emission processing and
-reserve injection, so it belongs with tokenomics accounting
-([Coinbase Implementation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase)).
+Accounting attribution and pool conversion outcomes are separate questions on the same subnet.
 
-## Protocol-Held Alpha
+## Distinction from Alpha Outstanding and Alpha Reserve
 
-Staker alpha and protocol alpha sit on different sides of subnet accounting. Stake refers to tokens
-delegated to a validator in a subnet, while protocol alpha is alpha held by the protocol itself
-([Glossary: Stake](https://docs.learnbittensor.org/resources/glossary#stake),
-[Glossary: Protocol Alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha)).
+Protocol alpha names protocol-held alpha cached per subnet. Alpha outstanding names subnet alpha
+outside the reserve pool, while alpha reserve names pool-held alpha inside the paired reserves
+([Glossary: Protocol Alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
 
-Protocol alpha is cached for the subnet and handled by protocol rules. Staker alpha belongs to
-staking context and is read through stake vocabulary
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
-
-Protocol-held alpha also differs from alpha outstanding. Alpha outstanding names alpha outside the
-reserve pool in subnet accounting, while protocol alpha names a protocol-attributed amount within
-that broader outside-pool vocabulary
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
-[Glossary: Protocol Alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha)).
-
-The glossary describes protocol alpha as cached per subnet. That makes the subnet label part of the
-term: protocol alpha is not a single cross-subnet bucket, and it should not be folded into every
-other alpha amount without preserving its protocol-held context
-([Glossary: Protocol Alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha)).
-
-This per-subnet cache is the main reader-facing detail. A protocol-alpha statement needs the subnet
-context because the amount is tracked for a particular subnet rather than for all subnet alpha at
-once.
-
-The cache also explains why the term appears with subnet lifecycle language. It records
-protocol-attributed alpha while the subnet exists and gives settlement a protocol-side amount to
-account for
-([Glossary: Protocol Alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha)).
-
-## Pool Vocabulary
-
-Protocol alpha is different from the alpha reserve. The alpha reserve is the subnet-token side of a
-subnet liquidity pool, paired with the TAO reserve. Protocol alpha is alpha attributed to the
-protocol during reserve-injection activity
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+Protocol alpha is one protocol-attributed balance; outstanding and reserve are location labels for
+broader subnet alpha accounting. The alpha reserve in particular is the alpha-side balance that,
+paired with the TAO reserve, sets the alpha price, whereas protocol alpha is held by the protocol
+itself rather than sitting in that tradeable pool reserve
+([Understanding Subnets: Liquidity pools](https://docs.learnbittensor.org/subnets/understanding-subnets#liquidity-pools),
 [Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection)).
 
-The two terms can appear near the same pool activity, but they answer different questions. Alpha
-reserve names where subnet alpha sits in the pool pair; protocol alpha names the protocol-held alpha
-tracked for the subnet
-([Glossary: Protocol Alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha)).
+## Distinction from Alpha Distribution Ratio
 
-Alpha reserve is pool-side vocabulary. Protocol alpha is protocol-side accounting. Keeping those
-terms separate prevents reserve-injection prose from treating every alpha amount near the pool as
-alpha reserve.
+Protocol alpha is a cached protocol-held amount from reserve injection. ADR compares outside-pool
+alpha emissions with pool injections on a subnet
+([Glossary: ADR](https://docs.learnbittensor.org/resources/glossary#adr-alpha-distribution-ratio)).
 
-That distinction is practical in pool explanations. A subnet liquidity pool uses TAO and alpha
-reserves, while protocol alpha is alpha attributed to the protocol during the surrounding emission
-and reserve-injection process
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+One names a balance the protocol holds; the other names a ratio over alpha flow paths.
 
-## Dissolution and Recycling
+## Distinction from Stake
 
-Protocol alpha matters when a subnet dissolves. In that settlement context, protocol alpha
-participates in pro-rata TAO settlement, reducing staker payouts proportionally while the protocol's
-corresponding TAO share returns to the chain
+Stake names tokens delegated to a validator in a subnet. Protocol alpha names alpha attributed to
+the protocol itself during reserve-injection activity
+([Glossary: Stake](https://docs.learnbittensor.org/resources/glossary#stake)).
+
+Delegated support and protocol-held alpha should not be folded into one label.
+
+## Distinction from Coinbase and Emission
+
+Protocol alpha names alpha attributed to the protocol during reserve injection. Coinbase advances
+per-block emission processing; emission names the broader subnet reward and injection flow
 ([Glossary: Protocol Alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha),
-[Subnet Deregistration](https://docs.learnbittensor.org/subnets/subnet-deregistration)).
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
 
-This makes dissolution the main lifecycle boundary for the term. During ordinary subnet operation,
-protocol alpha is best read as cached protocol-side accounting; at dissolution, it becomes part of
-the settlement process
-([Subnet Deregistration](https://docs.learnbittensor.org/subnets/subnet-deregistration)).
+- **Protocol alpha** — protocol-held accounting result from reserve injection.
+- **Coinbase / emission** — processing step and broader reward flow.
 
-The pro-rata detail gives the term its lifecycle meaning. Protocol alpha can sit quietly as cached
-accounting during subnet operation, then matter directly when dissolution settlement calculates how
-the subnet's value is divided.
+Balance vocabulary and flow vocabulary answer different accounting questions
+([Coinbase Implementation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase)).
 
-Protocol alpha is also distinct from recycling. Recycling is supply-accounting language for tokens
-removed from circulation, while protocol alpha is now cached per subnet rather than immediately
-recycled
-([Recycling and burning](https://docs.learnbittensor.org/resources/glossary#recycling-and-burning),
+## Distinction from Subnet Deregistration
+
+Cached protocol alpha becomes important during pro-rata settlement when a subnet dissolves. Protocol
+alpha therefore belongs to reserve-injection and dissolution vocabulary, not to ordinary staking
+positions ([Subnet Deregistration](https://docs.learnbittensor.org/subnets/subnet-deregistration),
 [Glossary: Protocol Alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha)).
 
-Both terms concern protocol accounting. Recycling names a supply outcome; protocol alpha names a
-protocol-held alpha amount retained for subnet settlement context
-([Recycling and burning](https://docs.learnbittensor.org/resources/glossary#recycling-and-burning)).
+Dissolution settlement is when readers most often need the protocol-alpha label attached to the
+subnet lifecycle.
+
+## Distinction from Alpha Tokens
+
+Alpha tokens name the subnet-specific asset in tokenomics. Protocol alpha names alpha accumulated by
+the Bittensor protocol itself during reserve injection and cached per subnet
+([Glossary: Protocol Alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+The general subnet asset label and the protocol-held balance label answer different accounting
+questions.
+
+## Distinction from Yuma Consensus
+
+Protocol alpha is subnet alpha accumulated by the Bittensor protocol during reserve injection and
+cached per netuid. It names protocol-held supply from coinbase mechanics, not the recurring
+settlement step that converts validator weight submissions into emission shares
+([Glossary: Protocol Alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha),
+[Coinbase Implementation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on each subnet. It reads
+the weight matrix from eligible validators, applies clipping and bonding, and converts the result
+into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Earlier sections separate protocol alpha from general alpha tokens and from TAO. Reserve injection
+builds protocol-held balances; Yuma settles evaluation signals from eligible validators on that
+netuid—not the protocol cache ledger entry itself
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+Readers should treat protocol alpha as tokenomics supply held by the protocol, and Yuma as the
+epoch-boundary mechanism that allocates subnet rewards from consensus while validators remain
+active.
+
+- **Protocol alpha** — protocol-held subnet alpha from reserve injection.
+- **Yuma Consensus** — epoch-boundary settlement from eligible validator weights to emission shares.
+
+## Distinction from TAO
+
+TAO and protocol alpha have different scopes. TAO is the Bittensor network token, while protocol
+alpha names subnet-specific alpha tokens in Dynamic TAO tokenomics
+([Glossary: TAO](https://docs.learnbittensor.org/resources/glossary#tao-tau),
+[Glossary: Protocol Alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+- **TAO** — the shared network token used across Bittensor.
+- **Protocol alpha** — a subnet-scoped token asset, not the network token.
 
 ## Reader Boundary
 
@@ -144,37 +162,6 @@ A protocol-alpha statement needs the subnet and lifecycle context attached. Duri
 injection, the term explains protocol-side alpha attribution. During dissolution, it explains how
 that cached amount participates in settlement.
 
-## Protocol Alpha Accumulates During Coinbase Reserve Injection
-
-During coinbase-driven reserve injection, the protocol can accumulate alpha that is cached by subnet
-rather than immediately recycled
-([Coinbase Implementation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase),
-[Glossary: Protocol Alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha)).
-
-Protocol alpha therefore names protocol-held alpha attribution during reserve-side injection, not a
-miner incentive line or delegator return.
-
-## Dissolution Applies Cached Protocol Alpha to Settlement
-
-[Subnet Deregistration](https://docs.learnbittensor.org/subnets/subnet-deregistration) documentation
-places protocol alpha in the settlement path when a subnet dissolves. The cached protocol-held
-amount participates in how subnet value is divided rather than acting as ordinary circulating alpha
-([Glossary: Protocol Alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha)).
-
-That keeps protocol alpha separate from recycling vocabulary. Recycling names supply accounting
-outcomes; protocol alpha names protocol-held alpha retained for subnet settlement context.
-
-## Development Stage Context
-
-Bittensor separates mainnet, testnet, and localnet environments. Protocol-alpha examples from one
-environment belong to that environment because reserve injection, coinbase timing, and subnet state
-can differ ([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
-[Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)).
-
-Localnet examples are isolated development examples. Testnet examples are shared non-production
-examples. Mainnet protocol-alpha interpretation concerns production subnet reserve and settlement
-behavior.
-
 ## Further Reading
 
 - [Glossary: Protocol Alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha)
@@ -182,3 +169,6 @@ behavior.
 - [Subnet Deregistration](https://docs.learnbittensor.org/subnets/subnet-deregistration)
 - [Recycling and burning](https://docs.learnbittensor.org/resources/glossary#recycling-and-burning)
 - [Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)
+- [Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection)
+- [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
+- [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)

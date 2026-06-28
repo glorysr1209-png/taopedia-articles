@@ -79,31 +79,82 @@ read, tool display, or subnet example belongs to the network where it was produc
 
 That label prevents examples from drifting between contexts. A localnet observation can help explain
 shape or behavior in isolation, while a testnet or mainnet observation belongs to a different shared
-chain history.
+chain history. The same rule applies to staking, pool, and emission examples: evidence from one
+network should not be read as proof of behavior on another
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
 
-## Networks Are Not Subnets
+## Development Stage Context
 
-A network environment is broader than a subnet. A subnet is an incentive-based marketplace where
-miners produce work and validators evaluate it, while a Bittensor network is the environment in
-which that activity is used, tested, or developed
+The
+[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction#subnet-development)
+describes subnet development as moving from localnet to testnet and then mainnet. Bittensor networks
+vocabulary names those three environments directly, so development-stage context is part of the term
+rather than an external add-on
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
+
+In localnet, Bittensor activity can be exercised in an isolated environment for subnet and wallet
+development. Local outcomes reflect local configuration and do not represent production network
+behavior.
+
+On testnet, Bittensor runs in a shared, non-production network where integration behavior can be
+observed without touching mainnet state.
+
+On mainnet, Bittensor networks vocabulary refers to the live production network where primary use,
+staking, subnet participation, and emissions apply.
+
+Readers should keep mainnet, testnet, and localnet separate when citing examples. Evidence from one
+network environment should not be read as proof of behavior in another.
+
+## Distinction from Mainchain
+
+Bittensor networks and mainchain are related but different terms. Bittensor networks is the broader
+environment label covering mainnet, testnet, and localnet, while mainchain names the primary
+production network context inside that picture
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
+[Glossary: Mainchain](https://docs.learnbittensor.org/resources/glossary#mainchain),
+[Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)).
+
+- **Bittensor networks** — the full set of mainnet, testnet, and localnet environments.
+- **Mainchain** — the primary production network context within that set.
+
+## Distinction from Subtensor
+
+Bittensor networks and Subtensor answer different scope questions. Bittensor networks name which
+environment an observation belongs to, while Subtensor names the chain layer that records state and
+processes extrinsics within each environment
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
+[Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+- **Bittensor networks** — environment label (mainnet, testnet, localnet).
+- **Subtensor** — the chain layer operating inside each environment.
+
+## Distinction from Subnet
+
+A Bittensor network and a subnet name an environment and a market within it. A network is the
+mainnet, testnet, or localnet environment where activity is interpreted, while a subnet is an
+incentive-based marketplace where miners produce work and validators evaluate it
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+- **Bittensor network** — the environment where activity belongs.
+- **Subnet** — a work-and-evaluation market running in that environment.
+
+That distinction keeps subnet vocabulary and environment vocabulary separate: subnets describe
+work-and-evaluation markets, while networks describe where observations and examples belong
 ([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
 [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
 
-That distinction keeps subnet vocabulary and environment vocabulary separate. Subnets describe
-work-and-evaluation markets; networks describe where observations and examples belong.
+## Distinction from Local Blockchain
 
-## Local and Shared Contexts
-
-Localnet and testnet are both useful for examples, but they do not mean the same thing. Localnet is
-isolated, while testnet is shared testing context
+A Bittensor network and a local blockchain name an environment set and one private chain. Bittensor
+networks covers mainnet, testnet, and localnet, while a local blockchain is the private, isolated
+chain used for development and testing
 ([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
 [Glossary: Local Blockchain](https://docs.learnbittensor.org/resources/glossary#local-blockchain)).
 
-This helps readers interpret examples without turning the network article into a development guide.
-A local example can explain shape or behavior in isolation; a testnet example can show shared
-testing context; neither should be treated as the same environment as mainnet.
-
-## Local Blockchain Boundary
+- **Bittensor networks** — the full set of mainnet, testnet, and localnet.
+- **Local blockchain** — the private chain used for development and testing.
 
 Localnet is close to local blockchain vocabulary, but the terms are not identical. A local
 blockchain is private, isolated, and used for development and testing, while Bittensor Networks is
@@ -114,7 +165,16 @@ the broader environment vocabulary that also includes testnet and mainnet
 This boundary prevents local examples from being read as shared-network evidence. A local blockchain
 can be useful for development, but it is still a local environment.
 
-## Tool and Observation Context
+Localnet and testnet are both useful for examples, but they do not mean the same thing. Localnet is
+isolated, while testnet is shared testing context
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
+[Glossary: Local Blockchain](https://docs.learnbittensor.org/resources/glossary#local-blockchain)).
+
+This helps readers interpret examples without turning the network article into a development guide.
+A local example can explain shape or behavior in isolation; a testnet example can show shared
+testing context; neither should be treated as the same environment as mainnet.
+
+## Distinction from Tool
 
 Tools can display information from whichever network they are connected to. The
 [Bittensor Tools](https://docs.learnbittensor.org/concepts/tools) overview places tools around
@@ -126,6 +186,25 @@ For readers, the network label is part of the observation. A tool display withou
 context is weaker than one that clearly identifies whether it belongs to mainnet, testnet, or
 localnet.
 
+The same BTCLI command can target any of the three networks, so the network selection matters as
+much as the command itself when reading or reproducing an example
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
+
+## Distinction from Yuma Consensus
+
+Bittensor networks name the mainnet, testnet, and localnet environments readers use to interpret
+chain observations. Yuma Consensus is the on-chain mechanism that converts validator weight
+submissions into emission shares each tempo on a live network and is not an environment label
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Network vocabulary tells readers which chain an observation came from. Yuma vocabulary names how
+validator weights become emissions on a subnet within that environment.
+
+- **Bittensor networks** — mainnet, testnet, and localnet deployment environments.
+- **Yuma Consensus** — on-chain mechanism that turns validator weights into emission shares.
+
 ## Reader Boundary
 
 Bittensor Networks should be read as environment-context vocabulary. The reference supports claims
@@ -136,17 +215,11 @@ emissions, or subnet mechanisms
 The network name tells readers where an observation belongs; it does not explain the observation by
 itself.
 
-## Tool Labels Need Network Context
-
-Tools can display information from whichever network they are connected to. The network label is
-part of the observation when interpreting tool output
-([Bittensor Tools](https://docs.learnbittensor.org/concepts/tools),
-[Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
-
 ## Further Reading
 
 - [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)
 - [Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)
 - [Glossary: Local Blockchain](https://docs.learnbittensor.org/resources/glossary#local-blockchain)
-- [Glossary: Localnet](https://docs.learnbittensor.org/resources/glossary#localnet)
+- [Glossary: Mainchain](https://docs.learnbittensor.org/resources/glossary#mainchain)
 - [Bittensor Tools](https://docs.learnbittensor.org/concepts/tools)
+- [Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)

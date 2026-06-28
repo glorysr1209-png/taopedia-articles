@@ -20,8 +20,9 @@ alone, as the registered GitHub repository is not publicly accessible at this ti
 
 Subnet 95 operates under the standard Bittensor two-role structure. Miners supply a capability to
 the network, and validators evaluate those contributions and set weights. Those weights feed into
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus), which converts validator
-assessments into emissions that reward the strongest performers.
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus), whose consensus weights then
+help determine per-tempo [emissions](https://docs.learnbittensor.org/learn/emissions) for the
+strongest performers.
 
 ## On-Chain Identity
 
@@ -30,20 +31,6 @@ The live Finney identity for netuid 95 registers the subnet name as Actual and t
 [actual.inc](https://actual.inc). The registered GitHub field points to
 github.com/actual-computer/actual-subnet-95, though that repository is not publicly accessible. The
 Discord field is blank. Live subnet data is available on [TaoStats](https://taostats.io/subnets/95).
-
-## Relationship to Yuma Consensus
-
-Subnet 95 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert
-validator weight vectors into the emission shares distributed to miners and validators within the
-subnet each tempo. The [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
-documentation describes how validator weight submissions are aggregated into consensus weights for
-each miner registered on the subnet.
-
-Because the registered GitHub repository for Subnet 95 is not publicly accessible, no source-backed
-description of how validators score miners or what weight vectors represent is available. The
-[Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes how consensus
-weights determine each participant's share of the subnet's accumulated emission each tempo, and
-those mechanics apply to Subnet 95 through the standard Bittensor incentive layer.
 
 ## Development Stage Context
 
@@ -57,6 +44,55 @@ On mainnet, Actual (SN95) is registered as the live production subnet at netuid 
 [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. Participation examples or emission outcomes from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Netuid 95 Identifies the Subnet On-Chain
+
+Bittensor assigns every subnet a unique numeric identifier called a netuid, and Subnet 95 is the
+subnet registered at netuid 95
+([Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)). The
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets) reference
+explains that each subnet runs its own incentive mechanism while sharing the same underlying
+Subtensor chain, so the netuid is the stable handle that distinguishes Actual from every other
+subnet.
+
+For a reader, this means "Subnet 95" and "netuid 95" refer to the same on-chain slot. A claim about
+Actual should be tied to that netuid rather than to the registered name alone, because the name
+field can be changed on-chain while the netuid stays fixed.
+
+## Distinction from Yuma Consensus
+
+Subnet 95 (Actual) is the netuid registered as a heterogeneous inference network operated by Actual
+Computer Inc. It names the inference-service subnet context, not the recurring settlement step that
+converts validator weight submissions into emission shares at the epoch boundary
+([actual.inc](https://actual.inc),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on each subnet. It reads
+the weight matrix from eligible validators, applies clipping and bonding, and converts the result
+into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Earlier sections separate Actual on-chain identity, development stage boundaries, and netuid
+registration from generic subnet slots. Validators score inference contributions into weights; Yuma
+settles the consensus outcome from eligible submissions on netuid 95—not the heterogeneous inference
+payload itself
+([Glossary: Weight Matrix](https://docs.learnbittensor.org/resources/glossary#weight-matrix),
+[Weight Copying](https://docs.learnbittensor.org/learn/yuma-consensus#weight-copying)).
+
+Readers should treat Subnet 95 as Actual's heterogeneous inference subnet, and Yuma as the
+epoch-boundary mechanism that allocates rewards from consensus while validators remain active.
+
+- **Subnet 95 (Actual)** — heterogeneous inference network subnet at netuid 95.
+- **Yuma Consensus** — epoch-boundary settlement from eligible validator weights to emission shares.
+
+## Reader Boundary
+
+Subnet 95 Actual should not be read as generic Bittensor subnet documentation, an endorsement of the
+operator Actual Computer Inc., or proof that any single inference response is correct. It names one
+subnet's heterogeneous inference network operated by Actual Computer Inc. on netuid 95
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
 
 ## Further Reading
 

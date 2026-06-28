@@ -42,36 +42,118 @@ coexist inside one subnet
 ([Glossary: Incentive Mechanism](https://docs.learnbittensor.org/resources/glossary#incentive-mechanism),
 [Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets)).
 
-## Subnet Container
+## Distinction from Incentive Mechanism
 
-Multiple mechanisms still live inside one subnet. The subnet provides the shared market setting,
-while each mechanism provides a separate evaluation frame within that subnet
-([Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets),
-[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+Multiple incentive mechanisms names parallel evaluation tracks inside one subnet, each with its own
+weights and bond pool. An incentive mechanism names one evaluation design inside that subnet
+([Glossary: Multiple Incentive Mechanisms](https://docs.learnbittensor.org/resources/glossary#multiple-incentive-mechanisms),
+[Glossary: Incentive Mechanism](https://docs.learnbittensor.org/resources/glossary#incentive-mechanism)).
 
-This keeps the term from meaning multiple subnets. The phrase points to several evaluation systems
-inside one subnet, not to a collection of independent subnet markets.
+- **Multiple incentive mechanisms** — parallel evaluation paths with separate bond pools.
+- **Incentive mechanism** — one evaluation design inside a subnet.
 
-That container distinction matters for claims about work quality and rewards. A result belongs to
-the mechanism that produced it, while the subnet remains the shared market around those mechanisms
+Plural structure vocabulary and single-mechanism vocabulary answer different scope questions
 ([Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets)).
 
-That also separates multiple mechanisms from ordinary subnet comparison. The comparison is inside
-one subnet, between mechanisms, rather than between independent subnet markets
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+## Distinction from Subnet Task
 
-## Evaluation Separation
+Subnet task names the work a mechanism is meant to evaluate. Multiple incentive mechanisms names
+parallel evaluation tracks, each of which can carry its own task target
+([Glossary: Subnet Task](https://docs.learnbittensor.org/resources/glossary#subnet-task),
+[Glossary: Multiple Incentive Mechanisms](https://docs.learnbittensor.org/resources/glossary#multiple-incentive-mechanisms)).
 
-The core idea is separation by mechanism. Documentation describes validators evaluating miners
-separately for each mechanism, so an evaluation result belongs to the mechanism that produced it
-([Glossary: Multiple Incentive Mechanisms](https://docs.learnbittensor.org/resources/glossary#multiple-incentive-mechanisms),
+On a multi-mechanism subnet, readers should attach both a mechanism label and a task label before
+comparing outcomes.
+
+## Distinction from Rank
+
+Rank is computed separately within each mechanism when a subnet runs more than one. Multiple
+incentive mechanisms therefore changes how rank should be read: there is no single combined ordering
+across mechanisms on the same netuid
+([Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+Rank comparisons across mechanisms on one subnet need the mechanism index named in the claim.
+
+## Distinction from Weight Matrix
+
+Each mechanism keeps its own weight matrix on a multi-mechanism subnet. Multiple incentive
+mechanisms is the structural label; the weight matrix is the per-mechanism scoring table
+([Glossary: Weight Matrix](https://docs.learnbittensor.org/resources/glossary#weight-matrix),
 [Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets)).
 
-That separation matters when reading ratings, weights, or work quality. A result from one mechanism
-does not automatically describe another mechanism just because both mechanisms belong to the same
-subnet.
+Readers inspecting metagraph columns should expect separate mechanism weight fields when more than
+one mechanism is active.
 
-## Bond Pool Context
+## Distinction from Yuma Consensus
+
+Multiple incentive mechanisms names parallel evaluation tracks with separate bond pools inside one
+subnet. Yuma Consensus settles validator weight submissions into emission shares separately for each
+mechanism each tempo
+([Glossary: Multiple Incentive Mechanisms](https://docs.learnbittensor.org/resources/glossary#multiple-incentive-mechanisms),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+- **Multiple incentive mechanisms** — parallel evaluation paths inside one subnet.
+- **Yuma Consensus** — per-mechanism settlement from validator weights to emission shares.
+
+Structure vocabulary names how many tracks run; Yuma vocabulary names settlement within each track
+([Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+## Distinction from Mechanism Count
+
+Multiple incentive mechanisms name the subnet model in which more than one evaluation path runs in
+parallel inside one subnet. Mechanism count names the `MechanismCount` hyperparameter that sets how
+many such paths a subnet is configured to run
+([Glossary: Multiple Incentive Mechanisms](https://docs.learnbittensor.org/resources/glossary#multiple-incentive-mechanisms),
+[Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)).
+
+For readers on a subnet such as netuid 1, the model explains why weights, bond pools, and rank stay
+separated by evaluation track. The hyperparameter answers how many tracks that subnet runs according
+to its hyperparameter table, which can be read with `btcli subnet hyperparameters --netuid 1`
+([Subnet Hyperparameters: View hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters#view-hyperparameters),
+[Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets)).
+
+- **Multiple incentive mechanisms** — parallel evaluation paths inside one subnet.
+- **Mechanism count** — the configured number of those paths.
+
+## Distinction from Max Allowed UIDs
+
+Multiple incentive mechanisms and max allowed UIDs answer different capacity questions on the same
+subnet. Multiple incentive mechanisms names how many evaluation paths share the subnet's UID
+population, while max allowed UIDs sets the ceiling on how many registered neurons that population
+can hold on a subnet such as netuid 1
+([Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters),
+[Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets)).
+
+Official documentation ties the two through a product rule: mechanism count multiplied by max
+allowed UIDs must not exceed 256. Adding mechanisms therefore shrinks the UID headroom available
+under the same ceiling, so capacity planning on netuid 1 should read both hyperparameters together
+rather than in isolation
+([Subnet Hyperparameters: MaxAllowedUIDs](https://docs.learnbittensor.org/subnets/subnet-hyperparameters#maxalloweduids)).
+
+- **Multiple incentive mechanisms** — parallel evaluation structure inside one subnet.
+- **Max allowed UIDs** — the ceiling on registered UID slots those mechanisms share.
+
+## Distinction from UID Trimming
+
+Multiple incentive mechanisms and UID trimming both touch subnet capacity, but they name different
+layers. Multiple incentive mechanisms describes how many evaluation paths run inside a subnet, while
+UID trimming is the owner action documented for bringing an oversized UID set back under the
+configured ceiling on a subnet such as netuid 1
+([UID Trimming](https://docs.learnbittensor.org/subnets/uid-trimming),
+[Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets)).
+
+For readers, trimming addresses live over-capacity relative to max allowed UIDs. Raising the number
+of mechanisms can require lowering that ceiling first because the product of mechanism count and max
+allowed UIDs must not exceed 256. Trimming is the documented reduction path; multiple-mechanism
+structure names how many evaluation paths share whatever capacity remains
+([Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)).
+
+- **Multiple incentive mechanisms** — parallel evaluation paths inside one subnet.
+- **UID trimming** — the documented action that brings live UID count back under the configured
+  ceiling.
+
+## Distinction from Bond Pool
 
 The glossary ties multiple mechanisms to separate bond pools. Yuma Consensus uses validator weight
 signals when calculating miner incentives and validator dividends, and the separate bond-pool frame
@@ -81,30 +163,6 @@ keeps those calculations divided by mechanism
 
 The bond-pool detail is structural. It explains why the mechanism split can affect how evaluation
 signals are interpreted before rewards are assigned.
-
-## Yuma Consensus
-
-Yuma Consensus is the aggregation process that turns validator weight information into miner-side
-and validator-side outcomes. Multiple incentive mechanisms do not replace that consensus process;
-they separate the inputs and bond-pool frame used for each mechanism
-([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
-[Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets)).
-
-The mechanism tells which evaluation frame is in use; Yuma Consensus describes the aggregation that
-follows from the signals in that frame.
-
-This keeps the shared consensus step visible without flattening the mechanism-specific inputs.
-
-## Emission Flow
-
-Emission documentation gives the broader reward flow for Bittensor, while the multiple-mechanism
-references explain why evaluation and bond-pool frames can be separated inside a subnet
-([Emission](https://docs.learnbittensor.org/learn/emissions),
-[Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets)).
-
-That makes emission claims more precise. The multiple-mechanism term supports structural claims
-about separated evaluation systems, while emission documentation explains how reward flows are
-allocated through the wider tokenomics process.
 
 ## Reader Boundary
 
@@ -117,45 +175,12 @@ were distributed in a specific case
 The stable reference point is separation: several evaluation mechanisms can exist inside one subnet,
 with their own evaluation systems and bond pools.
 
-## Validators Maintain Separate Weight Vectors Per Mechanism
-
-The [Glossary: Weight Vector](https://docs.learnbittensor.org/resources/glossary#weight-vector)
-notes that when multiple mechanisms are used, validators maintain separate weight vectors for each
-one. Validators evaluate miners separately for each mechanism, so an evaluation result belongs to
-the mechanism that produced it
-([Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets)).
-
-A score from one mechanism does not automatically describe another mechanism just because both
-mechanisms belong to the same subnet.
-
-## Separate Bond Pools Keep Emission Paths Divided
-
-The glossary ties multiple mechanisms to separate bond pools. Yuma Consensus uses validator weight
-signals when calculating miner incentives and validator dividends, and the separate bond-pool frame
-keeps those calculations divided by mechanism
-([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
-[Glossary: Multiple Incentive Mechanisms](https://docs.learnbittensor.org/resources/glossary#multiple-incentive-mechanisms)).
-
-Emission documentation explains the broader reward flow, while multiple-mechanism vocabulary
-explains why evaluation and bond-pool frames can stay separated inside one subnet
-([Emission](https://docs.learnbittensor.org/learn/emissions)).
-
-## Network Examples
-
-Bittensor documentation separates localnet, testnet, and mainnet environments
-([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
-[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction#subnet-development)).
-Examples of multiple mechanisms keep that environment attached because local testing, testnet
-behavior, and mainnet behavior provide different kinds of evidence.
-
-The concept is stable across those environments: one subnet can contain more than one evaluation
-mechanism. A concrete result from one environment still belongs to that environment.
-
 ## Further Reading
 
 - [Glossary: Multiple Incentive Mechanisms](https://docs.learnbittensor.org/resources/glossary#multiple-incentive-mechanisms)
 - [Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets)
 - [Glossary: Incentive Mechanism](https://docs.learnbittensor.org/resources/glossary#incentive-mechanism)
+- [Glossary: Weight Vector](https://docs.learnbittensor.org/resources/glossary#weight-vector)
 - [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
 - [Emission](https://docs.learnbittensor.org/learn/emissions)
 - [Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)

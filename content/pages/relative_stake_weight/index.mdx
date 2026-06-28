@@ -26,55 +26,70 @@ subnet
 ([Glossary: Relative Stake Weight](https://docs.learnbittensor.org/resources/glossary#relative-stake-weight),
 [Glossary: Stake Weight](https://docs.learnbittensor.org/resources/glossary#stake-weight)).
 
-The term matters because consensus influence is read inside a subnet. Relative stake weight tells
-readers about proportional influence in that setting rather than about a validator's stake in
-isolation.
+## What It Represents
 
-## Proportional Influence
+Relative stake weight divides one validator's stake weight by total validator stake weight on the
+same subnet. When delegation moves, the denominator can change even if one validator's own stake
+weight stays flat; the result is always a share inside the current validator set, not an absolute
+TAO or alpha amount
+([Glossary: Relative Stake Weight](https://docs.learnbittensor.org/resources/glossary#relative-stake-weight),
+[Understanding Subnets: Validator stake weight](https://docs.learnbittensor.org/subnets/understanding-subnets#validator-stake-weight)).
 
-The core idea is proportion. Stake weight names the validator's computed stake influence, while
-relative stake weight compares that influence against the validator set for the subnet
+Stake-weight proportion examples from one network environment should not be read as representing
+production influence shares on another
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
+
+## Distinction from TAO Weight
+
+TAO weight is the protocol-level multiplier that sets how much root (TAO) stake counts relative to a
+subnet's alpha stake when stake weight is computed. Relative stake weight expresses that merged
+stake weight as a proportion of the validator set on the same subnet
+([Glossary: TAO Weight](https://docs.learnbittensor.org/resources/glossary#tao-weight),
+[Glossary: Stake Weight](https://docs.learnbittensor.org/resources/glossary#stake-weight)).
+
+- **TAO weight** — multiplier scaling how root TAO stake counts when stake weight forms.
+- **Relative stake weight** — stake weight expressed as a share of the subnet's validator total.
+
+## Distinction from Stake Weight
+
+Stake weight is a validator's computed stake influence. Relative stake weight is that value divided
+by the total stake weight of validators on the same subnet
 ([Glossary: Stake Weight](https://docs.learnbittensor.org/resources/glossary#stake-weight),
 [Glossary: Relative Stake Weight](https://docs.learnbittensor.org/resources/glossary#relative-stake-weight)).
 
-That makes relative stake weight a context term. A validator's stake weight can be meaningful on its
-own, but relative stake weight explains how that value sits inside the subnet's validator set.
+- **Stake weight** — the validator's absolute computed stake influence.
+- **Relative stake weight** — that influence as a share of the subnet's total.
 
-In the glossary formula, the validator's stake weight is divided by the total stake weight across
-validators, so the result is a subnet-local share rather than an absolute stake amount
-([Glossary: Relative Stake Weight](https://docs.learnbittensor.org/resources/glossary#relative-stake-weight)).
+## Distinction from Validator Weights
 
-## Subnet Context
-
-Relative stake weight should be read inside a subnet context. Subnets define work markets where
-miners produce outputs and validators evaluate those outputs according to subnet-specific standards
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+Validator weights express what a validator scored about miners. Relative stake weight expresses how
+strongly that validator's signal counts inside the subnet's weighted aggregation
+([Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#weight-vector),
 [Glossary: Relative Stake Weight](https://docs.learnbittensor.org/resources/glossary#relative-stake-weight)).
 
-This subnet context is part of the meaning. Relative stake weight is not a universal comparison
-across every Bittensor role; it is a proportional influence measure for the relevant subnet.
+- **Validator weights** — what the validator evaluated about miners.
+- **Relative stake weight** — how strongly that validator's signal counts.
 
-## Consensus Context
+## Distinction from Yuma Consensus
 
-Relative stake weight belongs near Yuma Consensus because validator influence matters when submitted
-signals are aggregated. Yuma Consensus uses validator rankings of miner performance to shape miner
-incentives and validator dividends
+Relative stake weight names comparative influence among validators on one subnet. That proportional
+scaling vocabulary is an input to aggregation, not the full mechanism that credits emission shares
+at the epoch boundary
+([Glossary: Relative Stake Weight](https://docs.learnbittensor.org/resources/glossary#relative-stake-weight),
+[Glossary: Stake Weight](https://docs.learnbittensor.org/resources/glossary#stake-weight)).
+
+Yuma Consensus reads the weight matrix, scales submissions by stake weight, applies clipping and
+bonding, and converts the result into miner incentives and validator dividends
 ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
-[Glossary: Relative Stake Weight](https://docs.learnbittensor.org/resources/glossary#relative-stake-weight)).
+[Emission: Distribution](https://docs.learnbittensor.org/learn/emissions#distribution)).
 
-For readers, the useful point is that relative stake weight is an input-side influence concept. It
-helps describe how validator signals are weighted before consensus results are understood.
+Readers should not treat relative stake weight as miner rank or a payout quote. It compares
+validator influence inside one subnet market; credited outcomes still depend on the settlement pass
+on that netuid
+([Understanding Subnets: Validator stake weight](https://docs.learnbittensor.org/subnets/understanding-subnets#validator-stake-weight)).
 
-## Validator-Weight Context
-
-Relative stake weight and validator weights answer different questions. Validator weights express a
-validator's miner evaluations, while relative stake weight describes the proportional influence of
-that validator's signal inside the subnet
-([Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights),
-[Glossary: Relative Stake Weight](https://docs.learnbittensor.org/resources/glossary#relative-stake-weight)).
-
-This keeps evaluation and influence separate. A validator weight says what was evaluated; relative
-stake weight helps explain how much influence that validator has in the relevant consensus setting.
+- **Relative stake weight** — proportional stake-based influence within one subnet's validator set.
+- **Yuma Consensus** — epoch-boundary settlement from stake-weighted weights to emission shares.
 
 ## Reader Boundary
 
@@ -82,73 +97,12 @@ Relative stake weight is proportional consensus vocabulary. Use stake weight for
 influence measure, validator weights for miner-evaluation signals, and Yuma Consensus for the
 aggregation process
 ([Glossary: Stake Weight](https://docs.learnbittensor.org/resources/glossary#stake-weight),
-[Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights),
+[Glossary: Weight Vector](https://docs.learnbittensor.org/resources/glossary#weight-vector),
 [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
-
-The stable article-level point is that relative stake weight explains a validator's proportional
-stake-based influence within a specific subnet's consensus context.
-
-## Development Stage Context
-
-The
-[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction#subnet-development)
-describes subnet development as moving from localnet to testnet and then mainnet. For Relative Stake
-Weight, this sequence gives readers a boundary for interpreting stake-weight examples and
-subnet-comparison notes.
-
-Localnet examples are isolated and reflect local chain state, so they are useful for controlled
-experiments rather than evidence of live Bittensor behavior. Testnet examples add shared
-non-production conditions, which can reveal integration behavior without touching mainnet state.
-
-On mainnet, Relative Stake Weight examples should be read as live production stake-weight behavior
-on the production Bittensor network.
-
-The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
-separates mainnet, testnet, and localnet, so outcomes from one environment should not be treated as
-proof of behavior in another.
-
-## The Denominator Is Total Validator Stake on the Subnet
-
-The
-[Glossary: Relative Stake Weight](https://docs.learnbittensor.org/resources/glossary#relative-stake-weight)
-defines relative stake weight as one validator's
-[stake weight](https://docs.learnbittensor.org/resources/glossary#stake-weight) divided by the total
-stake weight across validators on the same subnet. The result is a share of validator-side influence
-inside that subnet rather than an absolute TAO or alpha amount.
-
-When delegation moves on a subnet, the denominator can change even if one validator's own stake
-weight stays flat. Relative stake weight therefore tracks proportional standing inside the current
-validator set, not a fixed balance read in isolation.
-
-## The Same Absolute Stake Can Mean Different Relative Shares
-
-[Understanding Subnets: Validator stake weight](https://docs.learnbittensor.org/subnets/understanding-subnets#validator-stake-weight)
-documentation describes stake weight as the influence measure validators carry into consensus on a
-subnet. Relative stake weight compares that measure against other validators on the same netuid.
-
-Two validators with similar absolute stake weights on different subnets can therefore hold different
-relative shares because each subnet's validator total differs. Relative vocabulary always needs the
-subnet context that produced the proportion.
-
-## Stake-Weighted Aggregation Uses Those Proportional Shares
-
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) combines validator-submitted
-signals with stake-weighted aggregation rather than treating every validator vote equally. Relative
-stake weight names how much of that subnet-local weight pool one validator contributes before
-[consensus score](https://docs.learnbittensor.org/resources/glossary#consensus-score) clipping and
-[rank](https://docs.learnbittensor.org/resources/glossary#rank) aggregation proceed.
-
-That placement keeps relative stake weight on the influence side of consensus vocabulary.
-[Validator weights](https://docs.learnbittensor.org/resources/glossary#validator-weights) express
-what a validator scored; relative stake weight expresses how strongly that validator's signal counts
-inside the subnet's weighted merge.
 
 ## Further Reading
 
-- [Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)
-- [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)
 - [Glossary: Relative Stake Weight](https://docs.learnbittensor.org/resources/glossary#relative-stake-weight)
 - [Glossary: Stake Weight](https://docs.learnbittensor.org/resources/glossary#stake-weight)
-- [Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights)
 - [Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)
 - [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)

@@ -21,112 +21,110 @@ infoboxRows:
 
 A reserve ratio is the relationship between the TAO reserve and alpha reserve inside a Bittensor
 subnet pool. Each subnet pool pairs TAO with a subnet-specific alpha token, and the ratio between
-those reserve sides is central to Dynamic TAO pool behavior.
-
-References: [Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
-[Emission: TAO reserve injection](https://docs.learnbittensor.org/learn/emissions#tao-reserve-injection),
-[Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection)
-
-## Pool Pair Context
-
-Reserve ratio belongs to the paired reserve model. The TAO side and alpha side must be read together
-because the pool relationship gives subnet alpha its TAO-denominated pricing context.
-
-This makes the ratio a relationship term rather than an asset term. TAO reserve identifies the TAO
-side, alpha reserve identifies the subnet-token side, and reserve ratio identifies how those sides
-relate inside the pool.
-
-The ratio does not include every alpha amount associated with a subnet. Alpha outstanding is outside
-the reserve pool, while reserve ratio is about the TAO and alpha quantities inside the paired pool.
-
-References: [Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
-[Emission: TAO reserve injection](https://docs.learnbittensor.org/learn/emissions#tao-reserve-injection),
-[Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection)
-
-## Alpha Price Context
-
-Alpha price is read through the reserve relationship. A change in either reserve side can change the
-TAO-denominated context for subnet alpha, so reserve ratio is part of the explanation for why
-staking and unstaking through a subnet pool do not behave like a fixed one-token exchange
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
-
-Reserve ratio still is not the same as alpha price. The ratio names the pool-side proportion, while
-alpha price names how that relationship is interpreted as a TAO-per-alpha value.
-
-The reserve pair comes first; the TAO-per-alpha quote is derived from that pool context. Reserve
-ratio compares reserve sides, while alpha price expresses that comparison from the perspective of
-one unit of subnet alpha.
-
-References: [Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
-[Emissions](https://docs.learnbittensor.org/learn/emissions)
-
-## Slippage Context
-
-Slippage is a nearby but different concept. Staking or unstaking through a subnet pool can return a
-different amount than a static expectation because pool reserves move as actions interact with the
-reserve pair ([Understanding Slippage](https://docs.learnbittensor.org/learn/slippage)).
-
-Reserve ratio supplies part of that context. It describes the pool relationship before and around a
-conversion, while slippage describes the received-amount difference that can result when the pool
-relationship changes during the action
+those reserve sides is central to Dynamic TAO pool behavior
 ([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Emission: TAO reserve injection](https://docs.learnbittensor.org/learn/emissions#tao-reserve-injection),
+[Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection)).
+
+## What It Represents
+
+Reserve ratio names the proportion between TAO and alpha held inside a subnet's paired AMM pool. It
+helps readers interpret alpha price, slippage, and staking conversions on alpha subnets that
+maintain both reserve sides
+([Glossary: Reserve Ratio](https://docs.learnbittensor.org/resources/glossary#reserve-ratio),
+[Understanding Subnets: Price/Rate of Alpha Tokens](https://docs.learnbittensor.org/subnets/understanding-subnets#pricerate-of-alpha-tokens)).
+
+The root subnet (subnet zero) has no alpha currency and therefore no paired reserve ratio. Reserve
+ratio applies to alpha subnets with both TAO and alpha reserve sides
+([Glossary: Root Subnet](https://docs.learnbittensor.org/resources/glossary#root-subnetsubnet-zero)).
+
+Observed reserve-ratio values from one network environment should not be read as pool state on
+another ([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
+
+## Distinction from Impermanent Loss
+
+Reserve ratio is the proportion of TAO to alpha a subnet pool holds. Impermanent loss is the value
+drift a liquidity provider can bear as that ratio moves away from where the provider entered
+([Understanding Subnets: Liquidity Pools](https://docs.learnbittensor.org/subnets/understanding-subnets#liquidity-pools),
+[User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)).
+
+- **Reserve ratio** — the proportion of TAO to alpha a subnet pool holds.
+- **Impermanent loss** — the drift cost a liquidity provider can bear as that ratio moves.
+
+## Distinction from Alpha Price
+
+Alpha price is the TAO-denominated quote derived from paired reserves. Reserve ratio names the
+proportion between those reserve sides before a reader turns the pool state into a per-alpha quote
+([Understanding Subnets: Price/Rate of Alpha Tokens](https://docs.learnbittensor.org/subnets/understanding-subnets#pricerate-of-alpha-tokens)).
+
+- **Reserve ratio** — paired reserve proportion inside the pool.
+- **Alpha price** — TAO-denominated quote derived from those reserves.
+
+## Distinction from Alpha Outstanding
+
+Reserve ratio compares pool-held reserves. Alpha outstanding names alpha held outside the reserve
+pool ([Glossary: Reserve Ratio](https://docs.learnbittensor.org/resources/glossary#reserve-ratio),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+- **Reserve ratio** — comparative pool reserve measure.
+- **Alpha outstanding** — alpha held outside the reserve pool.
+
+## Distinction from Slippage
+
+Reserve ratio describes the TAO-to-alpha proportion in a subnet pool. Slippage is the
+received-amount gap when a conversion moves through that pool
+([Glossary: Reserve Ratio](https://docs.learnbittensor.org/resources/glossary#reserve-ratio),
 [Understanding Slippage](https://docs.learnbittensor.org/learn/slippage)).
 
-A slippage example combines the pool action with the reserve state. The reserve ratio helps explain
-the starting relationship; slippage explains the conversion result for the action.
+- **Reserve ratio** — paired reserve proportion in the pool.
+- **Slippage** — conversion gap after pool movement.
 
-References: [Understanding Slippage](https://docs.learnbittensor.org/learn/slippage),
-[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)
+## Distinction from Liquidity Positions
 
-## Emission Injection Context
+Liquidity positions add range-based depth inside a subnet pool. Reserve ratio still describes the
+paired TAO-and-alpha proportion that staking, unstaking, and swaps move through
+([User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
 
-Emission can change reserve context. TAO reserve injection adds TAO to subnet reserves, and alpha
-reserve injection grows the paired alpha side in relation to the TAO injection
+- **Reserve ratio** — overall paired reserve proportion in the pool.
+- **Liquidity position** — range-based depth a provider adds inside that pool.
+
+## Distinction from Emission Injection
+
+TAO reserve injection and alpha reserve injection add to one reserve side or grow the paired side in
+relation to injection. Reserve ratio describes the relationship between the sides after those
+quantities are considered together
 ([Emission: TAO reserve injection](https://docs.learnbittensor.org/learn/emissions#tao-reserve-injection),
 [Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection)).
 
-The reserve ratio is therefore useful when reading emission mechanics, but it is not the same as
-emission distribution. It describes the pool relationship, while emission distribution describes how
-value reaches miners, validators, stakers, and subnet creators
-([Emissions](https://docs.learnbittensor.org/learn/emissions)).
+- **Reserve ratio** — relationship between TAO and alpha reserves in the pool.
+- **Emission injection** — additions to one or both reserve sides from emission.
 
-Reserve ratio is also different from TAO reserve injection and alpha reserve injection individually.
-Those terms describe additions to one reserve side; reserve ratio describes the relationship between
-the sides after the reserve quantities are considered together.
+## Distinction from Yuma Consensus
 
-References:
-[Emission: TAO reserve injection](https://docs.learnbittensor.org/learn/emissions#tao-reserve-injection),
-[Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection),
-[Emissions](https://docs.learnbittensor.org/learn/emissions)
+Reserve ratio is the numeric relationship between TAO and alpha sides of a subnet liquidity pool. It
+names pool-balance math used in conversion quotes, not the recurring settlement step that converts
+validator weight submissions into emission shares
+([Glossary: Reserve Ratio](https://docs.learnbittensor.org/resources/glossary#reserve-ratio),
+[Slippage](https://docs.learnbittensor.org/learn/slippage)).
 
-## Liquidity Context
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on each subnet. It reads
+the weight matrix from eligible validators, applies clipping and bonding, and converts the result
+into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission: Distribution](https://docs.learnbittensor.org/learn/emissions#distribution)).
 
-Liquidity positions sit near reserve-ratio vocabulary because they add depth around subnet pool
-ranges. The core reserve ratio still refers to the pool's TAO-and-alpha reserve relationship, while
-liquidity positions describe additional pool depth around that structure
-([User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)).
+Earlier sections separate reserve ratio from emission injection and from alpha reserve inventory.
+Pool-side ratios support staking conversions; Yuma settles evaluation signals from eligible
+validators on that netuid—not the reserve ratio calculation itself
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
 
-This keeps reserve ratio from becoming a liquidity-position strategy term. It names the pool
-relationship itself, not whether an external liquidity range is appropriate or how a position is
-managed ([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+Readers should treat reserve ratio as pool-math vocabulary on one netuid, and Yuma as the
+epoch-boundary mechanism that allocates subnet rewards from consensus while validators remain
+active.
 
-Liquidity positions add depth around the pool; reserve ratio describes the paired reserves inside
-the pool. They describe different layers of the same subnet-pool context.
-
-References: [User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions),
-[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)
-
-## Mechanism Context
-
-Some subnets can run multiple incentive mechanisms, but reserve ratio remains a pool-side concept.
-Mechanism-specific scoring and bonds belong to incentive design, while reserve ratio belongs to the
-shared TAO-and-alpha pool relationship.
-
-A mechanism can define what miners or validators do, while the reserve ratio describes the pool
-relationship around subnet alpha and TAO.
-
-References:
-[Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets)
+- **Reserve ratio** — numeric TAO-and-alpha reserve relationship in a subnet pool.
+- **Yuma Consensus** — epoch-boundary settlement from eligible validator weights to emission shares.
 
 ## Reader Boundary
 
@@ -135,81 +133,22 @@ subnet pool. Concrete examples require the selected subnet, network environment,
 pool context
 ([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
 
-The narrow use is the clearest one: reserve ratio means the relationship between the TAO reserve and
-alpha reserve in a subnet pool. Emissions, slippage, liquidity positions, and incentive mechanisms
-add nearby context.
+## Distinction from TAO Reserve
 
-## Constant Product Governs Reserve Shifts
+A reserve ratio and the TAO reserve relate as a derived ratio and one of its inputs. The TAO reserve
+is the TAO-side balance held in a subnet's liquidity pool, while the reserve ratio expresses the
+relationship between that TAO reserve and the alpha reserve — the proportion that governs price and
+slippage
+([Glossary: Reserve Ratio](https://docs.learnbittensor.org/resources/glossary#reserve-ratio),
+[Emission: TAO reserve injection](https://docs.learnbittensor.org/learn/emissions#tao-reserve-injection),
+[Understanding Slippage](https://docs.learnbittensor.org/learn/slippage)).
 
-The [Understanding Slippage](https://docs.learnbittensor.org/learn/slippage) documentation describes
-each Bittensor subnet as a constant product automated market maker pool. Accepted trades keep the
-product of the TAO and alpha quantities held in reserve the same before and after the swap.
-
-That pairing rule is why reserve ratio is a two-sided term. When
-[staking](https://docs.learnbittensor.org/resources/glossary#staking) adds TAO to one reserve side,
-the pool must draw the matching alpha movement from the other side so the constant-product
-relationship holds
-([Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
-
-Reserve ratio therefore names the reserve relationship those paired sides satisfy during pool
-conversions. It describes the starting proportion between TAO and alpha in the pool, not the
-post-trade amount difference that slippage vocabulary covers when a realized conversion differs from
-a static quote ([Glossary: Slippage](https://docs.learnbittensor.org/resources/glossary#slippage)).
-
-References: [Understanding Slippage](https://docs.learnbittensor.org/learn/slippage),
-[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)
-
-## Matched Injection Preserves the Ratio
-
-Official emission documentation states that
-[alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection)
-adds alpha to the paired alpha side in proportion to TAO reserve injection so the subnet pool can
-grow without the injection step changing alpha price.
-
-In reserve-ratio terms, that matched reserve growth keeps the proportion between the TAO and alpha
-sides aligned with the current pool quote. Both sides can increase together while the relationship
-between them stays steady at the moment of injection
-([Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection)).
-
-That behavior is different from user-driven pool activity. Emission can deepen both reserve sides
-through a coordinated injection step, while staking and unstaking change the ratio through
-constant-product conversions that move one side relative to the other
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
-
-References:
-[Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection),
-[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)
-
-## Root Subnet Skips Paired Reserves
-
-The [Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)
-documentation describes the root subnet, also called subnet zero, as the only subnet without its own
-alpha currency. Validators can register there and TAO holders can stake to them, but that path does
-not create the paired TAO-and-alpha reserve structure used by alpha subnets
-([Glossary: Root Subnet](https://docs.learnbittensor.org/resources/glossary#root-subnetsubnet-zero)).
-
-Reserve ratio therefore fits alpha subnets that maintain both reserve sides inside an AMM pool. Root
-staking stays in subnet-agnostic TAO stake language rather than in reserve-ratio reading, because
-there is no alpha reserve side to pair with TAO reserve on subnet zero.
-
-That boundary keeps reserve-ratio claims scoped to subnets that actually run paired pool reserves,
-not to every staking context on the network
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
-
-## Development Stage Context
-
-Mainnet, testnet, and localnet are separate contexts for observed reserve data. The concept can be
-explained across those environments, but an observed reserve-ratio value belongs to the network and
-subnet where it was observed
-([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
-[Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)).
+- **TAO reserve** — the TAO-side balance in a subnet's liquidity pool.
+- **Reserve ratio** — the proportion between the TAO and alpha reserves.
 
 ## Further Reading
 
-- [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)
 - [Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)
-- [Understanding Slippage](https://docs.learnbittensor.org/learn/slippage)
-- [Glossary: Slippage](https://docs.learnbittensor.org/resources/glossary#slippage)
+- [Glossary: Reserve Ratio](https://docs.learnbittensor.org/resources/glossary#reserve-ratio)
 - [Emission: TAO reserve injection](https://docs.learnbittensor.org/learn/emissions#tao-reserve-injection)
-- [Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection)
-- [User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)
+- [Understanding Slippage](https://docs.learnbittensor.org/learn/slippage)

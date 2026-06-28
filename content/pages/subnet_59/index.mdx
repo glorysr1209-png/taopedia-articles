@@ -84,20 +84,6 @@ repository is [babelbit/babelbit_subnet](https://github.com/babelbit/babelbit_su
 source of truth for the competition format and scoring described above. Live subnet data is
 available on [TaoStats](https://taostats.io/subnets/59).
 
-## Relationship to Yuma Consensus
-
-Subnet 59 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert the
-interpretation-score weight vectors that validators submit into the emission shares distributed to
-miners and validators within the subnet each tempo. The linked documentation describes how validator
-weight submissions are aggregated into consensus weights for each miner registered on the subnet.
-
-In Babelbit's context, validators run speech-to-speech interpretation challenges and score miner
-submissions against the subnet's interpretation criteria — weighting meaning accuracy, latency, and
-naturalness — then translate those scores into weight vectors for the subnet. The
-[Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes how those
-consensus weights determine each participant's share of the subnet's accumulated emission each
-tempo.
-
 ## Development Stage Context
 
 The
@@ -122,6 +108,55 @@ the mechanism that applies on the production network.
 The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. An interpretation score or emission outcome from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Distinction from Yuma Consensus
+
+Babelbit on netuid 59 is a simultaneous speech-to-speech interpreter subnet where miners improve
+low-latency interpretation systems and validators score outputs on meaning delivery under time
+pressure. That live-interpretation vocabulary names how Babelbit measures speech quality on netuid
+59, not the on-chain step that turns validator weight submissions into emission shares each tempo
+([babelbit/babelbit_subnet](https://github.com/babelbit/babelbit_subnet),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on the selected netuid. It
+reads the weight matrix from eligible validators, applies clipping and bonding, and converts the
+result into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Earlier sections separate interpretation quality from literal translation accuracy. Miners compete
+in qualifying rounds and The Arena on phrase-completion latency, paraphrasing, and natural spoken
+output. Yuma aggregates the weight signals that flow from that challenge-based scoring path rather
+than judging speech samples itself ([Babelbit website](https://babelbit.ai),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+Two-phase emission splits therefore sit upstream of settlement. Yuma still credits emissions from
+included validator weights on netuid 59 once the tempo closes
+([babelbit/babelbit_subnet](https://github.com/babelbit/babelbit_subnet),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Readers should treat Babelbit as the low-latency speech-interpretation protocol on netuid 59, and
+Yuma Consensus as the recurring mechanism that allocates rewards from validator weights each tempo.
+
+- **Subnet 59 (Babelbit)** — simultaneous speech-to-speech interpreter subnet with two-phase
+  competition scoring.
+- **Yuma Consensus** — epoch-boundary settlement from validator weights to emission shares on a task
+  subnet
+  ([Yuma Consensus: Validator emissions](https://docs.learnbittensor.org/learn/yuma-consensus#validator-emissions)).
+
+## Reader Boundary
+
+Subnet 59 Babelbit should not be read as generic Bittensor subnet documentation, a text-only machine
+translation benchmark, or a claim that word-for-word accuracy is the only evaluation target. The
+project materials frame the goal as low-latency speech-to-speech interpretation, where paraphrasing,
+compression, and natural spoken delivery can matter as much as literal translation
+([Babelbit repository](https://github.com/babelbit/babelbit_subnet)).
+
+It is also not a generic consumer translation service description. Subnet rewards are tied to the
+validator-run competition and scoring process described in the repository, and the resulting weight
+vectors still flow through Yuma Consensus to determine emissions each tempo
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
 
 ## Further Reading
 

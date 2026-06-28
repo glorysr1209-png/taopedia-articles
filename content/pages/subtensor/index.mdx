@@ -32,19 +32,144 @@ of it. Subnets define work and evaluation contexts; Subtensor supplies the share
 where recorded activity, consensus results, and tokenomics flow are anchored
 ([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
 
-## System of Record
+## Distinction from Mainchain
 
-Subtensor records the protocol-side history that Bittensor relies on for balances, transactions,
-rankings, staking context, and subnet-related outcomes. This system-of-record role is broader than
-any one subnet application, because many subnet markets use the same underlying chain layer
-([Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor)).
+Subtensor and mainchain name related but distinct concepts. Subtensor names Bittensor's layer 1
+blockchain and system of record for transactions and rankings, while mainchain names the primary
+production network context
+([Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor),
+[Glossary: Mainchain](https://docs.learnbittensor.org/resources/glossary#mainchain),
+[Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
 
-That boundary keeps the vocabulary precise. A subnet can define the task and evaluation design for a
-market, while Subtensor records the chain-side activity around that market. The article-level term
-Subtensor therefore points to the record layer, not to a particular market's work product
-([Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction)).
+- **Subtensor** — the layer 1 blockchain and system of record.
+- **Mainchain** — the primary production network context.
 
-## Consensus and Incentive Context
+## Distinction from Public Subtensor
+
+Subtensor names the chain layer that records network state. Public Subtensor names publicly
+reachable access to that Subtensor chain layer
+([Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor),
+[Glossary: Public Subtensor](https://docs.learnbittensor.org/resources/glossary#public-subtensor)).
+
+- **Subtensor** — the layer 1 blockchain and system of record.
+- **Public Subtensor** — public access surface for the Subtensor chain layer.
+
+A useful boundary to keep is that Subtensor names where activity is recorded and ordered, not the
+logic that decides rewards. Documentation describes Subtensor as the blockchain layer that accepts
+signed actions and stores state, while Yuma Consensus is the separate process that interprets
+submitted weights into outcomes
+([Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+For readers, this separates "where it is written" from "how it is decided." Extrinsics enter
+Subtensor history as signed actions, and events and storage expose what was recorded, but the
+consensus calculation that turns weights into incentives is its own mechanism
+([Subtensor Extrinsics](https://docs.learnbittensor.org/subtensor-api/extrinsics)).
+
+That layering also explains why the same chain underlies every subnet. Subtensor provides the shared
+record and action surface, while each subnet defines its own task and scoring on top, so the chain
+layer stays constant even as subnet logic differs
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+## Distinction from Proposal
+
+Subtensor is Bittensor's layer-one blockchain and system of record. A proposal is a governance item
+submitted for Senate review that, if accepted, can affect privileged Subtensor behavior through the
+governance process
+([Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor),
+[Governance Overview](https://docs.learnbittensor.org/governance)).
+
+- **Subtensor** — the chain layer and system of record.
+- **Proposal** — a governance item reviewed by the Senate.
+
+## Distinction from BTCLI Permissions
+
+Subtensor names Bittensor's layer 1 blockchain and system of record. BTCLI permissions name which
+forms of wallet authority are required before CLI actions can interact with that chain layer
+([Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor),
+[Bittensor CLI: Permissions Guide](https://docs.learnbittensor.org/btcli/btcli-permissions)).
+
+- **Subtensor** — the chain layer itself.
+- **BTCLI permissions** — wallet authority required before CLI actions reach that layer.
+
+## Distinction from Bittensor Platform Components
+
+Subtensor and Bittensor platform components name one chain layer and the wider orientation map that
+contains it. Platform components keeps subnets, chain state, tokens, roles, tools, and network
+environments in one frame, while Subtensor names Bittensor's layer 1 blockchain and system of record
+for transactions and rankings
+([Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction),
+[Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor),
+[Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
+
+- **Bittensor platform components** — the high-level map across subnets, chain, tokens, roles,
+  tools, and networks.
+- **Subtensor** — the layer 1 chain that records state and runs consensus.
+
+## Distinction from Bittensor EVM Smart Contracts
+
+Bittensor EVM smart contracts are Ethereum-compatible programs executed on Subtensor's EVM runtime.
+Subtensor is Bittensor's layer 1 blockchain that records state and runs consensus
+([Bittensor EVM Smart Contracts](https://docs.learnbittensor.org/evm-tutorials),
+[Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor)).
+
+- **Bittensor EVM smart contracts** — application-layer EVM execution on Bittensor.
+- **Subtensor** — the chain layer that hosts that runtime and records outcomes.
+
+Contract deployment changes EVM-side state on Subtensor; it does not replace subnet incentive
+settlement through Yuma Consensus
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+## Distinction from Yuma Consensus
+
+Subtensor is Bittensor's layer 1 blockchain and system of record for extrinsics, balances, and
+subnet state. It names the chain layer that stores all on-chain data, not the recurring settlement
+step that converts validator weight submissions into emission shares on one netuid
+([Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor),
+[Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on each subnet. It reads
+the weight matrix from eligible validators, applies clipping and bonding, and converts the result
+into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Earlier sections separate Subtensor from EVM contract deployment and from Bittensor networks.
+Subtensor records weight submissions and state changes; Yuma settles evaluation signals from
+eligible validators on a selected netuid—not the chain layer label itself
+([Glossary: Weight Matrix](https://docs.learnbittensor.org/resources/glossary#weight-matrix)).
+
+Readers should treat Subtensor as the protocol's blockchain layer, and Yuma as the epoch-boundary
+mechanism that allocates subnet rewards from consensus while validators remain active.
+
+- **Subtensor** — blockchain layer and system of record.
+- **Yuma Consensus** — epoch-boundary settlement from eligible validator weights to emission shares.
+
+## Distinction from Bittensor Networks
+
+Bittensor networks and Subtensor answer different scope questions. Bittensor networks name which
+environment an observation belongs to, while Subtensor names the chain layer that records state and
+processes extrinsics within each environment
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
+[Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+- **Bittensor networks** — environment label (mainnet, testnet, localnet).
+- **Subtensor** — the chain layer operating inside each environment.
+
+## Distinction from Fast Blocks
+
+Fast blocks and Subtensor name a timing configuration and the blockchain it runs on. Subtensor is
+the Bittensor blockchain that records state and processes transactions, while fast blocks are a
+local-development mode that runs a Subtensor instance with accelerated 250 millisecond block
+production, so fast blocks are a setting applied to a local Subtensor chain rather than a separate
+chain ([Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor),
+[Glossary: Fast blocks](https://docs.learnbittensor.org/resources/glossary#fast-blocks)).
+
+- **Subtensor** — the Bittensor blockchain that records state and processes transactions.
+- **Fast blocks** — a local mode that runs Subtensor with accelerated block production.
+
+## Distinction from Consensus
 
 Yuma Consensus runs within the Subtensor context. Validator rankings of miner performance are
 aggregated into miner incentives and validator dividends, and those outcomes belong to Bittensor's
@@ -55,9 +180,22 @@ This does not make Subtensor a synonym for Yuma Consensus. Subtensor names the c
 recording context; Yuma Consensus names a consensus process that uses validator evaluations to shape
 reward allocation. Keeping the terms separate helps distinguish the protocol layer from one of the
 processes that runs inside it
-([Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights)).
+([Glossary: Weight Vector](https://docs.learnbittensor.org/resources/glossary#weight-vector)).
 
-## Chain Vocabulary Context
+## Distinction from Emission
+
+Subtensor names the chain layer that records state and processes extrinsics. Emission names the
+broader reward and injection flow across the network
+([Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+- **Subtensor** — blockchain layer anchoring recorded activity.
+- **Emission** — broader reward and allocation flow.
+
+Chain vocabulary and flow vocabulary answer different scope questions
+([Emissions](https://docs.learnbittensor.org/learn/emissions)).
+
+## Distinction from Chain Vocabulary
 
 Subtensor is built on Substrate within the Polkadot SDK stack. That foundation explains why related
 Bittensor references use vocabulary such as blocks, runtime storage, and extrinsics when discussing
@@ -68,45 +206,13 @@ recorded activity on the chain
 Those neighboring terms answer narrower questions. A block is an ordered unit of chain data, and an
 extrinsic is a signed action intended for chain inclusion. Subtensor is the broader blockchain layer
 where those units and actions fit
-([Glossary: Extrinsics](https://docs.learnbittensor.org/resources/glossary#extrinsics)).
+([Subtensor Extrinsics](https://docs.learnbittensor.org/subtensor-api/extrinsics)).
 
 This also explains why Subtensor reference pages discuss storage, events, and extrinsics as related
 surfaces. They describe different ways the chain layer exposes state, records activity, and accepts
 submitted actions ([Subtensor Storage](https://docs.learnbittensor.org/subtensor-api/storage),
 [Subtensor Events](https://docs.learnbittensor.org/subtensor-api/events),
 [Subtensor extrinsics](https://docs.learnbittensor.org/subtensor-api/extrinsics)).
-
-## Network Context
-
-Subtensor can be discussed across Bittensor network environments. Mainnet, testnet, and localnet are
-separate contexts, so an example from one environment should not be treated as evidence for every
-other environment
-([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
-[Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)).
-
-That distinction is especially useful for local development and testing examples. A local chain can
-illustrate the Subtensor concept in isolation, while a shared testing environment can show networked
-behavior without carrying mainnet meaning. Subtensor remains the chain-layer concept in each case,
-but the environment changes what an observation can prove
-([Glossary: Local Blockchain](https://docs.learnbittensor.org/resources/glossary#local-blockchain)).
-
-For article prose, that means Subtensor examples should keep the environment label attached. The
-Bittensor Networks reference separates mainnet, testnet, and localnet, while the introduction uses
-those environments to describe the development flow
-([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
-[Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)).
-
-## Emission Context
-
-Subtensor is also the chain context for emission processing. Emission describes the broader creation
-and allocation flow for TAO and alpha, while Subtensor is the system of record around the chain-side
-incentive outcomes ([Emissions](https://docs.learnbittensor.org/learn/emissions),
-[Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor)).
-
-Emission and Subtensor therefore answer different questions. Emission explains the reward and
-allocation flow; Subtensor names the blockchain layer where recorded activity and incentive outcomes
-are anchored ([Emissions](https://docs.learnbittensor.org/learn/emissions),
-[Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor)).
 
 ## Reader Boundary
 
@@ -125,51 +231,16 @@ network access, or node-operation details
 [Subtensor extrinsics](https://docs.learnbittensor.org/subtensor-api/extrinsics),
 [Subtensor Nodes](https://docs.learnbittensor.org/subtensor-nodes)).
 
-## Metagraph State Is Recorded on Subtensor
-
-The [Subnet Metagraph](https://docs.learnbittensor.org/subnets/metagraph) documentation describes
-the metagraph as implemented on the Bittensor blockchain (Subtensor) as a Rust data structure. On a
-subnet such as [netuid](https://docs.learnbittensor.org/resources/glossary#netuid) 1, neuron fields
-therefore live in Subtensor's recorded state rather than in a separate off-chain ledger.
-
-That placement keeps Subtensor as the system-of-record layer beneath subnet markets. Subnets define
-evaluation context; Subtensor stores the structured participant snapshot readers query at a block
-height ([Glossary: Metagraph](https://docs.learnbittensor.org/resources/glossary#metagraph)).
-
-## Extrinsics Are the Signed Action Surface
-
-[Subtensor extrinsics](https://docs.learnbittensor.org/subtensor-api/extrinsics) documentation
-describes extrinsics as the runtime actions participants submit for chain inclusion. Registration,
-staking moves, weight commits, and governance calls therefore enter Subtensor history as signed
-extrinsics rather than as informal off-chain messages.
-
-Subtensor names the chain layer that accepts those actions; each extrinsic still carries its own
-meaning from the relevant mechanism reference once included in a
-[block](https://docs.learnbittensor.org/resources/glossary#block).
-
-## Events and Storage Expose Post-Inclusion Records
-
-After inclusion, Subtensor exposes activity through complementary surfaces.
-[Subtensor Events](https://docs.learnbittensor.org/subtensor-api/events) name runtime records
-emitted during processing, while
-[Subtensor Storage](https://docs.learnbittensor.org/subtensor-api/storage) exposes readable state
-entries. Together they help interpret what the chain recorded once an extrinsic is accepted.
-
-Those references answer post-inclusion questions. Pending
-[mempool](https://docs.learnbittensor.org/resources/glossary#mempool) visibility concerns what can
-be seen before a block exists; events and storage concern recorded chain context afterward.
-
 ## Further Reading
 
 - [Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)
 - [Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor)
-- [Glossary: Extrinsics](https://docs.learnbittensor.org/resources/glossary#extrinsics)
 - [Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction)
 - [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
 - [Emissions](https://docs.learnbittensor.org/learn/emissions)
 - [Subtensor Storage](https://docs.learnbittensor.org/subtensor-api/storage)
 - [Subtensor Events](https://docs.learnbittensor.org/subtensor-api/events)
 - [Subtensor extrinsics](https://docs.learnbittensor.org/subtensor-api/extrinsics)
-- [Glossary: Extrinsics](https://docs.learnbittensor.org/resources/glossary#extrinsics)
+- [Subnet Metagraph](https://docs.learnbittensor.org/subnets/metagraph)
 - [Subtensor Nodes](https://docs.learnbittensor.org/subtensor-nodes)
 - [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)

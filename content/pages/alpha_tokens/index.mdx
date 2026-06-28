@@ -23,47 +23,75 @@ infoboxRows:
 Alpha tokens are subnet-specific assets in Bittensor. They are separate from TAO and give each
 subnet its own tokenomics context for emissions, staking, and liquidity pools
 ([Emission](https://docs.learnbittensor.org/learn/emissions),
-[Glossary: Alpha](https://docs.learnbittensor.org/resources/glossary#alpha),
-[Glossary: TAO](https://docs.learnbittensor.org/resources/glossary#tao),
+[Glossary: TAO](https://docs.learnbittensor.org/resources/glossary#tao-tau),
 [Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
 
 The term is broad alpha-side vocabulary. It names the subnet-specific asset family rather than one
 pool reserve, one price, or one staking action.
 
-## Subnet Asset
+## Distinction from TAO
 
-An alpha token represents value inside a specific subnet rather than across the whole Bittensor
-network. TAO remains the network asset, while alpha tokens belong to subnet-level tokenomics
+Alpha tokens and TAO name a subnet-specific asset and the network asset. Alpha tokens give each
+subnet its own token context, while TAO is the network-scoped asset that exists across the whole
+Bittensor network ([Glossary: TAO](https://docs.learnbittensor.org/resources/glossary#tao-tau),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+- **Alpha tokens** — subnet-scoped assets local to each subnet.
+- **TAO** — the network-scoped asset across Bittensor.
+
+## Distinction from Alpha Reserve
+
+Alpha tokens name the subnet-specific asset participants hold and trade. Alpha reserve names the
+alpha held inside the subnet's pool used in conversion math
+([Glossary: Alpha Tokens](https://docs.learnbittensor.org/resources/glossary#alpha-tokens),
+[Glossary: Alpha Reserve](https://docs.learnbittensor.org/resources/glossary#alpha-reserve)).
+
+- **Alpha tokens** — subnet-scoped asset broadly, including participant-held alpha.
+- **Alpha reserve** — alpha held inside the subnet pool.
+
+Asset vocabulary and pool-inventory vocabulary answer different accounting questions
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+## Distinction from Yuma Consensus
+
+Alpha tokens are the subnet-scoped asset traded and held inside one netuid's market. They name the
+tokenomics unit for that subnet, not the recurring settlement step that converts validator weight
+submissions into emission shares
+([Glossary: Alpha Tokens](https://docs.learnbittensor.org/resources/glossary#alpha-tokens),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on each subnet. It reads
+the weight matrix from eligible validators, applies clipping and bonding, and converts the result
+into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Earlier sections separate alpha tokens from alpha reserve pool inventory and from TAO. Alpha names
+the subnet asset; Yuma settles evaluation signals from eligible validators on that netuid—not the
+token label or pool balance itself
+([Glossary: Alpha Reserve](https://docs.learnbittensor.org/resources/glossary#alpha-reserve)).
+
+Readers should treat alpha tokens as subnet-market asset vocabulary on one netuid, and Yuma as the
+epoch-boundary mechanism that allocates rewards from consensus while validators remain active.
+
+- **Alpha tokens** — subnet-scoped asset inside a subnet market.
+- **Yuma Consensus** — epoch-boundary settlement from eligible validator weights to emission shares.
+
+## Distinction from Halving
+
+Alpha tokens also have subnet-level halving context. Halving mechanisms distinguish network-level
+TAO halving from subnet-level alpha halving
+([Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving)).
+
+That distinction matters because the word "halving" can apply at different asset scopes. A TAO
+halving statement and an alpha halving statement identify different asset scopes.
+
+Alpha price is another narrower alpha-side term. It is the TAO-denominated quote derived from a
+subnet's TAO reserve and alpha reserve, while alpha tokens refer to the asset being priced
 ([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
 [Emission](https://docs.learnbittensor.org/learn/emissions)).
 
-TAO and alpha-token language stay separate. A TAO supply or emission statement is not automatically
-a statement about a subnet's alpha-token context.
-
-The subnet label is part of the asset context. Two subnets can both use alpha-token vocabulary
-without sharing the same pool, reserve, staking, or emission setting.
-
-That subnet label is the main reader cue. Alpha-token statements need the relevant subnet because
-the asset is not a single network-wide pool token
-([Glossary: Alpha](https://docs.learnbittensor.org/resources/glossary#alpha),
-[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
-
-## Emissions and Pools
-
-Bittensor emission uses both TAO and subnet-specific alpha tokens. TAO enters subnet contexts, while
-alpha tokens appear in subnet-level reward and reserve flows
-([Emission](https://docs.learnbittensor.org/learn/emissions),
-[Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection)).
-
-Subnets use paired TAO and alpha reserve contexts. Each subnet can be read as an automated market
-maker with TAO and subnet-specific alpha reserves
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
-
-That means alpha tokens are not only reward vocabulary. They are also part of the subnet pool design
-that supports Dynamic TAO tokenomics. TAO is network-scoped; alpha tokens are subnet-scoped assets
-used inside each subnet's emission and pool context.
-
-## Reserve and Outstanding Context
+## Distinction from Alpha Outstanding
 
 Alpha reserve is related but narrower than alpha tokens. It points to the pool-held side of a
 subnet's alpha context, while alpha tokens refer to the subnet-specific asset more broadly
@@ -84,34 +112,6 @@ in tokenomics references, while alpha tokens remain the subnet-specific asset fr
 
 It does not replace the reserve, outstanding, price, or halving terms.
 
-## Staking and Delegation
-
-Outside the root subnet, stake can be represented in a subnet's alpha units. Delegation places
-subnet alpha in staking context, while slippage explains why pool conditions matter when TAO and
-alpha interact ([Delegation](https://docs.learnbittensor.org/staking-and-delegation/delegation),
-[Slippage](https://docs.learnbittensor.org/learn/slippage)).
-
-Alpha-token staking language stays scoped. It describes subnet-denominated stake context, not TAO
-itself.
-
-When TAO and alpha interact through a pool, the pool context matters for how the relationship is
-read. Alpha-token vocabulary belongs with the subnet and pool setting being discussed.
-
-## Halving and Price Context
-
-Alpha tokens also have subnet-level halving context. Halving mechanisms distinguish network-level
-TAO halving from subnet-level alpha halving
-([Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving),
-[Glossary: Alpha Halving](https://docs.learnbittensor.org/resources/glossary#alpha-halving)).
-
-That distinction matters because the word "halving" can apply at different asset scopes. A TAO
-halving statement and an alpha halving statement identify different asset scopes.
-
-Alpha price is another narrower alpha-side term. It is the TAO-denominated quote derived from a
-subnet's TAO reserve and alpha reserve, while alpha tokens refer to the asset being priced
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
-[Emission](https://docs.learnbittensor.org/learn/emissions)).
-
 ## Reader Boundary
 
 Alpha tokens are the right term when the focus is the subnet-specific asset. If the focus is
@@ -125,55 +125,29 @@ precise
 Those distinctions keep alpha tokens focused on subnet asset vocabulary, not a staking walkthrough,
 pool calculation, or full explanation of Dynamic TAO.
 
-## Each Subnet Issues Its Own Alpha Asset
+## Distinction from Protocol Alpha
 
-The [Glossary: Alpha Tokens](https://docs.learnbittensor.org/resources/glossary#alpha-tokens)
-describes alpha as a subnet-specific asset used in staking, emissions, and liquidity-pool contexts.
-Alpha tokens therefore belong to a selected subnet market rather than to one global ticker shared
-across every subnet
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+Alpha tokens and protocol alpha are different holdings of the same subnet currency. Alpha tokens are
+the subnet's tradeable units that stakers receive and hold, while protocol alpha is alpha held by
+the protocol itself rather than circulating among participants, so the two describe staker-held
+versus protocol-held alpha
+([Glossary: Protocol Alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha),
+[Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
 
-For readers, alpha-token claims should keep the subnet context visible.
-
-## Narrower Alpha Labels Name Specific Pool Sides
-
-Alpha price, alpha reserve, alpha outstanding, and alpha halving each name a more specific part of
-subnet alpha vocabulary than alpha tokens alone
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
-[Glossary: Alpha Tokens](https://docs.learnbittensor.org/resources/glossary#alpha-tokens)).
-
-Using the narrower label keeps pool-side and emission-side claims precise.
-
-## Network Reading
-
-Bittensor separates mainnet, testnet, and localnet environments. Alpha-token examples from one
-environment do not automatically describe another because subnet pools, reserve values, and staking
-conditions can differ
-([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
-[Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)).
-
-Localnet examples are isolated development examples. Testnet examples are shared non-production
-examples. Mainnet alpha-token interpretation concerns production Dynamic TAO behavior.
-
-The concise reading is: alpha tokens are subnet-specific assets used across emissions, staking, and
-liquidity-pool contexts. TAO, alpha reserve, alpha outstanding, alpha price, alpha halving, and
-subnet weights name narrower or neighboring parts of the tokenomics model.
-
-## Related docs
-
-- [Dynamic TAO](https://docs.learnbittensor.org/learn/introduction#dynamic-tao)
+- **Alpha tokens** — the tradeable subnet units stakers receive and hold.
+- **Protocol alpha** — alpha held by the protocol rather than circulating.
 
 ## Further Reading
 
+- [Dynamic TAO](https://docs.learnbittensor.org/learn/introduction#dynamic-tao)
 - [Emission](https://docs.learnbittensor.org/learn/emissions)
-- [Glossary: Alpha](https://docs.learnbittensor.org/resources/glossary#alpha)
-- [Glossary: TAO](https://docs.learnbittensor.org/resources/glossary#tao)
+- [Glossary: TAO](https://docs.learnbittensor.org/resources/glossary#tao-tau)
 - [Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection)
 - [Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)
 - [Delegation](https://docs.learnbittensor.org/staking-and-delegation/delegation)
 - [Slippage](https://docs.learnbittensor.org/learn/slippage)
 - [Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving)
-- [Glossary: Alpha Halving](https://docs.learnbittensor.org/resources/glossary#alpha-halving)
 - [Glossary: Protocol Alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha)
 - [Glossary: Subnet Weights](https://docs.learnbittensor.org/resources/glossary#subnet-weights)
 - [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)

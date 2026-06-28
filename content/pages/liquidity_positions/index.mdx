@@ -29,100 +29,121 @@ about mining, validation, or subnet work evaluation.
 In plain language, liquidity positions answers who supplies range-based depth to a subnet pool and
 under what range condition. It is not a staking position with a validator, a mining role, or a
 subnet governance action
-([Glossary: Liquidity Positions](https://docs.learnbittensor.org/resources/glossary#liquidity-positions)).
+([User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)).
 
 The distinction from staking matters. Staking attaches TAO or alpha support through a subnet's
 delegation model; a liquidity position supplies depth to the subnet pool for conversion use. Both
 involve subnet assets, but the role is different.
 
-## Pool Role
+## Distinction from Staking
 
-Bittensor subnets use liquidity pools with TAO and subnet alpha sides
-([Understanding Subnets: Liquidity pools](https://docs.learnbittensor.org/subnets/understanding-subnets#liquidity-pools)).
+Staking converts TAO through the pool into a delegated position behind a validator hotkey. Liquidity
+positions commit TAO and alpha inventory inside chosen price ranges for pool depth and fees
+([Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation),
+[User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)).
 
-A liquidity position is a contribution inside that pool setting. It adds range-based liquidity to a
-subnet pool rather than replacing the pool's reserve structure.
+Staking names validator support; liquidity positions name range-based pool supply.
 
-That means liquidity-position vocabulary starts from the same TAO-and-alpha pool described by the
-subnet reserve model. TAO reserve and alpha reserve describe the pool sides; liquidity position
-describes supplied depth around that pool
-([Understanding Subnets: Liquidity pools](https://docs.learnbittensor.org/subnets/understanding-subnets#liquidity-pools)).
+Documentation separates adding range liquidity inside a subnet pool from staking TAO behind a
+validator hotkey. Staking converts TAO through the pool into an alpha-denominated delegated
+position, while liquidity positions commit both TAO and alpha inventory inside chosen price ranges
+([Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation),
+[User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions),
+[Understanding Subnets: Liquidity Pools](https://docs.learnbittensor.org/subnets/understanding-subnets#liquidity-pools)).
 
-This makes liquidity positions pool-depth terms rather than reward-role terms. The position belongs
-to the pool structure, while mining, validation, and staking describe other subnet roles
-([Understanding Subnets: Liquidity pools](https://docs.learnbittensor.org/subnets/understanding-subnets#liquidity-pools)).
+For readers, liquidity-position vocabulary names pool-depth commitments and fee exposure, not
+validator ranking or weight submission. Staking vocabulary names support behind a hotkey and
+dividend participation
+([Glossary: Protocol Alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha),
+[Glossary: Subnet Validator](https://docs.learnbittensor.org/resources/glossary#subnet-validator)).
 
-That pool role also separates liquidity positions from simply holding TAO or alpha. Holding an asset
-describes ownership; a liquidity position describes range-based depth supplied to the subnet pool
-([User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)).
+Keeping those paths distinct prevents pool-range examples from being read as delegation advice
+([Impermanent Loss](https://docs.learnbittensor.org/learn/price-protection)).
 
-## Range-Based Supply
+## Distinction from Reserve Ratio
 
-Liquidity positions use concentrated liquidity. The liquidity-position reference explains that a
-position is supplied over a selected range
-([User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)).
+Reserve ratio names the TAO-to-alpha relationship inside a subnet pool. Liquidity positions name
+range-based commitments that add depth around that pool
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)).
 
-That makes the term range-sensitive. A liquidity position is not just a generic balance in a pool;
-it is liquidity supplied under a range condition.
+Reserve ratio describes paired reserves; liquidity positions describe how a provider supplies depth
+within a band.
 
-The range also makes the term different from simply holding TAO or alpha. A position describes
-liquidity committed to the pool under the selected range model
-([User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)).
+## Distinction from Slippage
 
-The selected range is part of the position's meaning. Without the pool and range, the phrase does
-not say enough about where the liquidity sits or when it contributes depth.
+Slippage names the received-amount gap when a conversion moves pool reserves. Liquidity positions
+name fee-earning depth commitments inside a chosen range
+([Understanding Slippage](https://docs.learnbittensor.org/learn/slippage),
+[User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)).
 
-Range wording therefore belongs with the position itself. A claim about a liquidity position is
-clearer when it keeps the subnet pool, supplied depth, and selected range together
+Slippage is an outcome on a move; a liquidity position is a standing pool commitment.
+
+## Distinction from Impermanent Loss
+
+Impermanent loss names inventory drift as subnet price moves away from a provider's entry point.
+Liquidity positions name the range-based commitment that can earn fees while that drift occurs
 ([User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions),
-[Understanding Subnets: Liquidity pools](https://docs.learnbittensor.org/subnets/understanding-subnets#liquidity-pools)).
+[Understanding Slippage](https://docs.learnbittensor.org/learn/slippage)).
 
-## Staking Contrast
+Fee income and impermanent loss are separate outcomes tied to the same price path.
 
-Liquidity positions and staking answer different questions. The liquidity-position reference
-separates liquidity provision from staking
-([Liquidity Positions vs. Staking](https://docs.learnbittensor.org/liquidity-positions#liquidity-positions-vs-staking)).
+Provider documentation pairs trading-fee upside with impermanent-loss exposure while TAO and alpha
+inventory remain inside the pool range. Fees reward supported activity; principal composition still
+drifts with subnet price until withdrawal or rebalance
+([Understanding Subnets: Liquidity Pools](https://docs.learnbittensor.org/subnets/understanding-subnets#liquidity-pools),
+[Understanding Slippage](https://docs.learnbittensor.org/learn/slippage)).
 
-Staking supports validator-related subnet participation. A liquidity position supports pool depth
-for TAO-and-alpha subnet liquidity. Both can involve TAO and alpha, but they are different concepts.
+For readers, liquidity-position vocabulary should be read as a risk-reward pair rather than as
+guaranteed yield. Fee accrual and inventory drift are separate outcomes tied to the same price path
+([User Liquidity Positions: Fee Distribution](https://docs.learnbittensor.org/liquidity-positions#fee-distribution)).
 
-This contrast prevents every TAO-and-alpha action from being treated as staking. Staking belongs to
-validator support, while liquidity positions belong to pool-depth support inside the subnet
-liquidity model
-([Liquidity Positions vs. Staking](https://docs.learnbittensor.org/liquidity-positions#liquidity-positions-vs-staking)).
+## Distinction from Emission
 
-## Slippage and Fees
+Liquidity positions name pool-depth supply for conversions and fee activity. Emission names the
+broader subnet reward and injection flow
+([User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
 
-Liquidity positions are related to slippage because both concern available pool depth. Slippage
-describes how pool depth affects swap outcomes
-([Slippage](https://docs.learnbittensor.org/learn/slippage)).
+- **Liquidity positions** — range-based depth supplied to subnet pools.
+- **Emission** — broader reward and injection flow.
 
-The liquidity-position reference also discusses fees for subnet pool activity inside the selected
-range ([User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)).
+Pool-supply vocabulary and network-flow vocabulary answer different scope questions
+([Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection)).
 
-Slippage and fee behavior depend on pool depth, range, and activity. The concept does not promise an
-outcome for any specific subnet, range, or amount of supplied liquidity.
+## Distinction from Alpha Reserve
 
-Slippage and fees stay attached to pool depth and range conditions. They do not turn a liquidity
-position into a staking position or a subnet quality claim
-([Slippage](https://docs.learnbittensor.org/learn/slippage)).
+Alpha reserve names pool-held alpha on the paired reserve side. Liquidity positions draw from that
+pool context without renaming total subnet alpha supply
+([Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection),
+[User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)).
 
-## Reserve Terms
+Alpha reserve is pool inventory; a liquidity position is a provider commitment inside that pool.
 
-Liquidity positions sit around the subnet reserve pair. TAO reserve names the pool-held TAO side,
-and alpha reserve names the paired subnet-alpha side
-([Understanding Subnets: Liquidity pools](https://docs.learnbittensor.org/subnets/understanding-subnets#liquidity-pools),
-[Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection)).
+## Distinction from Yuma Consensus
 
-That reserve pair is the pool setting. A liquidity position adds range-based depth around the pool;
-it does not rename either reserve side.
+Liquidity positions are range-based alpha and TAO depth commitments supplied to a subnet pool. They
+name pool-side capital placement for fee earning, not the recurring settlement step that converts
+validator weight submissions into emission shares
+([User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions),
+[Liquidity Provider Rewards](https://docs.learnbittensor.org/liquidity-positions#liquidity-provider-rewards)).
 
-This keeps reserve vocabulary and supplied-liquidity vocabulary separate. The reserve pair names the
-pool structure, while the liquidity position names a contribution within that structure.
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on each subnet. It reads
+the weight matrix from eligible validators, applies clipping and bonding, and converts the result
+into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
 
-The same distinction keeps liquidity-position language separate from reserve-ratio language. Reserve
-ratio compares pool sides; liquidity position describes range-based depth supplied around those
-sides.
+Earlier sections separate liquidity positions from subnet liquidity pools and from slippage.
+Positions commit depth inside a price range; Yuma settles evaluation signals from eligible
+validators on that netuid—not the LP commitment itself
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+Readers should treat liquidity positions as pool-depth vocabulary, and Yuma as the epoch-boundary
+mechanism that allocates subnet rewards from consensus while validators remain active.
+
+- **Liquidity positions** — pool-side alpha and TAO depth commitments.
+- **Yuma Consensus** — epoch-boundary settlement from eligible validator weights to emission shares.
 
 ## Reader Boundary
 
@@ -133,83 +154,12 @@ earnings promise, staking guide, subnet quality signal, or operator procedure.
 When the focus is validator support, staking is the more precise concept. When the focus is pool
 depth and range-based liquidity, liquidity position is the more precise term.
 
-## Coldkey and Hotkey Each Supply a Side
-
-Creating a liquidity position draws from two wallet roles rather than one balance. Official
-liquidity-position documentation states that TAO are taken from the user's
-[coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey), while
-[alpha](https://docs.learnbittensor.org/resources/glossary#alpha) tokens are taken from the
-[hotkey](https://docs.learnbittensor.org/resources/glossary#hotkey) on which the position was
-created, and both sides are locked in the position
-([User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)).
-
-That split keeps fund custody and subnet operational stake on separate keys. A holder may supply TAO
-from coldkey custody while the paired alpha side comes from hotkey stake already associated with the
-[subnet](https://docs.learnbittensor.org/resources/glossary#subnet) where the position lives.
-
-The same rule applies when modifying a position. Adding or removing liquidity uses the same token
-composition formula as creation, so both keys can be involved again depending on the current subnet
-price and selected range
-([User Liquidity Positions: Modifying a Position](https://docs.learnbittensor.org/liquidity-positions#modifying-a-position)).
-
-References: [User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions),
-[Glossary: Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey)
-
-## Subnet Price Sets the Token Mix
-
-A liquidity position can hold TAO, alpha, or both at once, and the mix depends on where the subnet
-token price sits relative to the position's low and high bounds
-([User Liquidity Positions: Dynamic token composition](https://docs.learnbittensor.org/liquidity-positions#dynamic-token-composition)).
-
-When price falls below the range, the position becomes entirely alpha. When price rises above the
-range, it becomes entirely TAO. When price sits inside the range, the position keeps a mixed
-composition of both tokens.
-
-That behavior is not cosmetic. The same price-versus-range relationship decides which tokens are
-required when a position is created, which tokens return when liquidity is removed, and how fee
-accrual interacts with the position at different life-cycle stages
-([Managing User Liquidity Positions Tutorial](https://docs.learnbittensor.org/liquidity-positions/managing-liquidity-positions)).
-
-References:
-[User Liquidity Positions: Dynamic token composition](https://docs.learnbittensor.org/liquidity-positions#dynamic-token-composition),
-[Managing User Liquidity Positions Tutorial](https://docs.learnbittensor.org/liquidity-positions/managing-liquidity-positions)
-
-## Fees Require an Active Withdrawal Step
-
-Liquidity-position fees are not paid out on the same
-[tempo](https://docs.learnbittensor.org/resources/glossary#tempo) cadence as
-[emission](https://docs.learnbittensor.org/resources/glossary#emission) rewards. Official guidance
-states that fees accumulate when others
-[stake](https://docs.learnbittensor.org/resources/glossary#stake) or unstake within the position's
-price range, but they are tracked separately from the position's supplied liquidity and reach the
-wallet only when the creator modifies or removes the position
-([User Liquidity Positions: Fee Distribution](https://docs.learnbittensor.org/liquidity-positions#fee-distribution)).
-
-That collection rule differs from passive holding. A position can be earning fees while those fees
-remain locked until the creator performs one of those withdrawal actions.
-
-The same documentation also notes that a position does not accumulate fees from staking operations
-performed by the coldkey that owns it. Fee vocabulary therefore names activity by other participants
-inside the defined range, not every stake action tied to the same wallet pair
-([User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)).
-
-References:
-[User Liquidity Positions: Fee Distribution](https://docs.learnbittensor.org/liquidity-positions#fee-distribution),
-[User Liquidity Positions: Fee Accumulation](https://docs.learnbittensor.org/liquidity-positions#fee-accumulation)
-
-## Network Examples
-
-Mainnet, testnet, and localnet are separate environments for observed pool data
-([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)). The concept can
-be explained across those environments, but an observed liquidity-position example belongs to the
-network and subnet where it was observed.
-
 ## Further Reading
 
-- [Glossary: Liquidity Positions](https://docs.learnbittensor.org/resources/glossary#liquidity-positions)
 - [User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)
 - [Liquidity Positions vs. Staking](https://docs.learnbittensor.org/liquidity-positions#liquidity-positions-vs-staking)
 - [Understanding Subnets: Liquidity pools](https://docs.learnbittensor.org/subnets/understanding-subnets#liquidity-pools)
 - [Slippage](https://docs.learnbittensor.org/learn/slippage)
 - [Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection)
+- [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
 - [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)

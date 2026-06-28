@@ -27,28 +27,6 @@ entry defines the term as publicly reachable access to Subtensor. The
 [Subtensor Nodes](https://docs.learnbittensor.org/subtensor-nodes) documentation gives operational
 context for connecting to the Subtensor chain layer.
 
-## What Public Subtensor Means
-
-The public-access part of the term matters. Public Subtensor describes access to Subtensor through a
-publicly reachable network context, while Subtensor itself names the Bittensor blockchain layer. The
-[Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor) describes that
-chain layer as Bittensor's system of record.
-
-This distinction keeps the concept narrow. Public Subtensor does not rename the chain, create a new
-runtime, or describe every node-deployment detail. It identifies the public-access context for
-reaching the Subtensor chain layer.
-
-## Network Context
-
-Public Subtensor should be read with network context attached. The
-[Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
-separates mainnet, testnet, and localnet as different environments. Public access can expose shared
-network state, but the selected environment determines what the observed data can support.
-
-A public-access example from one environment should not be treated as a universal Bittensor fact.
-The relevant network, endpoint context, queried state, and block context determine how strong a
-claim can be.
-
 ## Public Access Versus Local Development
 
 Public Subtensor is different from private local development context. The
@@ -84,17 +62,25 @@ That keeps public access separate from signing authority. A reader can use a pub
 observe data, but changing state still belongs to the relevant wallet, role, fee, and extrinsic
 requirements.
 
-## Relationship to Chain Reads
+## Distinction from Mainchain
 
-Public Subtensor can be the access route used for chain reads, but the two terms answer different
-questions. Public Subtensor describes publicly reachable access to the Subtensor chain layer, while
-Subtensor storage documentation describes the readable chain surfaces exposed through that layer
+Mainchain names Bittensor's primary production network, while Public Subtensor names publicly
+reachable access to the Subtensor chain layer — related terms with different scope
+([Glossary: Mainchain](https://docs.learnbittensor.org/resources/glossary#mainchain),
+[Glossary: Public Subtensor](https://docs.learnbittensor.org/resources/glossary#public-subtensor)).
+
+The public access surface is not the same as the production network it connects to
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
+
+## Distinction from Chain Reads
+
+Public Subtensor names where the chain is reached publicly; a chain read names the read-only
+inspection performed through an available access path
 ([Subtensor Nodes](https://docs.learnbittensor.org/subtensor-nodes),
 [Subtensor Storage](https://docs.learnbittensor.org/subtensor-api/storage)).
 
-For readers, the access context should stay separate from the read action. Public Subtensor names
-where the chain is reached; a chain read names the read-only inspection performed through an
-available access path.
+Subtensor storage documentation describes the readable chain surfaces exposed through that layer,
+separate from the access route itself.
 
 ## Access Evidence Layers
 
@@ -141,12 +127,6 @@ That boundary keeps the article conceptual. The
 supports public-access claims, while mechanism claims should still use the mechanism's own
 documentation and identify the relevant network context.
 
-## Reader Boundary
-
-Public Subtensor should not be read as private key access, wallet custody, or a guarantee about any
-particular endpoint operator. It names publicly reachable chain-layer access vocabulary
-([Glossary: Public Subtensor](https://docs.learnbittensor.org/resources/glossary#public-subtensor)).
-
 ## Public Access Differs From Signing Authority
 
 The [Bittensor CLI: Permissions Guide](https://docs.learnbittensor.org/btcli/btcli-permissions)
@@ -186,6 +166,58 @@ describes the connection context for reaching the production network.
 The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. Public chain access on one network should not be read as
 representative of chain state on another network.
+
+## Distinction from Subtensor
+
+Public Subtensor and Subtensor name an access surface and the chain it reaches. Subtensor is
+Bittensor's layer-one blockchain and system of record that stores state and processes extrinsics,
+while Public Subtensor is publicly reachable access to that chain layer, so Subtensor is the chain
+itself and Public Subtensor is one way of reaching it rather than a separate network or runtime
+([Glossary: Public Subtensor](https://docs.learnbittensor.org/resources/glossary#public-subtensor),
+[Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor)).
+
+- **Subtensor** — the layer-one blockchain and system of record.
+- **Public Subtensor** — publicly reachable access to that chain layer.
+
+The public-access part of the term matters. Public Subtensor describes access to Subtensor through a
+publicly reachable network context, while Subtensor itself names the Bittensor blockchain layer. The
+[Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor) describes that
+chain layer as Bittensor's system of record.
+
+This distinction keeps the concept narrow. Public Subtensor does not rename the chain, create a new
+runtime, or describe every node-deployment detail. It identifies the public-access context for
+reaching the Subtensor chain layer.
+
+## Distinction from Yuma Consensus
+
+Public Subtensor names the publicly reachable chain endpoint and network access layer. Yuma
+Consensus is the on-chain mechanism that converts validator weight submissions into emission shares
+each tempo and is not network-endpoint vocabulary
+([Public Subtensor](https://docs.learnbittensor.org/resources/glossary#public-subtensor),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+- **Public Subtensor** — publicly reachable chain endpoint for network access.
+- **Yuma Consensus** — on-chain settlement that turns validator weights into emission shares. Public
+  Subtensor names chain connectivity; Yuma processes validator weights into rewards
+  ([Yuma Consensus: Validator emissions](https://docs.learnbittensor.org/learn/yuma-consensus#validator-emissions)).
+
+## Distinction from Network
+
+Public Subtensor should be read with network context attached. The
+[Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
+separates mainnet, testnet, and localnet as different environments. Public access can expose shared
+network state, but the selected environment determines what the observed data can support.
+
+A public-access example from one environment should not be treated as a universal Bittensor fact.
+The relevant network, endpoint context, queried state, and block context determine how strong a
+claim can be.
+
+## Reader Boundary
+
+Public Subtensor should not be read as private key access, wallet custody, or a guarantee about any
+particular endpoint operator. It names publicly reachable chain-layer access vocabulary
+([Glossary: Public Subtensor](https://docs.learnbittensor.org/resources/glossary#public-subtensor)).
 
 ## Further Reading
 

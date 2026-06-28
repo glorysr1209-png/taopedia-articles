@@ -54,9 +54,6 @@ pool with many workers can increase coverage, but the README also emphasizes geo
 and reasonable response speed. Concentrating workers in the same kind of location is less useful
 than providing connections that widen the network's geographic reach.
 
-Reference:
-[TPN README source](https://raw.githubusercontent.com/taofu-labs/tpn-subnet/main/README.md)
-
 ## Validation and Sampling Context
 
 The [TPN litepaper](https://raw.githubusercontent.com/taofu-labs/tpn-subnet/main/LITEPAPER.md)
@@ -76,10 +73,6 @@ worker pool size, geographic uniqueness, and a slowness penalty. The litepaper a
 signals matter: validators need to encourage useful locations and connection types rather than
 letting every participant cluster in the same easy-to-host environment.
 
-References:
-[TPN litepaper](https://raw.githubusercontent.com/taofu-labs/tpn-subnet/main/LITEPAPER.md),
-[TPN scoring code](https://raw.githubusercontent.com/taofu-labs/tpn-subnet/main/federated-container/modules/scoring/score_mining_pools.js)
-
 ## On-Chain Identity
 
 Live SN65 data, including metagraph state and alpha token pool information, is available on
@@ -87,22 +80,11 @@ Live SN65 data, including metagraph state and alpha token pool information, is a
 article come from the public [taofu-labs/tpn-subnet](https://github.com/taofu-labs/tpn-subnet)
 repository rather than from live index pages.
 
-## Relationship to Yuma Consensus
+## Miner and Validator Roles
 
-Subnet 65 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert the
-pool-performance weight vectors that validators submit into the emission shares distributed to
-miners and validators within the subnet each tempo. The
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) documentation describes how
-validator weight submissions are aggregated into consensus weights for each miner registered on the
-subnet.
-
-In TPN's context, validators score mining pools by sampling workers and evaluating geolocation
-uniqueness, connection type, and response speed through challenge/response tests. A miner's
-emissions scale linearly with worker pool size and geographic uniqueness, with a penalty for
-slowness. Validators submit weight vectors reflecting those pool-performance scores. The
-[Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes how those
-consensus weights determine each participant's share of the subnet's accumulated emission each
-tempo.
+Subnet 65 operates under the standard Bittensor two-role structure. Miners supply the subnet's
+capability and validators evaluate those contributions and set weights. Reward distribution follows
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus).
 
 ## Development Stage Context
 
@@ -116,6 +98,61 @@ On mainnet, Subnet 65 is registered as the live production subnet at netuid 65. 
 [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. Participation examples or emission outcomes from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Distinction from Yuma Consensus
+
+TAO Private Network on netuid 65 is a decentralized VPN subnet where workers provide geographic
+endpoints, mining pools aggregate connections, and validators score pool coverage and
+responsiveness. That VPN-pool vocabulary names how TPN measures geographically diverse connectivity
+on netuid 65, not the on-chain step that turns validator weight submissions into emission shares
+each tempo ([taofu-labs/tpn-subnet](https://github.com/taofu-labs/tpn-subnet),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on the selected netuid. It
+reads the weight matrix from eligible validators, applies clipping and bonding, and converts the
+result into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Earlier sections separate worker endpoints from Bittensor-facing mining pools that distribute
+rewards downstream. Validators check pool size, geographic uniqueness, and slowness penalties before
+setting weights. Yuma aggregates the weight signals that flow from that three-role connectivity path
+rather than routing VPN traffic itself
+([TPN README](https://raw.githubusercontent.com/taofu-labs/tpn-subnet/main/README.md),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+Geographic VPN coverage therefore sits upstream of settlement. Yuma still credits emissions from
+included validator weights on netuid 65 once the tempo closes
+([taofu-labs/tpn-subnet](https://github.com/taofu-labs/tpn-subnet),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Readers should treat TAO Private Network as the decentralized VPN protocol on netuid 65, and Yuma
+Consensus as the recurring mechanism that allocates rewards from validator weights each tempo.
+
+- **Subnet 65 (TPN)** — three-role decentralized VPN subnet with geographic pool scoring.
+- **Yuma Consensus** — epoch-boundary settlement from validator weights to emission shares on a task
+  subnet
+  ([Yuma Consensus: Validator emissions](https://docs.learnbittensor.org/learn/yuma-consensus#validator-emissions)).
+
+## Reader Boundary
+
+Subnet 65 TAO Private Network should not be read as generic Bittensor subnet documentation, a single
+central VPN provider, or a claim that each VPN endpoint is an on-chain miner. The TPN materials
+describe a three-role system where workers provide VPN connections without running a neuron, mining
+pools aggregate many workers and receive emissions, and validators both score pools and interface
+with end users
+([TPN README source](https://raw.githubusercontent.com/taofu-labs/tpn-subnet/main/README.md)).
+
+Rewards therefore follow sampled pool behavior and geographic uniqueness rather than raw endpoint
+count alone. Validator weights still flow through Yuma Consensus to determine emissions each tempo
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Worker payment terms are set by each mining pool rather than by the protocol. The README states that
+pools decide how to pay their workers, with payment structures that can include streaming subnet
+alpha emissions or even non-Bittensor stablecoin payments, and that a pool's profitability depends
+on how much of its received subnet emissions it passes on to its workers
+([TPN README source](https://raw.githubusercontent.com/taofu-labs/tpn-subnet/main/README.md)).
 
 ## Further Reading
 

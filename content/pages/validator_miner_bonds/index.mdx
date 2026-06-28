@@ -28,89 +28,104 @@ outcomes, rather than naming a social endorsement or a general quality score
 The term separates validator weights from the smoothed bond state used later in consensus. Validator
 weights are evaluation inputs; validator-miner bonds are relationship values that help shape
 dividends
-([Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights),
-[Glossary: Dividends](https://docs.learnbittensor.org/resources/glossary#dividends)).
+([Glossary: Weight Vector](https://docs.learnbittensor.org/resources/glossary#weight-vector),
+[Glossary: Dividends](https://docs.learnbittensor.org/resources/glossary#emission)).
 
-## Consensus Bonding
+## What It Represents
 
 Yuma Consensus places bonding after validator weights are compared with consensus. Weights are fresh
 evaluation signals, while bonds carry a smoothed validator-miner relationship across consensus
-rounds ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
-[Glossary: Validator-Miner Bonds](https://docs.learnbittensor.org/resources/glossary#validator-miner-bonds)).
-
-That makes bonds part of the validator-side reward path. Miner incentives come from aggregate miner
-ranking outcomes, while validator dividends depend partly on how validator-miner bond relationships
-develop through consensus
-([Glossary: Incentives](https://docs.learnbittensor.org/resources/glossary#incentives),
-[Glossary: Dividends](https://docs.learnbittensor.org/resources/glossary#dividends)).
-
-This distinction keeps incentives and dividends separate. Incentives describe miner-side emission
-context, while dividends describe validator-side outcomes that depend on bonds and other consensus
-state.
-
-## EMA Smoothing
-
-Validator-miner bonds are smoothed over time with exponential moving average behavior. EMA smoothing
-keeps bond values from being only a one-round signal and gives the relationship a running history
-inside the consensus process
-([Exponential Moving Averages](https://docs.learnbittensor.org/learn/ema),
+rounds using exponential moving average behavior
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Exponential Moving Averages](https://docs.learnbittensor.org/learn/ema),
 [Glossary: Exponential Moving Average (EMA)](https://docs.learnbittensor.org/resources/glossary#exponential-moving-average-ema)).
 
-Smoothing is the main reason bonds should not be read as a simple copy of the latest validator
-weight. A validator weight is an evaluation signal; a bond is a smoothed relationship that evolves
-as consensus rounds continue
-([Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights)).
+On netuid 1, bond examples illustrate one subnet's metagraph relationship fields. They should not be
+read as representing production validator-miner relationships on another network
+([Subnet Metagraph](https://docs.learnbittensor.org/subnets/metagraph),
+[Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
+
+## Distinction from Weight Setting
+
+Weight setting is the validator action that assigns miner scores each round. Validator-miner bonds
+are the smoothed relationships built from those repeated submissions
+([Glossary: Weight Vector](https://docs.learnbittensor.org/resources/glossary#weight-vector),
+[Glossary: Validator-Miner Bonds](https://docs.learnbittensor.org/resources/glossary#validator-miner-bonds)).
+
+- **Weight setting** — validator submission of miner scores each round.
+- **Validator-miner bonds** — smoothed relationships accumulated from those submissions.
+
+## Distinction from Bonds Moving Average
+
+Validator-miner bonds name the smoothed relationship values Yuma Consensus maintains between
+validators and miners. Bonds moving average names the subnet hyperparameter that configures how
+those bond values are averaged over time
+([Glossary: Validator-Miner Bonds](https://docs.learnbittensor.org/resources/glossary#validator-miner-bonds),
+[Exponential Moving Averages](https://docs.learnbittensor.org/learn/ema),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+- **Validator-miner bonds** — accumulated validator-miner relationship state.
+- **Bonds moving average** — hyperparameter that sets smoothing across rounds.
+
+## Distinction from Dividends
+
+Validator-miner bonds record the smoothed relationship Yuma uses during consensus. Dividends name
+the validator-side emission outcome that follows bonded miner evaluation
+([Glossary: Validator-Miner Bonds](https://docs.learnbittensor.org/resources/glossary#validator-miner-bonds),
+[Glossary: Dividends](https://docs.learnbittensor.org/resources/glossary#emission),
+[Yuma Consensus: Validator emissions](https://docs.learnbittensor.org/learn/yuma-consensus#validator-emissions)).
+
+- **Validator-miner bonds** — smoothed validator-miner relationship state.
+- **Dividends** — validator-side payout that follows bonded evaluation.
+
+## Distinction from Incentives
+
+Incentives name miner-side emission outcomes from aggregate miner ranking. Validator-miner bonds
+connect validator evaluation history to validator-side dividend calculation inside the same Yuma
+pass ([Glossary: Incentives](https://docs.learnbittensor.org/resources/glossary#incentives),
+[Glossary: Validator-Miner Bonds](https://docs.learnbittensor.org/resources/glossary#validator-miner-bonds)).
+
+- **Incentives** — miner-side emission outcomes from ranking.
+- **Validator-miner bonds** — smoothed relationships on the validator dividend path.
+
+## Distinction from Liquid Alpha
 
 Liquid alpha can vary the EMA smoothing factor for validator-miner bonds according to consensus
-alignment. That makes liquid alpha a bond-smoothing modifier, while the bond itself remains the
-smoothed validator-miner relationship
+alignment. Validator-miner bonds remain the smoothed relationship; liquid alpha modifies how quickly
+that relationship updates
 ([Consensus-based Weights](https://docs.learnbittensor.org/concepts/consensus-based-weights),
 [Exponential Moving Averages](https://docs.learnbittensor.org/learn/ema)).
 
-## Evaluation Context
+- **Validator-miner bonds** — smoothed validator-miner relationship state.
+- **Liquid alpha** — modifier on bond-smoothing responsiveness.
 
-Subnets define work, miners produce outputs, and validators evaluate those outputs. Validator-miner
-bonds sit after that evaluation step, connecting validator judgments to the consensus process that
-allocates incentives and dividends
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
-[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
+## Distinction from Multiple Incentive Mechanisms
 
-This keeps the bond term narrower than the whole incentive mechanism. The incentive mechanism
-describes task and evaluation design, validator weights carry evaluation signals, and bonds describe
-the smoothed validator-miner relationship inside Yuma Consensus
-([Glossary: Incentive Mechanism](https://docs.learnbittensor.org/resources/glossary#incentive-mechanism)).
-
-That order keeps the language precise. The task defines what is evaluated, weights express validator
-judgment, consensus aggregates those signals, and bonds preserve a smoothed relationship over time.
-
-## YC3 and Mechanism Context
-
-Yuma Consensus 3 belongs near validator-miner bonds because YC3 refines bond scaling. The base bond
-term names the smoothed validator-miner relationship, while YC3 names a refinement that makes bond
-movement more responsive to useful independent evaluation
-([How Yuma Consensus 3 Makes Bittensor More Fair](https://docs.learnbittensor.org/learn/yc3-blog)).
-
-Some subnets can also run multiple incentive mechanisms. In that case, bond context can be
-mechanism-specific, because separate mechanisms can maintain separate bond pools for Yuma Consensus
-calculations
+On multi-mechanism subnets, bond context can be mechanism-specific because separate mechanisms can
+maintain separate bond pools for Yuma Consensus calculations
 ([Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets),
 [Glossary: Multiple Incentive Mechanisms](https://docs.learnbittensor.org/resources/glossary#multiple-incentive-mechanisms)).
 
-Mechanism-specific bonds should therefore be read with the mechanism label attached. A bond pool
-from one mechanism does not automatically describe every task or evaluation path inside the subnet.
+- **Validator-miner bonds** — smoothed relationship within one mechanism track.
+- **Multiple incentive mechanisms** — split evaluation with separate bond pools.
 
-## Timing and Emission Context
+## Distinction from Yuma Consensus
 
-Coinbase is the per-block mechanism that advances emission processing and triggers epoch-boundary
-activity. Validator-miner bonds are read inside the Yuma Consensus round that coinbase helps
-schedule, so the two terms sit at different points in the emission path
-([Coinbase Implementation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase),
+Validator-miner bonds name smoothed relationships updated across Yuma passes. That bonding layer
+sits inside settlement, not outside it
+([Glossary: Validator-Miner Bonds](https://docs.learnbittensor.org/resources/glossary#validator-miner-bonds),
 [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-Emission is the broader tokenomics process around those outcomes. Bonds influence validator-side
-dividend calculation, while emission names the value-creation and allocation flow in which those
-outcomes appear ([Emissions](https://docs.learnbittensor.org/learn/emissions),
-[Glossary: Dividends](https://docs.learnbittensor.org/resources/glossary#dividends)).
+Yuma Consensus is the full on-chain tempo process that reads the weight matrix, applies clipping and
+bonding, and credits miner incentives and validator dividends when the epoch closes
+([Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Bond smoothing explains how validator-miner relationships evolve between passes. Yuma names the
+complete aggregation step that turns submitted weights into credited shares on the netuid
+([Yuma Consensus: Validator emissions](https://docs.learnbittensor.org/learn/yuma-consensus#validator-emissions)).
+
+- **Validator-miner bonds** — smoothed validator-miner relationships updated across Yuma passes.
+- **Yuma Consensus** — on-chain settlement that turns validator weights into emission shares.
 
 ## Reader Boundary
 
@@ -119,101 +134,9 @@ strategy, miner ranking table, or payout forecast
 ([Glossary: Validator-Miner Bonds](https://docs.learnbittensor.org/resources/glossary#validator-miner-bonds),
 [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-Use bond language when the focus is the smoothed validator-miner relationship. Use validator-weight,
-rank, incentive, dividend, or liquid-alpha language when those specific parts of the consensus path
-are the focus.
-
-## Stake Scales Instant Bond Allocation
-
-The
-[Glossary: Validator-Miner Bonds](https://docs.learnbittensor.org/resources/glossary#validator-miner-bonds)
-describes bond formation as starting with an instant bond for each validator-miner pair. That step
-combines a validator's [stake](https://docs.learnbittensor.org/resources/glossary#stake) with a
-penalty-adjusted evaluation input for the miner, then normalizes the result against every
-validator's contribution toward that same miner.
-
-Stake therefore scales how much instant bond mass a validator can add during a Yuma Consensus round.
-A validator with more stake can contribute a larger share of the per-miner instant bond pool when
-its evaluation input for that miner is applied. That role is different from treating bond strength
-as if it were the same thing as a staking balance.
-
-The normalization keeps instant bonds miner-relative rather than subnet-wide. Each miner's instant
-bond pool is divided among validators according to their stake-weighted evaluation inputs, so bond
-growth toward one miner does not automatically mirror bond growth toward another miner in the same
-subnet ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
-
-That stake-scaling step sits before exponential moving average smoothing turns instant values into
-the longer-lived bond state used later in consensus.
-
-References:
-[Glossary: Validator-Miner Bonds](https://docs.learnbittensor.org/resources/glossary#validator-miner-bonds),
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
-
-## Validator Permits Retain Bond State
-
-Official bond documentation states that neurons retain
-[validator-miner bonds](https://docs.learnbittensor.org/resources/glossary#validator-miner-bonds)
-only while they keep
-[validator permits](https://docs.learnbittensor.org/resources/glossary#validator-permit). If a
-neuron loses its validator permit, its bonds are cleared.
-
-A validator permit marks which neurons may set weights and participate in consensus inside a subnet.
-Permits are awarded to top stake-weight neurons and can change as stake ranking shifts across epochs
-([Implementation of the Yuma Consensus Epoch](https://docs.learnbittensor.org/navigating-subtensor/epoch)).
-
-Bond clearing on permit loss is a retention rule rather than a quality judgment about past
-evaluation. A validator may have built bond state with miners, but that stored bond data does not
-carry forward once the neuron no longer holds validation rights in that subnet.
-
-That boundary keeps bond vocabulary tied to active validation authority. Bonds describe
-relationships maintained by permitted validators inside consensus, not a permanent record that
-survives loss of validation rights.
-
-References:
-[Glossary: Validator-Miner Bonds](https://docs.learnbittensor.org/resources/glossary#validator-miner-bonds),
-[Glossary: Validator Permit](https://docs.learnbittensor.org/resources/glossary#validator-permit)
-
-## Dividends Combine Bonds and Miner Outcomes
-
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) states that a validator's
-share of validator-side emissions comes from the sum of its bonds to miners, weighted by each bonded
-miner's emission outcome. [Emissions](https://docs.learnbittensor.org/learn/emissions) documentation
-also places 41% of each subnet's total emissions on the validator-and-staker side, with that
-validator allocation determined through the Yuma Consensus validator-emissions path.
-
-That pairing explains why [dividends](https://docs.learnbittensor.org/resources/glossary#dividends)
-sit downstream of both bond state and miner-side results. A strong bond to a miner matters more when
-that miner also receives a meaningful share of miner-side
-[incentives](https://docs.learnbittensor.org/resources/glossary#incentives). Bonds name the
-validator-miner relationship; incentives name the miner-side emission result that helps translate
-bonded relationships into validator-side dividends.
-
-Reading bonds without miner incentive context therefore leaves part of the dividend path unstated.
-Bonds alone do not describe a validator payout, and miner incentive outcomes alone do not show which
-validator relationships contributed to the dividend calculation.
-
-References: [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
-[Glossary: Dividends](https://docs.learnbittensor.org/resources/glossary#dividends)
-
-## Environment Scope
-
-Bittensor separates mainnet, testnet, and localnet environments. Bond examples from one environment
-should not be treated as evidence for another because subnet tasks, mechanisms, validator sets, and
-consensus state can differ
-([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
-[Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)).
-
 ## Further Reading
 
 - [Glossary: Validator-Miner Bonds](https://docs.learnbittensor.org/resources/glossary#validator-miner-bonds)
 - [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
-- [Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights)
-- [Glossary: Validator Permit](https://docs.learnbittensor.org/resources/glossary#validator-permit)
-- [Glossary: Dividends](https://docs.learnbittensor.org/resources/glossary#dividends)
-- [Glossary: Incentives](https://docs.learnbittensor.org/resources/glossary#incentives)
 - [Exponential Moving Averages](https://docs.learnbittensor.org/learn/ema)
 - [Consensus-based Weights](https://docs.learnbittensor.org/concepts/consensus-based-weights)
-- [How Yuma Consensus 3 Makes Bittensor More Fair](https://docs.learnbittensor.org/learn/yc3-blog)
-- [Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets)
-- [Coinbase Implementation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase)
-- [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)

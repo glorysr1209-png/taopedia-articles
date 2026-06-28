@@ -25,178 +25,145 @@ infoboxRows:
 
 A coldkey is the long-term, security-sensitive key in Bittensor. It controls TAO and stake and is
 used to sign financial operations
-([Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey)).
+([Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey),
+[Wallets, Coldkeys and Hotkeys](https://docs.learnbittensor.org/keys/wallets)).
 
-References: [Wallets (learnbittensor.org)](https://docs.learnbittensor.org/keys/wallets),
-[Working with Keys](https://docs.learnbittensor.org/keys/working-with-keys),
-[BTCLI Reference](https://docs.learnbittensor.org/btcli)
+## What It Represents
 
-## Responsibilities
+A coldkey holds TAO balances and delegated stake, authorizes staking, unstaking, transfers, and
+subnet ownership actions, and controls one or more hotkeys used for operational roles
+([Glossary: Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey),
+[Glossary: Stake](https://docs.learnbittensor.org/resources/glossary#stake),
+[Glossary: Transfer](https://docs.learnbittensor.org/resources/glossary#transfer)).
 
-- Hold and secure TAO balances and delegated stake.
-- Authorize staking, unstaking, moving stake, and transfers.
-- Own one or more hotkeys used for operational roles.
+Coldkey material belongs off live miner and validator nodes. Hotkeys handle routine subnet traffic;
+the coldkey remains the custody anchor for fund movement
+([Coldkey and hotkey workstation security](https://docs.learnbittensor.org/keys/coldkey-hotkey-security)).
 
-## Security practices
+Coldkey examples from one network environment should not be read as representing production custody
+or stake state on another
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
 
-- Keep the coldkey and its seed phrase offline when possible.
-- Never place the coldkey on internet-exposed nodes used for mining/validating.
-- Verify official binaries and documentation before performing key operations.
+## Distinction from Hotkeys
 
-## Operational relationship
+Coldkeys hold funds and sign financial operations. Hotkeys perform operational subnet roles such as
+registration and weight submission without holding TAO balances
+([Glossary: Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey),
+[Glossary: Hotkey](https://docs.learnbittensor.org/resources/glossary#hotkey)).
 
-- Coldkey provides ownership and control; hotkeys derive authority for operational actions.
-- If a hotkey is compromised, the coldkey can rotate or revoke without exposing funds (assuming best
-  practices).
+- **Coldkey** — custody anchor for TAO, stake, and financial operations.
+- **Hotkey** — operational key for subnet roles on online infrastructure.
 
-## Tooling
+Because of that split, the coldkey is kept offline as the owner key that authorizes high-value
+actions such as transfers, staking, and unstaking, while the hotkey stays online on the running
+machine to sign a neuron's routine actions
+([Wallets, Coldkeys and Hotkeys](https://docs.learnbittensor.org/keys/wallets),
+[Glossary: Hotkey](https://docs.learnbittensor.org/resources/glossary#hotkey)).
 
-- `btcli` and the Wallet SDK support creating, importing, and managing coldkeys.
-- Use minimal on-chain interactions from environments you fully trust.
+## Distinction from Wallet Address
+
+A coldkey is the security-critical signing key. A wallet address is the coldkey's public-key-derived
+identifier used to receive TAO
+([Glossary: Wallet Address](https://docs.learnbittensor.org/resources/glossary#wallet-address)).
+
+- **Coldkey** — the security-critical signing key controlling TAO and stake.
+- **Wallet address** — the coldkey's public identifier used to receive TAO.
+
+## Distinction from Coldkey Swap
+
+Coldkey swap is the staged migration that replaces a compromised or aging coldkey with a new one
+while preserving hotkeys, balances, and subnet registrations
+([Rotate or Swap your Coldkey](https://docs.learnbittensor.org/keys/coldkey-swap)).
+
+- **Coldkey** — the identity being protected.
+- **Coldkey swap** — lifecycle operation that re-homes that identity.
+
+## Distinction from Hotkey Swap
+
+Hotkey swap rotates the operational key under the same coldkey without changing coldkey ownership
+([Coldkey and Hotkey Workstation Security](https://docs.learnbittensor.org/keys/coldkey-hotkey-security)).
+
+- **Coldkey** — ownership key that controls hotkeys.
+- **Hotkey swap** — operational-key rotation under the unchanged coldkey.
+
+## Distinction from Proxy Wallets
+
+A proxy wallet grants a separate account scoped authority to submit specific calls without changing
+which coldkey owns the wallet ([Proxies overview](https://docs.learnbittensor.org/keys/proxies)).
+
+- **Coldkey** — ownership key that controls funds, stake, and paired hotkeys.
+- **Proxy wallet** — scoped authority to submit specific calls.
+
+## Distinction from Existential Deposit
+
+The existential deposit is the minimum TAO a coldkey balance must keep to stay active
+([Wallets, Coldkeys and Hotkeys](https://docs.learnbittensor.org/keys/wallets)).
+
+- **Coldkey** — the key that controls the wallet's TAO and stake.
+- **Existential deposit** — minimum balance that keeps the coldkey account active.
+
+## Distinction from Regenerating a Key
+
+Regenerating a key can restore a coldkey from its mnemonic when local files are lost
+([Glossary: Regenerating a Key](https://docs.learnbittensor.org/resources/glossary#regenerating-a-key)).
+
+- **Coldkey** — the custody key that controls TAO and hotkeys.
+- **Regenerating a key** — recovery from mnemonic when local files are lost.
+
+## Distinction from Seed Phrase
+
+A seed phrase is the offline recovery words that can restore coldkey access if the key is lost
+([Glossary: Seed Phrase](https://docs.learnbittensor.org/resources/glossary#seed-phrase)).
+
+- **Coldkey** — authority used to sign sensitive actions.
+- **Seed phrase** — recovery material that can restore the coldkey.
+
+## Distinction from Seed Phrase Security
+
+Seed phrase security names how recovery words are stored and protected
+([Handle your Seed Phrase/Mnemonic Securely](https://docs.learnbittensor.org/keys/handle-seed-phrase)).
+
+- **Coldkey** — custody key whose recovery words carry the highest-consequence authority.
+- **Seed phrase security** — practices for protecting those recovery words.
+
+## Distinction from Bittensor CLI: Permissions Guide
+
+BTCLI permissions name which command-line actions require coldkey authority versus hotkey authority
+([Bittensor CLI: Permissions Guide](https://docs.learnbittensor.org/btcli/btcli-permissions)).
+
+- **Coldkey** — security-sensitive key that controls TAO and stake.
+- **BTCLI permissions** — which CLI actions require coldkey authority.
+
+## Distinction from Yuma Consensus
+
+Coldkeys are custody keys that hold TAO and authorize wallet actions such as staking and transfers.
+That custody and signing vocabulary is separate from the tempo pass that converts validator weight
+submissions into emission shares
+([Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey),
+[Wallets, Coldkeys and Hotkeys](https://docs.learnbittensor.org/keys/wallets)).
+
+Validators use hotkeys for routine subnet operations while coldkeys stay offline for financial
+moves. Yuma still aggregates on-chain weight submissions and credits miner incentives and validator
+dividends when the epoch boundary arrives
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Readers should keep custody-key vocabulary and subnet-settlement vocabulary separate. Coldkeys
+authorize stake moves; Yuma names how evaluation signals become credited shares on a netuid
+([Glossary: Stake](https://docs.learnbittensor.org/resources/glossary#stake)).
+
+- **Coldkey** — custody key that holds TAO and authorizes wallet actions.
+- **Yuma Consensus** — on-chain weight aggregation that settles emissions.
 
 ## Reader Boundary
 
 A coldkey is the custody and financial-signing key in Bittensor wallet vocabulary. It is not a
 hotkey, a seed phrase by itself, or permission to run routine subnet traffic on live nodes
-([Glossary: Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey),
-[Glossary: Hotkey](https://docs.learnbittensor.org/resources/glossary#hotkey)).
+([Glossary: Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey)).
 
-Coldkeys authorize staking, unstaking, transfers, and subnet ownership actions. Hotkeys handle
-operational roles such as registration and weight submission without holding TAO balances
-([Glossary: Transfer](https://docs.learnbittensor.org/resources/glossary#transfer),
-[Coldkey and hotkey workstation security](https://docs.learnbittensor.org/keys/coldkey-hotkey-security)).
-
-## Coldkey Owns Subnet Registrations
-
-The official [Wallets](https://docs.learnbittensor.org/keys/wallets) documentation places subnet
-ownership and registration authority on the coldkey side of the wallet model. A coldkey can register
-subnets and control the hotkeys tied to those registrations.
-
-That ownership role is separate from day-to-day miner or validator operation. Operational nodes use
-hotkeys, but the coldkey remains the account layer that authorizes subnet ownership changes and
-other high-consequence wallet actions.
-
-For readers, subnet registration ownership belongs with coldkey vocabulary even when the visible
-subnet work happens through hotkeys on live machines.
-
-References: [Glossary: Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey),
-[Wallets](https://docs.learnbittensor.org/keys/wallets)
-
-## Coldkey Material Belongs Off Live Nodes
-
-The
-[Coldkey and hotkey workstation security](https://docs.learnbittensor.org/keys/coldkey-hotkey-security)
-guide treats coldkey material as highly sensitive and warns against placing it on internet-exposed
-validator or miner machines. The coldkey is meant for custody and financial signing, not for routine
-subnet traffic.
-
-Keeping the coldkey off operational infrastructure limits how often high-value signing material is
-online. Hotkeys can run on nodes because they handle operational roles without holding TAO balances.
-
-The workstation-security guide is the official source for that separation. It is aimed at reducing
-exposure of coldkey material during mining and validation work.
-
-References:
-[Coldkey and hotkey workstation security](https://docs.learnbittensor.org/keys/coldkey-hotkey-security),
-[Glossary: Hotkey](https://docs.learnbittensor.org/resources/glossary#hotkey)
-
-## Financial Signing Stays on the Coldkey
-
-Staking, unstaking, moving stake, and transfers are coldkey-side actions in Bittensor wallet
-vocabulary. The [Glossary: Stake](https://docs.learnbittensor.org/resources/glossary#stake) and
-[Glossary: Transfer](https://docs.learnbittensor.org/resources/glossary#transfer) describe those
-operations as part of token and delegation movement that requires the coldkey's authority.
-
-Readers should not read a hotkey registration action as permission to move TAO. Registration and
-weight submission belong to hotkey operational vocabulary; balance and stake changes belong to
-coldkey financial vocabulary.
-
-That split is why wallet documentation treats coldkeys as the custody anchor even when many visible
-subnet actions are signed by hotkeys.
-
-References: [Glossary: Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey),
-[Glossary: Transfer](https://docs.learnbittensor.org/resources/glossary#transfer)
-
-## Relationship to Hotkeys
-
-Coldkeys and hotkeys occupy opposite ends of the Bittensor key model. The
-[Glossary](https://docs.learnbittensor.org/resources/glossary#coldkey) describes a coldkey as the
-security-sensitive key that holds funds and stake, while
-[Hotkeys](https://docs.learnbittensor.org/resources/glossary#hotkey) are the operational keys used
-for day-to-day network actions such as registering and submitting weights.
-
-For readers, a coldkey should not be confused with a hotkey despite both being part of the same
-wallet. The coldkey signs financial operations and owns one or more hotkeys, but it is not present
-on live network nodes. A hotkey, by contrast, is designed to run on online infrastructure without
-exposing funds.
-
-References: [Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey),
-[Hotkey](https://docs.learnbittensor.org/resources/glossary#hotkey),
-[Wallets, Coldkeys and Hotkeys](https://docs.learnbittensor.org/keys/wallets)
-
-## Relationship to Coldkey Swap
-
-A coldkey and coldkey swap address the same on-chain identity through different operations. A
-coldkey is the persistent cryptographic key that holds TAO balances and controls the hotkeys and
-subnet registrations associated with a wallet. A coldkey swap is the staged migration procedure that
-replaces a compromised or aging coldkey with a new one while preserving everything the old coldkey
-controlled. The [Rotate or Swap your Coldkey](https://docs.learnbittensor.org/keys/coldkey-swap)
-documentation describes the swap as an operation that moves on-chain identity—including TAO balances
-and subnet ownership—to a new key pair when the current key may have been leaked or compromised.
-
-For readers, the coldkey is the identity being protected, while coldkey swap is the lifecycle
-operation that re-homes that identity when key rotation is necessary. The swap does not change the
-hotkeys owned by the old coldkey or the subnet registrations associated with them; the new coldkey
-inherits all of that state. This inheritance is what distinguishes a coldkey swap from an ordinary
-transfer: a transfer moves funds, while a swap migrates the identity and ownership itself. The
-[Wallets, Coldkeys and Hotkeys](https://docs.learnbittensor.org/keys/wallets) documentation
-describes how a coldkey owns one or more hotkeys, clarifying why key migration rather than fund
-movement is the correct framing when the coldkey itself is the security concern.
-
-References: [Rotate or Swap your Coldkey](https://docs.learnbittensor.org/keys/coldkey-swap),
-[Wallets, Coldkeys and Hotkeys](https://docs.learnbittensor.org/keys/wallets)
-
-## Relationship to Hotkey Swap
-
-Coldkeys and hotkey swap are related but distinct parts of Bittensor wallet security. A coldkey is
-the security-sensitive key that holds TAO balances and controls the hotkeys associated with a
-wallet, while hotkey swap is the operational-key-rotation operation that moves subnet participation
-from a compromised or aging hotkey to a fresh replacement hotkey owned by the same coldkey. The
-[Coldkey and Hotkey Workstation Security](https://docs.learnbittensor.org/keys/coldkey-hotkey-security)
-documentation describes hotkey swap as the response when a hotkey may have leaked, and the
-[Rotate or Swap your Coldkey](https://docs.learnbittensor.org/keys/coldkey-swap) documentation
-describes the coldkey-side rotation as the response when the controlling coldkey itself is the
-security concern.
-
-For readers, a coldkey is the identity that owns hotkeys, while hotkey swap is the operation that
-rotates the operational key under that same coldkey without involving the coldkey itself. A coldkey
-swap migrates the coldkey identity; a hotkey swap migrates the subnet role from one hotkey to
-another under the unchanged coldkey. Each operation addresses its own key level: hotkey swap
-addresses a compromised operational key, while coldkey swap addresses a compromised controlling key.
-
-References:
-[Coldkey and Hotkey Workstation Security](https://docs.learnbittensor.org/keys/coldkey-hotkey-security),
-[Wallets, Coldkeys and Hotkeys](https://docs.learnbittensor.org/keys/wallets)
-
-## Environment Scope
-
-The
-[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction#subnet-development)
-describes subnet development as moving from local testing to testchain and then mainchain. A coldkey
-operation observed in one environment should not be read as identical evidence about ownership or
-key state in another
-([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
-
-Local testing can exercise key-based transaction mechanics in isolation. Mainchain coldkey context
-concerns actual TAO and stake in live on-chain state
-([Wallets, Coldkeys and Hotkeys](https://docs.learnbittensor.org/keys/wallets)).
-
-## Further reading
+## Further Reading
 
 - [Glossary: Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey)
-- [Glossary: Seed Phrase](https://docs.learnbittensor.org/resources/glossary#seed-phrase)
 - [Wallets, Coldkeys and Hotkeys](https://docs.learnbittensor.org/keys/wallets)
-- [Working with Keys](https://docs.learnbittensor.org/keys/working-with-keys)
-- [BTCLI Reference](https://docs.learnbittensor.org/btcli)
-- [Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)
-- [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)
+- [Coldkey and hotkey workstation security](https://docs.learnbittensor.org/keys/coldkey-hotkey-security)
+- [Rotate or Swap your Coldkey](https://docs.learnbittensor.org/keys/coldkey-swap)

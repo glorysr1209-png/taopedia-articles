@@ -80,20 +80,6 @@ The live Finney identity for netuid 64 registers the subnet name as Chutes, with
 behavior described above. Live subnet data is available on
 [TaoStats](https://taostats.io/subnets/64).
 
-## Relationship to Yuma Consensus
-
-Subnet 64 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert the
-compute-availability weight vectors that validators submit into the emission shares distributed to
-miners and validators within the subnet each tempo. The linked documentation describes how validator
-weight submissions are aggregated into consensus weights for each miner registered on the subnet.
-
-In Chutes's context, validators run authenticity checks against miners' hardware to verify that
-claimed GPUs are real and correctly represented, and score how reliably miners serve the workloads
-placed on them, then translate those scores into weight vectors for the subnet. The
-[Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes how those
-consensus weights determine each participant's share of the subnet's accumulated emission each
-tempo.
-
 ## Development Stage Context
 
 The
@@ -106,6 +92,82 @@ On mainnet, Subnet 64 is registered as the live production subnet at netuid 64. 
 [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. Participation examples or emission outcomes from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Distinction from Subnet
+
+Chutes is the market registered at netuid 64. Subnet is the general Bittensor term for any
+competitive market identified by netuid
+([Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
+
+- **Subnet 64 (Chutes)** — market on netuid 64.
+- **Subnet** — general term for a competitive Bittensor market.
+
+## Distinction from Subnet Hyperparameters
+
+Chutes on netuid 64 is a subnet market whose participants compete under that netuid's live settings.
+Subnet hyperparameters are tunable protocol values — such as tempo and UID limits — that govern how
+a subnet behaves after registration
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)).
+Market identity and hyperparameter settings answer different questions.
+
+- **Subnet 64 (Chutes)** — participant market at netuid 64.
+- **Subnet hyperparameters** — tunable protocol values governing subnet behavior.
+
+## Distinction from Yuma Consensus
+
+Chutes on netuid 64 is a serverless AI compute subnet where miners supply GPU capacity and
+validators verify hardware authenticity and service quality for on-demand application workloads.
+That compute-marketplace vocabulary names how Chutes measures usable GPU supply on netuid 64, not
+the on-chain step that turns validator weight submissions into emission shares each tempo
+([chutesai/chutes](https://github.com/chutesai/chutes),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on the selected netuid. It
+reads the weight matrix from eligible validators, applies clipping and bonding, and converts the
+result into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Earlier sections separate developer-facing serverless endpoints from miner hardware claims.
+Validators check whether advertised GPUs are real and can serve placed workloads. Yuma aggregates
+the weight signals that flow from that infrastructure verification path rather than scheduling
+inference jobs itself ([Chutes website](https://chutes.ai),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+On-demand compute routing therefore sits upstream of settlement. Yuma still credits emissions from
+included validator weights on netuid 64 once the tempo closes
+([Chutes README](https://raw.githubusercontent.com/chutesai/chutes/main/README.md),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Readers should treat Chutes as the serverless GPU compute protocol on netuid 64, and Yuma Consensus
+as the recurring mechanism that allocates rewards from validator weights each tempo.
+
+- **Subnet 64 (Chutes)** — serverless AI compute subnet with GPU authenticity validation.
+- **Yuma Consensus** — epoch-boundary settlement from validator weights to emission shares on a task
+  subnet
+  ([Yuma Consensus: Validator emissions](https://docs.learnbittensor.org/learn/yuma-consensus#validator-emissions)).
+
+## Reader Boundary
+
+Subnet 64 Chutes should not be read as generic Bittensor subnet documentation, a single hosted
+model, or a traditional long-term GPU rental marketplace. It describes a serverless compute platform
+where developers run applications on miner-provided GPUs on demand, and validators verify that
+claimed hardware is authentic and correctly represented
+([Chutes README](https://raw.githubusercontent.com/chutesai/chutes/main/README.md)).
+
+Rewards are tied to serviceable compute capacity and validator scoring, not to one-off benchmark
+answers. Validator weight vectors still flow through Yuma Consensus to determine emissions each
+tempo ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+It is also not a guarantee of capacity, uptime, or price. As a two-sided serverless compute market
+scored by Bittensor's incentive layer, the article describes how compute supply is matched and
+rewarded rather than a service-level commitment for any individual workload
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Chutes site — chutes.ai](https://chutes.ai)).
 
 ## Further Reading
 

@@ -15,83 +15,81 @@ evaluate
 ([Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism),
 [Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
 
-The useful distinction is between the subnet's market idea and the mechanism that makes the idea
-measurable. A subnet can name a digital-work market; the mechanism explains how validator evaluation
-turns miner output into reward-relevant signals.
+## What It Represents
 
-## Work Target
+Subnet creation names the path from work target to live subnet market. A mechanism must supply a
+protocol for validator-miner exchange, a task definition, and a scoring method validators can apply;
+miners produce work, validators submit weights, and Yuma Consensus aggregates those signals into
+emissions
+([Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-Creation starts with the work target. A subnet needs a defined digital commodity or service so
-miners know what to produce and validators know what kind of output to compare
-([Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction),
+Subnet-creation examples should not be read as representing production registration outcomes on
+another network ([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
+
+## Distinction from Subnet Registration
+
+Subnet creation mechanisms name the design work and registration paths that bring a new subnet onto
+the network. Subnet registration is the on-chain process that pays the registration burn and assigns
+a new netuid ([Create a Subnet](https://docs.learnbittensor.org/subnets/create-a-subnet),
 [Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
 
-The work target gives the mechanism a concrete object. Without that target, validator weights lose
-their interpretive anchor because there is no stable basis for comparing miner responses.
+- **Subnet creation mechanisms** — design work and paths that define a subnet's incentive mechanism.
+- **Subnet registration** — the on-chain process that creates the subnet and assigns a netuid.
 
-The work target is still not the whole mechanism. It says what the subnet wants; the incentive
-mechanism describes how the subnet repeatedly scores whether miners produced it.
+## Distinction from Incentive Mechanism
 
-## Evaluation Method
-
-An incentive mechanism connects work to rewards by defining the task, evaluation process, scoring
-logic, and validator behavior needed to compare miner outputs
+Subnet creation mechanisms name the broader process of turning a useful-work idea into a live subnet
+market. An incentive mechanism is the rule layer that defines the task, evaluation method, and
+scoring logic inside that subnet
 ([Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism),
-[Emissions](https://docs.learnbittensor.org/learn/emissions)).
+[Glossary: Incentive Mechanism](https://docs.learnbittensor.org/resources/glossary#incentive-mechanism)).
 
-That makes the mechanism the bridge between a subnet idea and a rewardable network process. It turns
-a broad request for useful work into scoring logic that validators can apply over time.
+- **Subnet creation mechanisms** — bringing a subnet idea and its evaluation design onto the
+  network.
+- **Incentive mechanism** — the rule layer that scores miner work inside the subnet.
 
-Membership and mechanism answer different questions. Joining a subnet says where a miner or
-validator participates. The incentive mechanism says what that participation is measured against.
+## Distinction from Burn Cost
 
-## Miner and Validator Loop
+Subnet creation mechanisms name the design work that turns a useful-work idea into a live subnet
+market. Burn cost is the dynamic TAO amount paid to register the new subnet on chain
+([Create a Subnet](https://docs.learnbittensor.org/subnets/create-a-subnet),
+[Glossary: Burn Cost](https://docs.learnbittensor.org/resources/glossary#burn-cost)).
 
-Miners produce the work requested by the subnet. Validators evaluate that work and submit weights
-that represent their scoring of miner performance
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+- **Subnet creation mechanisms** — designing the work target and evaluation mechanism.
+- **Burn cost** — the TAO price paid to register the subnet.
 
-Those role names matter. Miner refers to the work-producing side of the subnet, while validator
-refers to the evaluation side
-([Glossary: Miner](https://docs.learnbittensor.org/resources/glossary#miner),
-[Glossary: Validator](https://docs.learnbittensor.org/resources/glossary#validator)).
+## Distinction from Crowdloans
 
-This loop is central to subnet creation. A mechanism has to make the miner side legible to the
-validator side: miners need a target they can satisfy, and validators need a scoring method that can
-separate stronger outputs from weaker ones.
+Subnet creation defines the subnet's task and scoring. A crowdloan is a collective-funding path that
+can pay the registration that brings the subnet onto the network
+([Create a Subnet](https://docs.learnbittensor.org/subnets/create-a-subnet),
+[Crowdloans](https://docs.learnbittensor.org/subnets/crowdloans)).
 
-The loop also keeps mechanism language narrow. Miner output, validator measurement, and weight
-submission are separate parts of the same repeatable mechanism
-([Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights)).
+- **Subnet creation** — defining the work target and evaluation mechanism.
+- **Crowdloan** — a collective-funding path for the registration.
 
-## Consensus and Emission Path
+## Distinction from Yuma Consensus
 
-Subnet mechanisms connect to emissions through validator weights and consensus. Once validator
-scores are submitted, Yuma Consensus aggregates the signals that feed miner incentives and validator
-dividends ([Emissions](https://docs.learnbittensor.org/learn/emissions),
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+Subnet creation mechanisms name the paths and design work that bring a new subnet and its incentive
+mechanism onto the network. Yuma Consensus converts validator weight submissions into emission
+shares each tempo after the subnet is live
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions),
+[Create a Subnet](https://docs.learnbittensor.org/subnets/create-a-subnet)).
 
-That link does not make subnet creation the emission engine. The creator defines evaluation logic;
-consensus and emissions use the resulting validator signals in the reward path.
+- **Subnet creation mechanisms** — design and registration paths for new subnets.
+- **Yuma Consensus** — on-chain settlement that turns validator weights into emission shares.
 
-Validator weights sit between evaluation and consensus. They express validator scoring of miner
-performance, while Yuma Consensus aggregates those signals into outputs that feed incentives and
-dividends
-([Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights)).
+## Distinction from Multiple-Mechanism
 
-## Multiple-Mechanism Context
-
-Some subnets can use multiple incentive mechanisms. In that case, each mechanism can define its own
-work-and-evaluation path while still belonging to the same broader subnet
+Some subnets can use multiple incentive mechanisms. Each mechanism defines its own
+work-and-evaluation path while belonging to the same broader subnet
 ([Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets),
 [Glossary: Incentive Mechanism](https://docs.learnbittensor.org/resources/glossary#incentive-mechanism)).
 
-This keeps the concept flexible without making it vague. A subnet can contain one mechanism or
-several, but each mechanism still needs a defined task, evaluation method, and signal path.
-
-Multiple mechanisms are separate work-and-evaluation tracks inside one subnet. The broader subnet
-groups them, while each mechanism preserves its own scoring logic.
+- **Subnet creation mechanisms** — paths that bring one or more evaluation designs onto the network.
+- **Multiple-mechanism subnet** — several distinct scoring tracks inside one netuid.
 
 ## Reader Boundary
 
@@ -101,47 +99,9 @@ logic that makes miner work comparable
 ([Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism),
 [Create a Subnet](https://docs.learnbittensor.org/subnets/create-a-subnet)).
 
-Read the phrase as a bridge between design and measurement. It is not a deployment guide, a subnet
-quality ranking, or a promise about future emissions.
-
-## Mechanism Design Requires Task, Protocol, and Scoring
-
-Official incentive-mechanism documentation states that each mechanism must supply a protocol for
-validator-miner exchange, a task definition, and a scoring method validators can apply to returned
-work
-([Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
-
-Those three pieces must exist before evaluation can produce meaningful validator signals for a
-subnet market.
-
-## Yuma Consensus Converts Mechanism Signals Into Emissions
-
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) turns validator weight
-signals from a mechanism into miner and validator emission outcomes. Creation and mechanism
-vocabulary describe design; consensus and
-[emissions](https://docs.learnbittensor.org/learn/emissions) describe how evaluated work connects to
-reward flow after signals merge.
-
-## Network Reading
-
-Subnet design can be discussed across localnet, testnet, and mainnet. Localnet is useful for
-isolated development, testnet for shared non-production behavior, and mainnet for production subnet
-operation
-([Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development),
-[Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
-
-The network label does not change the definition of an incentive mechanism. It changes how concrete
-examples are read.
-
 ## Further Reading
 
 - [Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)
 - [Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)
-- [Glossary: Miner](https://docs.learnbittensor.org/resources/glossary#miner)
-- [Glossary: Validator](https://docs.learnbittensor.org/resources/glossary#validator)
-- [Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)
-- [Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights)
-- [Emissions](https://docs.learnbittensor.org/learn/emissions)
-- [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
+- [Create a Subnet](https://docs.learnbittensor.org/subnets/create-a-subnet)
 - [Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets)
-- [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)

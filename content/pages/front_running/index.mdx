@@ -21,126 +21,99 @@ infoboxRows:
 # Front-Running
 
 Front-running is observing a pending transaction and submitting a similar transaction with higher
-priority so that it executes first. In Bittensor it appears around a subnet's automated market maker
-pool: a swap that is waiting to execute is visible before it lands, and another trader can order
-their own swap ahead of it to profit from the price move the pending swap will cause.
+priority so that it executes first. In Bittensor it appears around subnet pool conversions visible
+in the mempool before block inclusion
+([Front-Running](https://docs.learnbittensor.org/resources/glossary#mev-maximal-extractable-value),
+[Glossary: Mempool](https://docs.learnbittensor.org/resources/glossary#mempool)).
 
-References: [Front-Running](https://docs.learnbittensor.org/resources/glossary#front-running)
+## What It Represents
 
-## Why It Is Possible
+A pending stake, unstake, or swap in the mempool can signal which way a subnet pool price is about
+to move. An attacker submits a higher-priority trade ahead of the target to profit from that
+movement ([Understanding Slippage](https://docs.learnbittensor.org/learn/slippage),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
 
-A transaction does not execute the instant it is submitted. It first sits in the mempool, the
-temporary holding area where pending and unconfirmed transactions wait before being included in a
-block, and there its contents can be observed. Because a subnet prices alpha through a pool whose
-price moves with every swap, seeing a large pending swap signals which way the price is about to
-move and by roughly how much. That visibility is the raw material front-running depends on.
+Price protection caps acceptable execution movement for the caller's own order. MEV Shield encrypts
+sensitive pending contents so observers cannot read intent before inclusion
+([Price Protection](https://docs.learnbittensor.org/learn/price-protection),
+[MEV Shield](https://docs.learnbittensor.org/concepts/mev-shield)).
 
-References: [Mempool](https://docs.learnbittensor.org/resources/glossary#mempool),
-[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)
+Front-running examples from one network environment should not be read as representing production
+mempool behavior on another
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
 
-## The Sandwich Pattern
+## Distinction from MEV
 
-The best-known front-running pattern is the sandwich attack: placing transactions before and after a
-target transaction to profit from the price movement that target causes. An attacker who sees a
-pending buy places their own buy first, lets the victim's order push the price up, then sells into
-that higher price. The victim's trade is wrapped, or sandwiched, between the attacker's two trades,
-and the extra slippage the victim pays is the attacker's gain. Front-running is the front half of
-that pattern.
+MEV names the broader value-extraction category built on transaction ordering and pre-block
+visibility. Front-running is the specific tactic that submits ahead of a visible pending trade
+([Glossary: MEV](https://docs.learnbittensor.org/resources/glossary#mev-maximal-extractable-value)).
 
-References: [Sandwich Attack](https://docs.learnbittensor.org/resources/glossary#sandwich-attack),
-[Slippage](https://docs.learnbittensor.org/learn/slippage)
+- **Front-running** — ordering ahead of a visible pending trade.
+- **MEV** — broader category covering front-running, sandwich attacks, and back-running.
 
-## What Defends Against It
+## Distinction from Sandwich Attack
 
-Two mechanisms reduce the payoff. Price protection lets a trader set a tolerance on the price they
-will accept, so a swap that would execute worse than that limit fails or only partially fills rather
-than completing at a front-runner's inflated price, which caps how much can be extracted. The MEV
-shield attacks the information itself: transaction data is encrypted with a public key from the
-blockchain validator and decrypted only just before the transaction is finalized, so a pending
-swap's details stay hidden until it is already on-chain and there is nothing readable to trade ahead
-of.
+A sandwich attack wraps a victim trade with transactions before and after it. Front-running is the
+before-only leg of that pattern
+([Glossary: Sandwich Attack](https://docs.learnbittensor.org/resources/glossary#mev-maximal-extractable-value)).
 
-References: [Price Protection](https://docs.learnbittensor.org/learn/price-protection),
-[MEV Shield](https://docs.learnbittensor.org/concepts/mev-shield/)
+- **Front-running** — ordering before the target swap.
+- **Sandwich attack** — front-run plus back-run around one victim trade.
+
+## Distinction from Back-Running
+
+Back-running orders immediately after a target swap to profit from the move it just caused.
+Front-running orders ahead of the target
+([MEV](https://docs.learnbittensor.org/resources/glossary#mev-maximal-extractable-value)).
+
+- **Front-running** — ordering before the target swap.
+- **Back-running** — ordering immediately after the target swap.
+
+## Distinction from Price Protection
+
+Price protection is the trader-set tolerance that bounds how much adverse movement a swap will
+accept. Front-running is the adversarial ordering tactic that exploits visible pending trades
+([Price Protection](https://docs.learnbittensor.org/learn/price-protection)).
+
+- **Front-running** — ordering ahead of a visible pending swap.
+- **Price protection** — tolerance that caps loss from adverse execution.
+
+## Distinction from MEV Shield
+
+MEV Shield encrypts pending transaction data so it stays unreadable until finalization.
+Front-running depends on reading visible pending details in the mempool
+([MEV Shield](https://docs.learnbittensor.org/concepts/mev-shield)).
+
+- **Front-running** — ordering ahead of a visible pending swap.
+- **MEV Shield** — encryption that hides pending data before inclusion.
+
+## Distinction from Slippage
+
+Slippage names the gap between expected and received amounts when a conversion moves through pool
+reserves. Front-running is an adversarial ordering tactic that exploits that movement
+([Understanding Slippage](https://docs.learnbittensor.org/learn/slippage)).
+
+- **Slippage** — received-amount gap from pool depth during a conversion.
+- **Front-running** — adversarial ordering ahead of a visible pending trade.
+
+## Distinction from Yuma Consensus
+
+Front-running names mempool ordering risk around pool conversions. Yuma Consensus converts submitted
+validator weights into emission shares after evaluation completes
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+- **Front-running** — trading ahead of a visible pending swap.
+- **Yuma Consensus** — on-chain settlement from validator weights to emission shares.
 
 ## Reader Boundary
 
-This page defines the concept at a high level and is not trading advice or a claim that any specific
-trade was front-run. Whether front-running is profitable in a given moment depends on live pool
-depth, pending order flow, and the protections in force, all of which change continuously. The
-durable point is the relationship: visible pending transactions plus price-moving pools create the
-opening, and price protection and the MEV shield are what narrow it.
-
-References: [Price Protection](https://docs.learnbittensor.org/learn/price-protection)
-
-## Pending Staking Also Moves Pool Prices
-
-[Understanding Slippage](https://docs.learnbittensor.org/learn/slippage) describes staking and
-unstaking as conversions that pass through subnet pool reserves, not only standalone swaps. A
-pending stake or unstake that sits in the
-[mempool](https://docs.learnbittensor.org/resources/glossary#mempool) can signal an upcoming shift
-in the TAO-to-[alpha](https://docs.learnbittensor.org/resources/glossary#alpha) ratio before it
-lands.
-
-Front-running therefore is not limited to swap extrinsics. Any pending conversion large enough to
-move the pool can reveal direction and size to someone watching the mempool, which is the visibility
-this page describes as the opening for ordering ahead
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
-
-References: [Understanding Slippage](https://docs.learnbittensor.org/learn/slippage),
-[Mempool](https://docs.learnbittensor.org/resources/glossary#mempool)
-
-## Back-Running Takes the Slot After the Target
-
-[Front-Running](https://docs.learnbittensor.org/resources/glossary#front-running) and
-[Back-Running](https://docs.learnbittensor.org/resources/glossary#back-running) both depend on
-seeing a pending conversion, but they sit on opposite sides of it. Front-running executes before the
-target to profit from the move it is about to cause; back-running executes immediately after to
-profit from the move it just caused.
-
-A sandwich attack combines both legs around one victim trade. Read alone, front-running names only
-the first leg that worsens the target's fill price, while back-running names the follow-up trade
-that captures the dislocation left behind
-([Sandwich Attack](https://docs.learnbittensor.org/resources/glossary#sandwich-attack)).
-
-References: [Back-Running](https://docs.learnbittensor.org/resources/glossary#back-running),
-[Sandwich Attack](https://docs.learnbittensor.org/resources/glossary#sandwich-attack)
-
-## Slippage Measures the Pool Move Being Traded On
-
-[Slippage](https://docs.learnbittensor.org/resources/glossary#slippage) names the difference between
-expected and received amounts when a conversion moves through subnet pool reserves. Front-running
-targets that movement: the attacker orders ahead because the pending transaction will change the
-ratio and therefore the price the next trader receives.
-
-Price protection and the MEV shield reduce how much can be extracted, but slippage vocabulary
-describes the underlying pool shift that makes ordering ahead profitable in the first place
-([Understanding Slippage](https://docs.learnbittensor.org/learn/slippage)).
-
-References: [Understanding Slippage](https://docs.learnbittensor.org/learn/slippage),
-[Price Protection](https://docs.learnbittensor.org/learn/price-protection)
-
-## Weight Copying Is an Analogous Timing Problem, Not Trading Front-Running
-
-[Weight Copying](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor) describes a
-validator reading the publicly available weight matrix and copying, or deriving from, other
-validators' work instead of independently evaluating miners. It is a separate, non-trading problem,
-not a form of front-running itself.
-
-The two share a timing shape rather than a mechanism: both depend on someone else's information
-becoming visible before a result is finalized.
-[Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal) addresses weight copying the
-way encryption addresses front-running, by keeping submitted weights concealed until a designated
-reveal point so there is nothing public to copy before consensus runs.
-
-References: [Weight Copying](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor),
-[Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal)
+This page defines the concept at a high level and is not trading advice. Visible pending
+transactions plus price-moving pools create the opening; price protection and MEV Shield narrow it
+([Price Protection](https://docs.learnbittensor.org/learn/price-protection)).
 
 ## Further Reading
 
-- [Front-Running](https://docs.learnbittensor.org/resources/glossary#front-running)
-- [Sandwich Attack](https://docs.learnbittensor.org/resources/glossary#sandwich-attack)
+- [Glossary: MEV](https://docs.learnbittensor.org/resources/glossary#mev-maximal-extractable-value)
 - [MEV Shield](https://docs.learnbittensor.org/concepts/mev-shield/)
 - [Price Protection](https://docs.learnbittensor.org/learn/price-protection)
-- [Weight Copying](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor)
-- [Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal)
+- [Understanding Slippage](https://docs.learnbittensor.org/learn/slippage)

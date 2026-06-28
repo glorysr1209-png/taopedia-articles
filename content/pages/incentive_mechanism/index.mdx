@@ -29,96 +29,143 @@ The term belongs to subnet design because each subnet defines the work it wants 
 evaluated ([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
 [Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
 
-## Subnet Role
+## Distinction from Weight Setting, Yuma Consensus, and Incentives
 
-A subnet is the market setting, while an incentive mechanism is the evaluation rule set inside that
-market. The subnet asks for a kind of digital work, and the mechanism gives validators a way to
-judge that work
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
-[Glossary: Incentive Mechanism](https://docs.learnbittensor.org/resources/glossary#incentive-mechanism)).
-
-This distinction keeps the article from treating the subnet and the mechanism as the same thing. A
-subnet can be identified by its broader market, while the mechanism explains how work is evaluated
-within that market.
-
-That distinction also keeps mechanism claims local to the subnet and task. A statement about one
-incentive mechanism is not a statement about every subnet or about the whole Bittensor network
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
-
-## Work Definition
-
-An incentive mechanism starts from the work a subnet wants to reward. The incentive-mechanism
-reference describes the mechanism as the connection between subnet tasks, miner outputs, validator
-evaluation, and reward outcomes
-([Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism),
-[Glossary: Subnet Task](https://docs.learnbittensor.org/resources/glossary#subnet-task)).
-
-That work definition is what makes one subnet different from another. Two subnets can use shared
-Bittensor consensus and emission vocabulary while still asking miners to produce different digital
-commodities under different scoring rules.
-
-That means the mechanism belongs with the work definition, not only the reward outcome. A useful
-description names what miners produce, what validators measure, and how that evaluation connects to
-incentives
-([Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism),
-[Glossary: Incentives](https://docs.learnbittensor.org/resources/glossary#incentives)).
-
-## Miner and Validator Roles
-
-The mechanism shapes both miner and validator behavior. Miners try to produce work the subnet
-values, while validators measure that work under the subnet's evaluation rules
-([Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism),
-[Glossary: Subnet Miner](https://docs.learnbittensor.org/resources/glossary#subnet-miner),
-[Glossary: Subnet Validator](https://docs.learnbittensor.org/resources/glossary#subnet-validator)).
-
-For readers, the relationship is direct: miner output is judged through validator evaluation, and
-that evaluation is interpreted through the incentive mechanism.
-
-The mechanism is therefore not only a miner-side topic. It also defines what validators need to
-measure before their evaluations can be used by consensus.
-
-That validator side keeps the mechanism connected to both work quality and reward outcomes.
-
-## Emission Link
-
-Incentive mechanisms matter because evaluation feeds reward outcomes. Validator rankings and weight
-signals connect subnet work to the emission path
-([Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism),
-[Glossary: Incentives](https://docs.learnbittensor.org/resources/glossary#incentives),
-[Emissions](https://docs.learnbittensor.org/learn/emissions)).
-
-That does not make an incentive mechanism a fixed payout table. It is the evaluation process that
-links work quality, validator assessment, and incentive outcomes.
-
-## Yuma Consensus Handoff
-
-An incentive mechanism explains how validators evaluate work inside a subnet. Yuma Consensus is the
-shared aggregation step that turns validator weight signals into subnet outcomes
-([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
-[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
-
-This handoff lets subnets specialize their evaluation rules while still using a common consensus
-layer for miner incentives and validator-side outcomes.
-
-An incentive mechanism claim needs the subnet and mechanism attached. A claim about miner quality,
-validator scoring, or reward outcomes is incomplete if it does not identify the work being evaluated
-and the evaluation rule set being used
-([Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism),
+An incentive mechanism names the subnet rule set for evaluating work. Weight setting, Yuma
+Consensus, and incentives name later steps from evaluation signals to emission outcomes
+([Glossary: Incentive Mechanism](https://docs.learnbittensor.org/resources/glossary#incentive-mechanism),
 [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-This is especially important when the same broad words appear across many subnets. "Score,"
-"weight," and "incentive" can refer to different steps in the path from work production to reward
-allocation.
+- **Incentive mechanism** — evaluation rule set for work inside a subnet.
+- **Weight setting / Yuma / incentives** — later signal submission and settlement steps.
 
-## Multiple Mechanisms
+Mechanism vocabulary names evaluation rules; downstream vocabulary names consensus and payout flow
+([Glossary: Weight Setting](https://docs.learnbittensor.org/resources/glossary#weight-setting)).
 
-Some subnets can use more than one incentive mechanism. In that case, each mechanism has its own
-evaluation process rather than one blended undifferentiated score
-([Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets),
-[Glossary: Multiple Incentive Mechanisms](https://docs.learnbittensor.org/resources/glossary#multiple-incentive-mechanisms)).
+## Distinction from Subnet Task
 
-The stable concept does not change. An incentive mechanism is still the rule set connecting work,
-evaluation, and rewards for the relevant mechanism.
+Subnet task names the useful work a mechanism is designed to measure. The incentive mechanism names
+the evaluation rules that connect that work to validator scoring and rewards
+([Glossary: Subnet Task](https://docs.learnbittensor.org/resources/glossary#subnet-task)).
+
+A task statement says what miners should produce; the mechanism statement says how that production
+is evaluated inside the subnet.
+
+## Distinction from Multiple Incentive Mechanisms
+
+Multiple incentive mechanisms names the case where one subnet runs parallel evaluation tracks, each
+with its own weights and bond pool. Incentive mechanism is the singular rule-set label for one of
+those tracks
+([Glossary: Multiple Incentive Mechanisms](https://docs.learnbittensor.org/resources/glossary#multiple-incentive-mechanisms)).
+
+Readers on multi-mechanism subnets should name which mechanism index they mean before comparing
+ranks or weights.
+
+## Distinction from Subnet Miner and Subnet Validator
+
+Subnet miner and subnet validator name participant roles inside a subnet. The incentive mechanism
+names the evaluation rules those roles operate under on a netuid
+([Glossary: Subnet Miner](https://docs.learnbittensor.org/resources/glossary#subnet-miner),
+[Glossary: Subnet Validator](https://docs.learnbittensor.org/resources/glossary#subnet-validator)).
+
+Role labels say who participates; the mechanism label says how their work is scored and rewarded.
+
+## Distinction from Emission
+
+An incentive mechanism names how work is evaluated inside a subnet. Emission names the broader
+reward and injection flow across the network
+([Glossary: Incentive Mechanism](https://docs.learnbittensor.org/resources/glossary#incentive-mechanism),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+- **Incentive mechanism** — evaluation rule set inside one subnet market.
+- **Emission** — broader injection-and-distribution flow.
+
+Mechanism vocabulary names evaluation rules; emission vocabulary names network reward flow
+([Glossary: Incentives](https://docs.learnbittensor.org/resources/glossary#incentives)).
+
+## Distinction from Subnet Protocol
+
+An incentive mechanism names the full rule set that connects work, evaluation, and rewards inside a
+subnet. Subnet protocol names one required piece of that rule set: the exchange rules for how
+validators request work and miners return responses
+([Glossary: Incentive Mechanism](https://docs.learnbittensor.org/resources/glossary#incentive-mechanism),
+[Glossary: Subnet Protocol](https://docs.learnbittensor.org/resources/glossary#subnet-protocol),
+[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
+
+Mechanism vocabulary describes the whole evaluation design; protocol vocabulary describes the
+interaction pattern that creates the surface validators score.
+
+## Distinction from Subnet Scoring Model
+
+An incentive mechanism names the subnet rule set linking work to evaluation and rewards. Subnet
+scoring model names the evaluation method validators apply to returned miner work inside that rule
+set
+([Glossary: Incentive Mechanism](https://docs.learnbittensor.org/resources/glossary#incentive-mechanism),
+[Glossary: Subnet Scoring Model](https://docs.learnbittensor.org/resources/glossary#subnet-scoring-model),
+[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
+
+Mechanism vocabulary names the design frame; scoring-model vocabulary names how returned work is
+judged before weight vectors are submitted.
+
+## Distinction from Yuma Consensus
+
+An incentive mechanism names the evaluation rule set inside a subnet. That subnet-local design
+vocabulary defines how work is judged, not the shared tempo pass that aggregates submitted weights
+into emission shares
+([Glossary: Incentive Mechanism](https://docs.learnbittensor.org/resources/glossary#incentive-mechanism),
+[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
+
+Yuma Consensus reads validator weight submissions, applies clipping and bonding, and credits miner
+incentives and validator dividends when the epoch closes
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Subnet hyperparameters can change scoring rules over time. Yuma remains the recurring settlement
+layer that converts whatever weights validators submit on that netuid into credited outcomes
+([Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)).
+
+- **Incentive mechanism** — rule set connecting work, evaluation, and rewards.
+- **Yuma Consensus** — on-chain mechanism that uses validator weights to determine emission shares
+  ([Yuma Consensus: Validator emissions](https://docs.learnbittensor.org/learn/yuma-consensus#validator-emissions)).
+
+## Distinction from Subnet Hyperparameters
+
+A subnet hyperparameter and the incentive mechanism name the protocol envelope and the work it
+surrounds. Hyperparameters set timing, weight-flow, and limit conditions, while the incentive
+mechanism defines the task, protocol, and scoring that decide what miners produce and how validators
+evaluate it
+([Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters),
+[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
+
+- **Subnet hyperparameter** — the protocol envelope of timing and limits.
+- **Incentive mechanism** — the task and scoring that define the subnet's work.
+
+## Distinction from Mining And Validating
+
+Mining and validating names the paired subnet roles of work production and evaluation. An incentive
+mechanism is the rule set that turns that work into measurable validator signals and emissions
+([Miners](https://docs.learnbittensor.org/miners),
+[Validators](https://docs.learnbittensor.org/validators),
+[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
+
+- **Mining and validating** — paired role overview for subnet participation.
+- **Incentive mechanism** — scoring rules that connect work to rewards.
+
+Role vocabulary describes who participates; mechanism vocabulary describes how participation is
+scored
+([Glossary: Incentive Mechanism](https://docs.learnbittensor.org/resources/glossary#incentive-mechanism)).
+
+Readers should keep subnet-rule vocabulary separate from settlement vocabulary. An incentive
+mechanism defines miner work and validator evaluation; Yuma names how validator weight submissions
+produced under those rules become emission shares each tempo
+([Incentive Mechanism](https://docs.learnbittensor.org/resources/glossary#incentive-mechanism),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+Mechanism design sets what gets scored. Yuma is the on-chain settlement step that converts scores
+into rewards after stake weighting, clipping, and bonding
+([Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+- **Miner incentive** — reward share allocated to miners after Yuma settlement.
 
 ## Reader Boundary
 
@@ -130,46 +177,13 @@ role, and not the final consensus aggregation step
 The stable point is that the mechanism connects what miners produce, how validators evaluate it, and
 how the subnet's incentive outcomes are shaped.
 
-## Validator Weights Export Mechanism Judgments
-
-Official incentive-mechanism documentation describes validators as computing
-[weight vectors](https://docs.learnbittensor.org/resources/glossary#weight-vector) from miner
-performance and transmitting those vectors to the blockchain
-([Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
-
-For readers, the mechanism defines what validators measure; validator weights carry those judgments
-into the Yuma Consensus path without replacing consensus aggregation itself.
-
-## Rank and Incentive Vocabulary Sit Downstream
-
-Miner [rank](https://docs.learnbittensor.org/resources/glossary#rank) and
-[incentive](https://docs.learnbittensor.org/resources/glossary#incentives) vocabulary describe
-consensus outcomes after mechanism evaluation signals are processed
-([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
-[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
-
-An incentive mechanism claim therefore needs the subnet and mechanism attached before rank or payout
-language is applied.
-
-## Network Examples
-
-Bittensor separates localnet, testnet, and mainnet environments. Incentive-mechanism examples belong
-to the network where the subnet, scoring, and reward behavior were observed
-([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
-[Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)).
-
-Localnet can demonstrate a mechanism in isolation. Testnet belongs to shared non-production state.
-Mainnet belongs to production chain history. The mechanism design can be described across those
-environments, but observed outcomes stay environment-bound.
-
-Specific examples need the subnet, mechanism, network, and source that produced them. The concept
-travels across environments; observed scoring and rewards belong to one environment.
-
 ## Further Reading
 
 - [Glossary: Incentive Mechanism](https://docs.learnbittensor.org/resources/glossary#incentive-mechanism)
 - [Glossary: Incentives](https://docs.learnbittensor.org/resources/glossary#incentives)
 - [Glossary: Subnet Task](https://docs.learnbittensor.org/resources/glossary#subnet-task)
+- [Glossary: Subnet Protocol](https://docs.learnbittensor.org/resources/glossary#subnet-protocol)
+- [Glossary: Subnet Scoring Model](https://docs.learnbittensor.org/resources/glossary#subnet-scoring-model)
 - [Glossary: Subnet Miner](https://docs.learnbittensor.org/resources/glossary#subnet-miner)
 - [Glossary: Subnet Validator](https://docs.learnbittensor.org/resources/glossary#subnet-validator)
 - [Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)

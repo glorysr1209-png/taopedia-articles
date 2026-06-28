@@ -88,20 +88,6 @@ neuron counts, emissions, and staking data are tracked on
 repositories for the [miner](https://github.com/taostat/blockmachine-miner) and
 [validator](https://github.com/taostat/blockmachine-validator) components.
 
-## Relationship to Yuma Consensus
-
-Subnet 19 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert the
-correctness-and-pricing weight vectors that validators submit into the emission shares distributed
-to miners and validators within the subnet each tempo. The linked documentation describes how
-validator weight submissions are aggregated into consensus weights for each miner registered on the
-subnet.
-
-In Blockmachine's context, validators pull public gateway logs each epoch, verify miner RPC
-responses against independent reference nodes, and translate those correctness scores into weight
-vectors for the subnet. The [Emission](https://docs.learnbittensor.org/learn/emissions)
-documentation describes how those consensus weights determine each participant's share of the
-subnet's accumulated emission each tempo.
-
 ## Development Stage Context
 
 The
@@ -126,6 +112,47 @@ repository for SN19 on the production network.
 The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. An RPC service result or emission outcome from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Miner and Validator Roles
+
+Subnet 19 operates under the standard Bittensor two-role structure. Miners supply the subnet's
+capability and validators evaluate those contributions and set weights. Reward distribution follows
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus).
+
+## Reference Nodes Supply External Correctness Checks
+
+The blockmachine repository describes validators comparing miner responses against independent
+reference nodes rather than trusting gateway records alone
+([blockmachine repository](https://github.com/taostat/blockmachine)).
+
+Correctness scoring therefore depends on re-querying the same data outside the routing layer.
+
+## Public Gateway Logs Feed Validator Audits
+
+Each scoring epoch, validators retrieve recent gateway activity from public logs and sample recorded
+request-response pairs for verification
+([blockmachine repository](https://github.com/taostat/blockmachine)).
+
+That workflow keeps quality measurement separate from the traffic-routing gateway.
+
+## Distinction from Yuma Consensus
+
+blockmachine on netuid 19 runs a decentralized RPC infrastructure marketplace where miners serve
+authenticated requests and validators score correctness against independent reference nodes
+([blockmachine repository](https://github.com/taostat/blockmachine)). That subnet scoring produces
+the validator weights Yuma Consensus later aggregates into emission shares each tempo; it does not
+replace Yuma's role in turning submitted weights into miner and validator emissions
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+## Reader Boundary
+
+Subnet 19 blockmachine should not be read as generic Bittensor subnet documentation, a single
+operator's RPC endpoint, or proof that gateway logs alone define correctness. It names one subnet's
+decentralized blockchain RPC marketplace on netuid 19
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
 
 ## Further Reading
 

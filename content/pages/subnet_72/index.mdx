@@ -41,7 +41,8 @@ Validators test those models. They challenge miners with a balanced mix of real 
 generated images drawn from a range of sources, so a model has to generalize rather than memorize,
 and they score each miner on how accurately it classifies that mix. From those scores they set
 weights on the network, which is how reward flows through
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus).
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) into per-tempo
+[emissions](https://docs.learnbittensor.org/learn/emissions).
 
 ## Evaluation Context
 
@@ -98,23 +99,6 @@ Live SN72 subnet data is available on [TaoStats](https://taostats.io/subnets/72)
 street-imagery and scoring details in this article come from public StreetVision materials rather
 than from live identity fields.
 
-## Relationship to Yuma Consensus
-
-Subnet 72 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert the
-accuracy-based weight vectors that validators submit into the emission shares distributed to miners
-and validators within the subnet each tempo. The
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) documentation describes how
-validator weight submissions are aggregated into consensus weights for each miner registered on the
-subnet.
-
-In StreetVision's context, validators challenge each miner's submitted image-classification model
-with a balanced mix of real and synthetically generated street-imagery tasks drawn from diverse
-sources. Scores reflect prediction accuracy across organic tasks and tasks with known outcomes,
-rewarding models that generalize rather than memorize. Validators submit weight vectors reflecting
-those per-model accuracy rankings. The [Emission](https://docs.learnbittensor.org/learn/emissions)
-documentation describes how those consensus weights determine each participant's share of the
-subnet's accumulated emission each tempo.
-
 ## Development Stage Context
 
 The
@@ -127,6 +111,30 @@ On mainnet, Subnet 72 is registered as the live production subnet at netuid 72. 
 [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. Participation examples or emission outcomes from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Distinction from Yuma Consensus
+
+StreetVision by NATIX on netuid 72 runs a street-imagery computer-vision subnet where miners build
+models that detect features such as roadwork and validators score them on accuracy. That subnet
+scoring produces the validator weights Yuma Consensus later aggregates into emission shares each
+tempo; it does not replace Yuma's role in turning submitted weights into miner and validator
+emissions
+([StreetVision README](https://raw.githubusercontent.com/natixnetwork/streetvision-subnet/main/README.md),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[emissions](https://docs.learnbittensor.org/learn/emissions),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+## Reader Boundary
+
+Subnet 72 StreetVision by NATIX should not be read as generic Bittensor subnet documentation, a
+general computer-vision API, or a finished mapping or navigation product. It names one subnet's
+street-imagery detection task — scoring miner models on roadwork and construction-site imagery — on
+netuid 72 ([StreetVision repository](https://github.com/natixnetwork/streetvision-subnet),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
+
+A miner's rank reflects detection accuracy on the scored imagery set, so it should not be read as a
+guarantee of downstream map-freshness, infrastructure-monitoring, or driving-perception outcomes.
 
 ## Further Reading
 

@@ -30,100 +30,86 @@ The term is useful because Dynamic TAO has both outside-pool and pool-side alpha
 those paths a compact comparison point without turning the ratio into a total supply figure, a pool
 balance, or a payout estimate.
 
-## Distribution and Injection
+## Distinction from Protocol Alpha
 
-ADR compares two subnet-alpha paths. One path is distribution, where alpha is allocated outward as
-part of subnet emissions. The other path is injection, where alpha is added to the subnet pool
-alongside TAO reserve activity
+The alpha distribution ratio and protocol alpha are different parts of subnet alpha accounting. ADR
+is the measure comparing distributed subnet alpha against alpha injected into the subnet's automated
+market maker pool, while protocol alpha is subnet alpha the Bittensor protocol accumulates during
+reserve injection and caches per subnet
+([Glossary: ADR](https://docs.learnbittensor.org/resources/glossary#adr-alpha-distribution-ratio),
+[Glossary: Protocol Alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha),
+[Coinbase Implementation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase)).
+
+Ratio vocabulary and cached-balance vocabulary answer different accounting questions. ADR compares
+distribution against pool injection; protocol alpha names alpha the protocol retains during reserve
+injection rather than the comparative ratio itself
 ([Emission: injection and distribution](https://docs.learnbittensor.org/learn/emissions#injection-and-distribution-two-stages-of-the-emissions-process)).
 
-That makes ADR a comparison measure rather than a balance, ranking, or payout table. The ratio is
-about where subnet alpha is directed: outward through distribution or inward through pool injection
-([Glossary: ADR](https://docs.learnbittensor.org/resources/glossary#adr-alpha-distribution-ratio)).
+- **Alpha distribution ratio** — the ratio comparing distributed alpha to pool-injected alpha.
+- **Protocol alpha** — alpha the protocol caches per subnet during reserve injection.
 
-The broader emissions split gives the two sides. Injection adds liquidity to subnet pools, while
-distribution allocates value to subnet roles
-([Emission: injection and distribution](https://docs.learnbittensor.org/learn/emissions#injection-and-distribution-two-stages-of-the-emissions-process)).
+## Distinction from Slippage
 
-The injection side is pool-facing, and the distribution side is outside-pool-facing. ADR names that
-split without becoming a total supply number or a specific reward result
-([Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection),
-[Emission: Alpha outstanding injection](https://docs.learnbittensor.org/learn/emissions#alpha-outstanding-injection)).
+The alpha distribution ratio and slippage both relate to a subnet pool but measure different things.
+ADR is an emissions-side ratio comparing distributed alpha against pool-injected alpha, while
+slippage is the difference between the expected and received amounts when a single trade moves
+through the pool's reserves
+([Glossary: ADR](https://docs.learnbittensor.org/resources/glossary#adr-alpha-distribution-ratio),
+[Glossary: Slippage](https://docs.learnbittensor.org/resources/glossary#slippage)).
 
-## Halving Link
+- **Alpha distribution ratio** — an emissions ratio of distributed alpha to pool-injected alpha.
+- **Slippage** — the expected-versus-received gap on one trade through the pool.
 
-ADR is tied to halving vocabulary. The ADR glossary entry relates the ratio to the gap between the
-global TAO halving index and a subnet's alpha halving index, so the term sits at the intersection of
-system-wide TAO emissions and subnet-level alpha emissions
-([Glossary: ADR](https://docs.learnbittensor.org/resources/glossary#adr-alpha-distribution-ratio)).
+## Distinction from Tempo
 
-This keeps ADR separate from a simple emissions total. TAO halvings operate at system scope, while
-alpha halvings operate at subnet scope; ADR is shaped by how those halving scopes differ
-([Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving)).
+The alpha distribution ratio and tempo name a ratio and an interval. ADR compares two alpha movement
+paths within a subnet's tokenomics, while tempo is the block interval that defines a subnet's epoch
+and paces when emissions are released and distributed
+([Glossary: ADR](https://docs.learnbittensor.org/resources/glossary#adr-alpha-distribution-ratio),
+[Glossary: Tempo](https://docs.learnbittensor.org/resources/glossary#tempo)).
 
-The halving link also explains why ADR is not just a pool snapshot. It reflects how TAO and subnet
-alpha emission schedules can diverge, then expresses the resulting distribution-versus-injection
-split for subnet alpha.
+- **Alpha distribution ratio** — the distribution-versus-injection ratio for subnet alpha.
+- **Tempo** — the block interval that paces a subnet's epoch and emission release.
 
-## Reserve and Outstanding
+## Distinction from Emission
 
-ADR is scoped to subnet-level alpha. Flow-based emissions compare subnets for allocation, while ADR
-compares alpha paths inside a subnet
-([Emission: distribution across subnets](https://docs.learnbittensor.org/learn/emissions#distribution-across-subnets)).
+Emission is the broader reward and injection flow across subnets. Alpha distribution ratio names one
+subnet accounting ratio comparing distributed alpha against injected pool alpha
+([Emission](https://docs.learnbittensor.org/learn/emissions),
+[Glossary: ADR](https://docs.learnbittensor.org/resources/glossary#adr-alpha-distribution-ratio)).
 
-That avoids mixing two levels of analysis. Flow-based allocation answers how emission enters
-subnets; ADR answers how subnet alpha is split after the article is already discussing one subnet
-([Glossary: ADR](https://docs.learnbittensor.org/resources/glossary#adr-alpha-distribution-ratio)).
+- **Emission** — broader injection and allocation flow.
+- **Alpha distribution ratio** — distribution-versus-injection ratio on one subnet.
 
-The injection side of ADR connects directly to alpha reserve. Alpha reserve is the pool-held alpha
-side of a subnet market, and alpha reserve injection adds alpha to that pool-side reserve
-([Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection)).
-
-ADR does not replace alpha reserve. Alpha reserve names where pool-side alpha sits; ADR names the
-relationship between that pool-side injection path and the distribution path
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
-
-Alpha outstanding belongs on the other side of the comparison. The subnet overview places alpha
-outstanding outside the reserve pool, so ADR is best read as pool-injected alpha versus distributed
-outside-pool alpha
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
-[Emission: Alpha outstanding injection](https://docs.learnbittensor.org/learn/emissions#alpha-outstanding-injection)).
-
-Reserve and outstanding terms identify locations. ADR identifies the ratio between two movement
-paths that can affect those locations.
-
-## Protocol Alpha
-
-Protocol alpha is related to ADR because it can arise from reserve-injection activity. During
-coinbase-driven reserve injection, the protocol can accumulate alpha that is cached by subnet rather
-than immediately recycled
-([Coinbase Implementation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase)).
-
-That does not make ADR a protocol-alpha inventory. ADR is the distribution-versus-injection ratio,
-while protocol alpha names a retained-alpha category within reserve-injection mechanics
+System-flow vocabulary and per-subnet ratio vocabulary answer different scope questions
 ([Glossary: Protocol Alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha)).
 
-## Liquidation Interpretation
+## Distinction from Yuma Consensus
 
-ADR also has a liquidation-side reading. A higher ADR means liquidation happens at a deeper discount
-to spot price, so the ratio shows how much of the subnet's alpha has left the pool-side path
-relative to the alpha that remains in the pool
-([Glossary: ADR](https://docs.learnbittensor.org/resources/glossary#adr-alpha-distribution-ratio)).
+Alpha distribution ratio (ADR) compares distributed subnet alpha against alpha injected into the
+pool on one netuid. It names a tokenomics ratio for how alpha flows between distribution and
+injection, not the recurring settlement step that converts validator weight submissions into
+emission shares
+([Glossary: ADR](https://docs.learnbittensor.org/resources/glossary#adr-alpha-distribution-ratio),
+[Emission: Distribution](https://docs.learnbittensor.org/learn/emissions#distribution)).
 
-That makes ADR a liquidity-pressure indicator as well as a distribution-versus-injection ratio. A
-high ADR means the outside-pool side is large relative to pool-injected alpha, which is the
-condition the glossary associates with a deeper liquidation discount. A lower ADR points to a
-smaller relative outside-pool side
-([Glossary: ADR](https://docs.learnbittensor.org/resources/glossary#adr-alpha-distribution-ratio)).
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on each subnet. It reads
+the weight matrix from eligible validators, applies clipping and bonding, and converts the result
+into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
 
-The liquidation reading is still a glossary-level interpretation, not a conversion rule. It explains
-why the ratio matters: ADR connects the accounting split to the discount pressure that can appear
-when outside-pool alpha is liquidated against the pool.
-
-That keeps ADR separate from alpha price. Alpha price is read from the TAO reserve and alpha reserve
-relationship, while ADR is the distribution-versus-injection ratio that can affect how outside-pool
-alpha relates back to pool liquidity
+Earlier sections separate ADR from general emission flow and from protocol alpha. The ratio tracks
+alpha accounting on one subnet; Yuma settles evaluation signals from eligible validators on that
+netuid—not the ADR numerator or denominator itself
 ([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+Readers should treat alpha distribution ratio as tokenomics-ratio vocabulary, and Yuma as the
+epoch-boundary mechanism that allocates subnet rewards from consensus while validators remain
+active.
+
+- **Alpha distribution ratio** — distribution-versus-injection ratio for subnet alpha.
+- **Yuma Consensus** — epoch-boundary settlement from eligible validator weights to emission shares.
 
 ## Reader Boundary
 
@@ -136,36 +122,6 @@ Halving indexes help shape it, flow-based emissions establish allocation across 
 reserve names the pool-side location, but ADR itself is the distribution-versus-injection ratio
 ([Emission](https://docs.learnbittensor.org/learn/emissions)).
 
-## Halving Index Gap Shapes the ADR Formula
-
-The [Glossary: ADR](https://docs.learnbittensor.org/resources/glossary#adr-alpha-distribution-ratio)
-relates the ratio to the gap between the global TAO halving index and a subnet's alpha halving
-index. TAO halvings operate at system scope, while alpha halvings operate at subnet scope
-([Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving)).
-
-ADR therefore reflects how those halving schedules can diverge, then expresses the resulting
-distribution-versus-injection split for subnet alpha.
-
-## ADR Compares Paths Inside One Subnet
-
-Flow-based emissions compare subnets for allocation, while ADR compares alpha paths inside a subnet
-([Emission: distribution across subnets](https://docs.learnbittensor.org/learn/emissions#distribution-across-subnets),
-[Glossary: ADR](https://docs.learnbittensor.org/resources/glossary#adr-alpha-distribution-ratio)).
-
-Flow-based allocation answers how emission enters subnets; ADR answers how subnet alpha is split
-once the article is already discussing one subnet.
-
-## Development Stage Context
-
-Bittensor separates mainnet, testnet, and localnet environments. ADR examples from one environment
-belong to that environment because subnet alpha reserves, halving progress, and pool conditions can
-differ ([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
-[Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)).
-
-Localnet examples are isolated development examples. Testnet examples are shared non-production
-examples. Mainnet ADR interpretation concerns production subnet tokenomics behavior on the selected
-subnet.
-
 ## Further Reading
 
 - [Glossary: ADR](https://docs.learnbittensor.org/resources/glossary#adr-alpha-distribution-ratio)
@@ -176,6 +132,6 @@ subnet.
 - [Emission: Alpha outstanding injection](https://docs.learnbittensor.org/learn/emissions#alpha-outstanding-injection)
 - [Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)
 - [Coinbase Implementation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase)
-- [Glossary: Alpha Reserve](https://docs.learnbittensor.org/resources/glossary#alpha-reserve)
+- [Understanding Subnets: Liquidity pools](https://docs.learnbittensor.org/subnets/understanding-subnets#liquidity-pools)
 - [Glossary: Protocol Alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha)
 - [Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving)

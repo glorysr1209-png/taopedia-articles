@@ -27,40 +27,95 @@ communication ([Glossary: Dendrite](https://docs.learnbittensor.org/resources/gl
 The term identifies the request side of the axon-dendrite path. It is separate from the subnet role,
 subnet task, scoring rule, and chain record that may surround a particular exchange.
 
-## Client-Side Role
+## Distinction from Axon
 
-Bittensor documentation describes Dendrite as a network client for sending requests to axon
-endpoints and processing responses
-([Dendrite reference](https://docs.learnbittensor.org/python-api/html/autoapi/bittensor/core/dendrite/),
+Dendrite names the client-side component that sends requests to axon endpoints. Axon names the
+server-side endpoint that receives those requests in the axon-dendrite communication path
+([Glossary: Dendrite](https://docs.learnbittensor.org/resources/glossary#dendrite),
+[Glossary: Axon](https://docs.learnbittensor.org/resources/glossary#axon),
+[Understanding Neurons](https://docs.learnbittensor.org/learn/neurons#neuron-to-neuron-communication)).
+
+Dendrite initiates the request path; axon receives the request at the endpoint. They describe
+opposite sides of the same communication model rather than interchangeable role labels
+([Glossary: Synapse](https://docs.learnbittensor.org/resources/glossary#synapse)).
+
+- **Dendrite** — the client-side component that sends requests to axon endpoints.
+- **Axon** — the server-side endpoint that receives those requests.
+
+## Distinction from Synapse
+
+Synapse names the structured message object exchanged in subnet communication. Dendrite names the
+client-side component that sends and receives those objects during the exchange
+([Glossary: Synapse](https://docs.learnbittensor.org/resources/glossary#synapse),
 [Glossary: Dendrite](https://docs.learnbittensor.org/resources/glossary#dendrite)).
 
-That makes dendrite a direction and component term. It names the side that contacts an axon, rather
-than the full validator program, the task being evaluated, or the economic rule that may later use
-the returned information.
+Synapse is the message-object term; dendrite is the communication-component term. One names what is
+exchanged and the other names which part of the client stack carries the exchange
+([Glossary: Axon](https://docs.learnbittensor.org/resources/glossary#axon)).
 
-## Axon Pairing
+- **Synapse** — the structured message object passed between validators and miners.
+- **Dendrite** — the client component that sends and receives those messages.
 
-Dendrite and axon describe opposite sides of a subnet communication path. Axon is the server-side
-endpoint that receives incoming synapse objects, while dendrite is the client-side component that
-sends requests to those endpoints
-([Glossary: Axon](https://docs.learnbittensor.org/resources/glossary#axon),
-[Axon reference](https://docs.learnbittensor.org/python-api/html/autoapi/bittensor/core/axon/)).
+## Distinction from Neuron
 
-The distinction is useful because both terms can appear near validator and miner behavior. Dendrite
-marks the request side; axon marks the receiving endpoint. Neither term, by itself, explains the
-subnet's task design or reward calculation.
+A neuron and a dendrite name a participant and a client it uses. A neuron is the subnet participant
+identified by a UID, while a dendrite is the client-side component a neuron uses to send requests to
+axon endpoints, so the dendrite is something a neuron runs rather than the participant itself
+([Glossary: Neuron](https://docs.learnbittensor.org/resources/glossary#neuron),
+[Glossary: Dendrite](https://docs.learnbittensor.org/resources/glossary#dendrite),
+[Understanding Neurons](https://docs.learnbittensor.org/learn/neurons#neuron-to-neuron-communication)).
 
-## Synapse Messages
+- **Neuron** — the UID-identified subnet participant.
+- **Dendrite** — the client-side component a neuron uses to send requests to axon endpoints.
 
-Subnet communication uses synapse objects for structured information exchange between validators and
-miners ([Glossary: Synapse](https://docs.learnbittensor.org/resources/glossary#synapse),
-[Synapse reference](https://docs.learnbittensor.org/python-api/html/autoapi/bittensor/core/synapse/)).
+## Distinction from Subnet Validator
 
-Dendrite belongs to the path that sends a synapse toward an axon endpoint and handles the response.
-The synapse carries task-specific content, while dendrite describes the client-side route used for
-that exchange.
+Subnet validator names the evaluation role on a subnet. Dendrite names the client-side component a
+validator commonly uses to transmit requests to miner axon endpoints
+([Glossary: Subnet Validator](https://docs.learnbittensor.org/resources/glossary#subnet-validator),
+[Glossary: Dendrite](https://docs.learnbittensor.org/resources/glossary#dendrite),
+[Understanding Neurons](https://docs.learnbittensor.org/learn/neurons#neuron-to-neuron-communication)).
 
-## Validator and Miner Context
+Role vocabulary describes who evaluates; dendrite vocabulary describes the client used to initiate
+the request side of an exchange.
+
+## Distinction from Subnet Miner
+
+Subnet miner names the work-producing role whose axon endpoints receive validator requests. Dendrite
+names the client-side component validators use to reach those endpoints during the exchange
+([Glossary: Subnet Miner](https://docs.learnbittensor.org/resources/glossary#subnet-miner),
+[Glossary: Dendrite](https://docs.learnbittensor.org/resources/glossary#dendrite),
+[Understanding Neurons](https://docs.learnbittensor.org/learn/neurons#neuron-to-neuron-communication)).
+
+Role vocabulary describes who receives evaluation traffic on the miner side; dendrite vocabulary
+describes the client used to send that traffic.
+
+## Distinction from Subnet Protocol
+
+Subnet protocol names the rule set for how validators and miners exchange work inside a subnet.
+Dendrite names the client-side component used to send and receive synapse objects within that
+exchange
+([Glossary: Subnet Protocol](https://docs.learnbittensor.org/resources/glossary#subnet-protocol),
+[Glossary: Dendrite](https://docs.learnbittensor.org/resources/glossary#dendrite),
+[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
+
+Exchange-rule vocabulary and client-component vocabulary answer different questions on the same
+miner-validator path.
+
+## Distinction from Incentive Mechanism
+
+Dendrite names the client-side transport for validator-to-miner requests. An incentive mechanism
+names the evaluation rule set that defines what validators measure inside a subnet
+([Glossary: Dendrite](https://docs.learnbittensor.org/resources/glossary#dendrite),
+[Glossary: Incentive Mechanism](https://docs.learnbittensor.org/resources/glossary#incentive-mechanism)).
+
+- **Dendrite** — client-side component sending requests to miner axons.
+- **Incentive mechanism** — evaluation rule set defining what work means on a subnet.
+
+Transport vocabulary names how requests move; mechanism vocabulary names what is being evaluated
+([Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
+
+## Distinction from Validator
 
 Dendrite language often appears near subnet validators because validators can use client-side
 communication to query miner axons. The validator and miner roles remain separate role concepts
@@ -68,20 +123,32 @@ communication to query miner axons. The validator and miner roles remain separat
 [Glossary: Subnet Miner](https://docs.learnbittensor.org/resources/glossary#subnet-miner)).
 
 A dendrite can participate in validator-side communication, but it does not define validator
-judgment, miner work, or the incentive mechanism. Those meanings come from the subnet's protocol,
-task, and evaluation design.
+judgment, miner work, or the incentive mechanism. Those meanings come from the subnet task and
+evaluation design.
 
-## Protocol Boundary
+## Distinction from Yuma Consensus
 
-Different subnets can define different tasks and evaluation standards. Bittensor documentation
-connects subnet tasks to miner work, and incentive-mechanism documentation places miner work,
-validator evaluation, and emission outcomes inside subnet-specific mechanisms
-([Glossary: Subnet Task](https://docs.learnbittensor.org/resources/glossary#subnet-task),
-[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
+Dendrite names the client-side component validators use to send requests to miner axon endpoints.
+That off-chain communication layer is separate from the on-chain pass that aggregates submitted
+validator weights into emission shares
+([Glossary: Dendrite](https://docs.learnbittensor.org/resources/glossary#dendrite),
+[Understanding Neurons: Neuron-to-neuron communication](https://docs.learnbittensor.org/learn/neurons#neuron-to-neuron-communication)).
 
-Within that setting, dendrite is a communication component rather than a scoring model. It can help
-carry request and response material, but the subnet protocol explains what that material means for
-evaluation.
+Validators evaluate miner work through dendrite-axon traffic before recording scores as weights.
+Yuma Consensus settles from those submitted weights at tempo boundaries rather than from request
+traffic alone ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Axon vocabulary names the server-side endpoint miners expose. Dendrite and axon describe how work is
+requested and served; Yuma describes how resulting weight signals become credited shares
+([Glossary: Axon](https://docs.learnbittensor.org/resources/glossary#axon)).
+
+Readers should keep communication vocabulary and settlement vocabulary separate. Successful requests
+do not by themselves credit emissions; consensus reads on-chain weight submissions
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+- **Dendrite** — client-side request component in neuron communication.
+- **Yuma Consensus** — on-chain settlement turning weights into emission shares.
 
 ## Reader Boundary
 
@@ -94,36 +161,10 @@ that an endpoint will respond in a particular way
 Dendrite identifies the client-side request component, while axon, synapse, subnet task, and
 incentive mechanism references describe neighboring parts of the system.
 
-## Dendrite Processes Axon Responses
-
-The
-[Dendrite reference](https://docs.learnbittensor.org/python-api/html/autoapi/bittensor/core/dendrite/)
-describes Dendrite as a network client that sends requests to axon endpoints and processes the
-responses it receives. Dendrite vocabulary therefore covers both the outbound request and the
-returned response handling on the client side.
-
-That keeps dendrite in the communication path only. Response content still belongs to the synapse
-and subnet task being exchanged, not to dendrite as a scoring label.
-
-## Synapse Objects Carry the Request Payload
-
-Subnet communication passes structured
-[synapse](https://docs.learnbittensor.org/resources/glossary#synapse) objects between validators and
-miners. Dendrite is the client-side component that routes those objects toward axon endpoints and
-handles the reply path
-([Synapse reference](https://docs.learnbittensor.org/python-api/html/autoapi/bittensor/core/synapse/)).
-
-Readers should attach the synapse type and subnet context when describing what a dendrite exchange
-contained. Dendrite names the transport component; synapse names the message object.
-
-## Network Scope
-
-A dendrite example from one environment should not be treated as proof about another environment
-([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
-
 ## Further Reading
 
 - [Glossary: Dendrite](https://docs.learnbittensor.org/resources/glossary#dendrite)
+- [Glossary: Subnet Protocol](https://docs.learnbittensor.org/resources/glossary#subnet-protocol)
 - [Dendrite reference](https://docs.learnbittensor.org/python-api/html/autoapi/bittensor/core/dendrite/)
 - [Glossary: Axon](https://docs.learnbittensor.org/resources/glossary#axon)
 - [Axon reference](https://docs.learnbittensor.org/python-api/html/autoapi/bittensor/core/axon/)

@@ -29,112 +29,114 @@ transfer, validator action, or user interaction. It gives readers a specific nam
 TAO amount tied to bringing a subnet into existence
 ([Create a Subnet: Burn cost](https://docs.learnbittensor.org/subnets/create-a-subnet#burn-cost)).
 
-## Creation Amount
+## Distinction from Min Burn
 
-Burn cost is part of the subnet creation flow. The subnet creation guide presents it as the amount
-of TAO required for creating a subnet, with the amount shown by tooling rather than fixed inside the
-concept article
+Burn cost in this article names the recycled TAO amount for subnet creation. Min burn is a separate
+neuron-registration hyperparameter that sets the lower bound on the dynamic TAO burn charged when a
+hotkey registers on an existing subnet
 ([Create a Subnet: Burn cost](https://docs.learnbittensor.org/subnets/create-a-subnet#burn-cost),
-[BTCLI: subnets burn-cost](https://docs.learnbittensor.org/btcli/#btcli-subnets-burn-cost)).
+[Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters#minburn)).
 
-That makes the term useful before a reader looks at a live value. Burn cost names the creation-side
-requirement, while the network or tool output supplies the observed number for a particular
-environment.
+- **Burn cost (subnet creation)** — recycled TAO required to open a new subnet market.
+- **Min burn** — floor for neuron registration burn on an existing subnet.
 
-The creation-side scope also keeps burn cost separate from ordinary transfer fees. It is tied to
-subnet creation, not to every TAO movement or every account action
-([Glossary: Burn Cost](https://docs.learnbittensor.org/resources/glossary#burn-cost)).
+The two should not be conflated when reading registration economics on a netuid that already exists
+([Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register)).
 
-## Dynamic Pricing
+## Distinction from Max Burn
 
-Burn cost is dynamic rather than fixed. The subnet creation documentation presents burn cost as a
-value that can decrease over time and rise when additional subnets are created, so the durable
-concept is the pricing mechanism rather than a quoted number
-([Create a Subnet: Burn cost](https://docs.learnbittensor.org/subnets/create-a-subnet#burn-cost)).
+Subnet-creation burn cost is separate from max burn, the neuron-registration hyperparameter that
+caps the dynamic registration burn on an existing subnet
+([Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters#maxburn),
+[Glossary: Burn Cost](https://docs.learnbittensor.org/resources/glossary#burn-cost)).
 
-That makes burn cost a moving creation amount rather than a stable value for a reference page. A
-source-stable description can explain what the amount means, why it changes, and where it belongs
-without preserving a number that can become stale
-([BTCLI: subnets burn-cost](https://docs.learnbittensor.org/btcli/#btcli-subnets-burn-cost)).
+Subnet creation burn opens a new netuid; max burn bounds per-entry registration price inside a
+subnet that already exists
+([Mining: Miner registration](https://docs.learnbittensor.org/miners#miner-registration),
+[Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)).
 
-The dynamic behavior also separates burn cost from ordinary labels such as fee or balance. A burn
-cost statement belongs with subnet creation and the network where the amount was observed.
+Readers comparing creation and entry costs should keep the lifecycle stage explicit. Burn cost funds
+a new subnet market; max burn bounds joining a subnet that already has a netuid
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
 
-## Recycling Treatment
+## Distinction from Subnet Stake Burn
 
-The name includes "burn," but Bittensor documentation treats subnet creation cost as recycled TAO.
-The local subnet creation guide calls out that the label remains "burn cost" even though the TAO is
-technically recycled rather than destroyed
-([Local subnet creation: Subnet creation cost](https://docs.learnbittensor.org/local-build/create-subnet#subnet-creation-cost)).
-
-This distinction keeps the term from being overread. Burn cost is the familiar subnet-creation
-label; recycling is the accounting treatment for the TAO involved. The word "burn" alone is not
-enough to describe whether the TAO is permanently removed from all future issuance
-([Glossary: Recycling and burning](https://docs.learnbittensor.org/resources/glossary#recycling-and-burning)).
-
-Recycling vocabulary is therefore the more precise accounting description. Burn cost identifies when
-the TAO is required; recycling explains how the protocol treats that TAO after the subnet creation
-event.
-
-This is the main reason the phrase can look confusing at first. The creation path still uses the
-burn-cost label, while the accounting explanation says the TAO is recycled
-([Local subnet creation: Subnet creation cost](https://docs.learnbittensor.org/local-build/create-subnet#subnet-creation-cost),
-[Glossary: Recycling and burning](https://docs.learnbittensor.org/resources/glossary#recycling-and-burning)).
-
-## Funding Paths
-
-Burn cost names the amount required by subnet creation, while crowdloans name one community funding
-path that can help cover that amount. In a crowdloan, contributors provide TAO toward subnet
-creation and later receive TAO distributions based on the subnet's converted alpha emissions
-([Crowdloans](https://docs.learnbittensor.org/subnets/crowdloans)).
-
-Those concepts answer different questions. Burn cost identifies what subnet creation requires;
-crowdloans explain how a group may share the funding burden and later participate in the resulting
-subnet economics. Keeping the two separate avoids treating a funding structure as the cost itself
-([Glossary: Burn Cost](https://docs.learnbittensor.org/resources/glossary#burn-cost)).
-
-The relationship is useful but limited. A crowdloan can be a path for meeting a creation cost, while
-burn cost remains the creation-side TAO amount regardless of whether one creator or multiple
-contributors provide the funds.
-
-This also separates burn cost from the later subnet economy. A funding path can help satisfy the
-creation requirement, but it does not change what burn cost names
+Burn cost and subnet stake burn are two different burns that should not be conflated. Burn cost is
+the TAO amount recycled when creating a new subnet market, while subnet stake burn is a voluntary
+subnet buyback that adds TAO to a subnet reserve while permanently removing alpha from circulation
 ([Glossary: Burn Cost](https://docs.learnbittensor.org/resources/glossary#burn-cost),
-[Crowdloans](https://docs.learnbittensor.org/subnets/crowdloans)).
+[Subnet Stake Burn](https://docs.learnbittensor.org/concepts/stake-burn),
+[Create a Subnet: Burn cost](https://docs.learnbittensor.org/subnets/create-a-subnet#burn-cost)).
 
-## Supply Flow
+Creation vocabulary names the one-time cost to open a new netuid; stake-burn vocabulary names
+ongoing reserve and supply adjustment on an existing subnet.
 
-Burn cost sits on the input side of subnet creation: TAO is required for a new subnet and is treated
-as recycled. Coinbase sits elsewhere in the supply flow, as the per-block mechanism involved in TAO
-emission and epoch processing
-([Coinbase Implementation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase)).
+- **Burn cost** — recycled TAO required to create a new subnet market.
+- **Subnet stake burn** — voluntary alpha buyback that adds TAO to subnet reserve.
 
-The contrast is helpful because both ideas involve TAO movement but at different moments. Burn cost
-is tied to creation of a subnet, while coinbase concerns ongoing emission mechanics after the
-network is producing blocks and distributing rewards
-([Glossary: Burn Cost](https://docs.learnbittensor.org/resources/glossary#burn-cost)).
+## Distinction from Crowdloans
 
-Recycling and coinbase also answer different accounting questions. Recycling describes how TAO is
-returned to issuance or supply accounting, while coinbase describes recurring emission processing
-([Glossary: Recycling and burning](https://docs.learnbittensor.org/resources/glossary#recycling-and-burning),
-[Coinbase Implementation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase)).
+Burn cost names the TAO amount required for subnet creation, while a crowdloan names one collective
+funding path that can help contributors pool TAO toward that creation action
+([Glossary: Burn Cost](https://docs.learnbittensor.org/resources/glossary#burn-cost),
+[Crowdloans](https://docs.learnbittensor.org/subnets/crowdloans),
+[Create a Subnet: Burn cost](https://docs.learnbittensor.org/subnets/create-a-subnet#burn-cost)).
 
-## Network Examples
+A crowdloan can be a path for meeting a creation cost, while burn cost remains the creation-side TAO
+amount regardless of whether one creator or multiple contributors provide the funds.
 
-The meaning of burn cost is also affected by environment. Bittensor documentation separates local
-development, testnet-style testing, and mainnet use, so a burn cost observation from one environment
-is not evidence for all others
+- **Burn cost** — the dynamic TAO amount required to create a new subnet market.
+- **Crowdloan** — collective funding toward a campaign-defined creation action.
+
+## Chain Reads for netuid 1
+
+Readers can verify the live subnet-creation burn cost for the active network with
+`btcli subnets burn-cost --network finney`
+([BTCLI: subnets burn-cost](https://docs.learnbittensor.org/btcli/#btcli-subnets-burn-cost),
+[Create a Subnet: Burn cost](https://docs.learnbittensor.org/subnets/create-a-subnet#burn-cost)).
+
+That read path keeps live subnet-creation cost claims tied to the network where creation is
+observed. Neuron registration burn on netuid 1 is separate chain state reported through subnet
+hyperparameters rather than through the subnet-creation burn-cost command
+([Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)).
+
+## Per-Subnet Live Value Boundary
+
+Burn cost names the recycled TAO required to create a new subnet market. That amount is dynamic
+network-level pricing rather than a hyperparameter stored on netuid 1
+([Create a Subnet: Burn cost](https://docs.learnbittensor.org/subnets/create-a-subnet#burn-cost),
+[Glossary: Burn Cost](https://docs.learnbittensor.org/resources/glossary#burn-cost)).
+
+This article references netuid 1 when contrasting creation cost with neuron registration on an
+existing subnet. That example helps readers separate subnet opening from joining a subnet that
+already exists; it is not proof that creation cost equals registration burn on netuid 1
 ([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
 
-Local subnet work can show the creation mechanism in an isolated setting, while shared testing
-environments can show more realistic movement without carrying production meaning. The stable
-concept is that burn cost is environment-bound evidence about subnet creation, not a single
-universal number
-([Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)).
+Burn cost governs subnet creation; Yuma Consensus still converts validator weights into emission
+shares on subnets that already exist
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-This is why observed burn-cost values belong to the source and environment where they were measured.
-The reusable term is the creation-side recycled-TAO requirement; the number belongs to the relevant
-network state.
+- **Burn cost** — recycled TAO required to create a new subnet market.
+- **Per-subnet boundary** — neuron registration burn on netuid 1 is separate chain state from
+  creation cost.
+
+## Distinction from Yuma Consensus
+
+Burn cost names the recycled TAO required to create a new subnet market. Yuma Consensus is the
+separate tempo process that converts validator weight submissions into emission shares on subnets
+that already exist
+([Glossary: Burn Cost](https://docs.learnbittensor.org/resources/glossary#burn-cost),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+- **Burn cost** — recycled TAO required to create a new subnet market.
+- **Yuma Consensus** — on-chain settlement that turns validator weights into emission shares. Burn
+  cost names subnet creation cost; Yuma processes validator weights into rewards
+  ([Yuma Consensus: Validator emissions](https://docs.learnbittensor.org/learn/yuma-consensus#validator-emissions)).
+
+- **Dynamic pricing** — creation cost rises with demand and can decrease over time.
+- **Recycling** — TAO is recycled rather than permanently destroyed.
+- **Creation event** — subnet registration pays burn cost to receive a new netuid.
 
 ## Reader Boundary
 
@@ -144,11 +146,20 @@ documentation treats that TAO as recycled rather than simply destroyed
 ([Create a Subnet: Burn cost](https://docs.learnbittensor.org/subnets/create-a-subnet#burn-cost),
 [Glossary: Burn Cost](https://docs.learnbittensor.org/resources/glossary#burn-cost)).
 
-Live values belong in the tool or source that reports the relevant environment. Crowdloans name a
-funding path that can help meet the creation requirement; burn cost remains the creation-side TAO
-amount regardless of who supplies the funds
-([BTCLI: subnets burn-cost](https://docs.learnbittensor.org/btcli/#btcli-subnets-burn-cost),
-[Crowdloans](https://docs.learnbittensor.org/subnets/crowdloans)).
+Live values belong in the tool or source that reports the relevant environment at the time of
+observation.
+
+## Distinction from Recycling
+
+Burn cost and recycling describe a payment and the treatment of what is paid. Burn cost is the TAO
+amount required to register a subnet through the registration burn path, while recycling and burning
+describe what happens to consumed TAO afterward: recycled TAO is deducted from issuance and made
+available to future emission, whereas burned TAO is removed from supply
+([Create a Subnet: Burn cost](https://docs.learnbittensor.org/subnets/create-a-subnet#burn-cost),
+[Glossary: Recycling](https://docs.learnbittensor.org/resources/glossary#recycling)).
+
+- **Burn cost** — the TAO price paid to register.
+- **Recycling** — returning consumed TAO to future emission rather than destroying it.
 
 ## Further Reading
 

@@ -86,20 +86,6 @@ and points to the
 [Aurelius-Protocol/Aurelius-Protocol](https://github.com/Aurelius-Protocol/Aurelius-Protocol)
 repository, which is the source of truth for the validation pipeline and scoring described above.
 
-## Relationship to Yuma Consensus
-
-Subnet 37 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert the
-simulation-quality weight vectors that validators submit into the emission shares distributed to
-miners and validators within the subnet each tempo. The linked documentation describes how validator
-weight submissions are aggregated into consensus weights for each miner registered on the subnet.
-
-In Aurelius's context, validators run each submitted moral-reasoning scenario through a multi-stage
-acceptance pipeline — format checks, novelty filters, a quality gate, and a Concordia
-generative-agent simulation — and translate the resulting transcript scores into weight vectors for
-the subnet. The [Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes
-how those consensus weights determine each participant's share of the subnet's accumulated emission
-each tempo.
-
 ## Development Stage Context
 
 The
@@ -125,6 +111,47 @@ mechanism that applies on the production network.
 The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. A moral scenario result or emission outcome from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Scenario Configurations Are the Miner Unit
+
+The Aurelius Protocol repository describes miners as supplying a library of operator-authored
+scenario configurations rather than final transcripts or model weights
+([Aurelius Protocol repository](https://github.com/Aurelius-Protocol/Aurelius-Protocol)).
+
+Validators evaluate whether those structured dilemma settings are fit to simulate and convert into
+training examples.
+
+## Concordia Simulates Accepted Scenarios
+
+Accepted scenarios are run through Concordia's generative agent-based simulation model
+([Concordia repository](https://github.com/google-deepmind/concordia)).
+
+The resulting transcript records agent behavior inside the dilemma rather than only the scenario
+premise.
+
+## Validator Weights Still Flow Through Yuma Consensus
+
+Subnet 37 uses Yuma Consensus to convert validator weight submissions into emission shares each
+tempo ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+## Distinction from Yuma Consensus
+
+Aurelius on netuid 37 is a subnet market where miners submit moral-reasoning scenarios and
+validators score those responses. Yuma Consensus is the separate mechanism that converts validator
+weight submissions into emission shares each tempo after those evaluations are recorded
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)). Moral-reasoning evaluation belongs to
+this article; emission settlement belongs to Yuma documentation.
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+## Reader Boundary
+
+Subnet 37 Aurelius should not be read as generic Bittensor subnet documentation, a chatbot subnet,
+or proof that one transcript alone is the miner submission. It names one subnet's moral-reasoning
+scenario and simulation pipeline on netuid 37
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
 
 ## Further Reading
 

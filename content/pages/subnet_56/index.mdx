@@ -64,10 +64,6 @@ The miner guide also describes participant validation before a tournament activa
 tournament waits for enough validated miners in its task type, so the contest is not only scheduled
 by time; it also depends on having a qualified field of entries.
 
-References:
-[G.O.D README source](https://raw.githubusercontent.com/gradients-ai/G.O.D/main/README.md),
-[Gradients miner guide source](https://raw.githubusercontent.com/gradients-ai/G.O.D/main/docs/miners.md)
-
 ## On-Chain Identity
 
 Live SN56 data is available on [TaoStats](https://taostats.io/subnets/56). Readers can also
@@ -77,20 +73,6 @@ reproduce the chain identity fields with the Bittensor CLI command documented in
 
 That Finney identity reports the subnet name as Gradients, the subnet URL as gradients.io, and the
 GitHub repo as gradients-ai/G.O.D.
-
-## Relationship to Yuma Consensus
-
-Subnet 56 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert the
-tournament-score weight vectors that validators submit into the emission shares distributed to
-miners and validators within the subnet each tempo. The linked documentation describes how validator
-weight submissions are aggregated into consensus weights for each miner registered on the subnet.
-
-In Gradients's context, validators clone miner-submitted training repositories, execute the
-submitted training code on dedicated infrastructure within defined time and resource limits,
-evaluate the resulting models in competitive rounds, and translate tournament outcomes into weight
-vectors for the subnet. The [Emission](https://docs.learnbittensor.org/learn/emissions)
-documentation describes how those consensus weights determine each participant's share of the
-subnet's accumulated emission each tempo.
 
 ## Development Stage Context
 
@@ -116,6 +98,65 @@ repository for SN56 on the production network.
 The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. A tournament result or emission outcome from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Fixed Commits Let Validators Run Submitted Training Code
+
+The Gradients miner guide describes miners exposing a repository and fixed commit for validators to
+clone, build, and execute on validator-managed GPUs
+([Gradients miner guide source](https://raw.githubusercontent.com/gradients-ai/G.O.D/main/docs/miners.md)).
+
+The competition therefore centers on reproducible training procedure rather than opaque endpoints.
+
+## Text, Image, and Environment Tournaments Run on Separate Schedules
+
+The G.O.D README lists text, image, and environment tournament categories on separate weekly
+schedules
+([G.O.D README source](https://raw.githubusercontent.com/gradients-ai/G.O.D/main/README.md)).
+
+Each task family keeps its own entry requirements and evaluation rhythm.
+
+## Distinction from Yuma Consensus
+
+Gradients on netuid 56 is an AutoML tournament subnet where miners submit open-source training
+repositories and validators execute them on standardized GPUs across text, image, and environment
+tasks. That tournament-execution vocabulary names how G.O.D measures training-method quality on
+netuid 56, not the on-chain step that turns validator weight submissions into emission shares each
+tempo ([gradients-ai/G.O.D](https://raw.githubusercontent.com/gradients-ai/G.O.D/main/README.md),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on the selected netuid. It
+reads the weight matrix from eligible validators, applies clipping and bonding, and converts the
+result into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Earlier sections require fixed-commit repositories with readable code and defined model output paths
+so validators can reproduce training under shared limits. Tournament rounds eliminate weaker methods
+until winners are selected and released publicly. Yuma aggregates the weight signals that flow from
+that standardized execution path rather than training models itself
+([gradients.io](https://gradients.io),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+Reproducible AutoML tournaments therefore sit upstream of settlement. Yuma still credits emissions
+from included validator weights on netuid 56 once the tempo closes
+([G.O.D README source](https://raw.githubusercontent.com/gradients-ai/G.O.D/main/README.md),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Readers should treat Gradients as the competitive AutoML training protocol on netuid 56, and Yuma
+Consensus as the recurring mechanism that allocates rewards from validator weights each tempo.
+
+- **Subnet 56 (Gradients)** — open-source AutoML tournament subnet on standardized infrastructure.
+- **Yuma Consensus** — epoch-boundary settlement from validator weights to emission shares on a task
+  subnet
+  ([Yuma Consensus: Validator emissions](https://docs.learnbittensor.org/learn/yuma-consensus#validator-emissions)).
+
+## Reader Boundary
+
+Subnet 56 Gradients should not be read as generic Bittensor subnet documentation, a hosted model
+inference API, or proof that one finished model checkpoint alone wins permanently. It names one
+subnet's AutoML training-method tournament on netuid 56
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
 
 ## Further Reading
 

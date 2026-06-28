@@ -29,8 +29,6 @@ stable even if the person or key arrangement behind it changes.
 This makes pure proxies a specialized wallet-structure tool rather than a general replacement for
 ordinary proxy wallets.
 
-Reference: [Understanding Pure Proxies](https://docs.learnbittensor.org/keys/proxies/pure-proxies)
-
 ## Why They Exist
 
 Pure proxies solve a continuity problem. Multisig wallets are often used when several signers share
@@ -42,34 +40,15 @@ A direct multisig arrangement is tied to its set of members. If membership chang
 wallet structure may need to change too. Pure proxies give teams a way to keep stable stand-in
 member accounts while changing who controls those stand-ins.
 
-References: [Understanding Pure Proxies](https://docs.learnbittensor.org/keys/proxies/pure-proxies),
-[Secure a Coldkey with a Multisig Wallet](https://docs.learnbittensor.org/keys/multisig)
-
-## Not a Regular Proxy Wallet
-
-Pure proxies are related to proxy wallets, but they solve a different problem. The official
-[Proxies overview](https://docs.learnbittensor.org/keys/proxies) explains ordinary proxy wallets as
-a security pattern where one account acts for another account with limited authority. That pattern
-is useful when a valuable wallet should stay in a more protected environment.
-
-Pure proxies are not mainly about letting a less sensitive account perform routine work for a more
-sensitive wallet. Their main value is stable account identity. They are best understood as durable
-stand-ins inside a larger wallet design, especially a multisig design.
-
-References: [Proxies overview](https://docs.learnbittensor.org/keys/proxies),
-[Understanding Pure Proxies](https://docs.learnbittensor.org/keys/proxies/pure-proxies)
-
 ## Multisig Continuity
 
-The official pure-proxy documentation highlights a multisig example: if a team member leaves and a
-new member joins, the team may want the shared multisig address to remain the same. Pure proxies can
-serve as the stable members of that multisig. The visible member accounts stay in place while the
-human or organizational control behind one member can change.
+The pure-proxy documentation highlights a multisig example: if a team member leaves and a new member
+joins, the team may want the shared multisig address to remain the same. Pure proxies can serve as
+the stable members of that multisig. The visible member accounts stay in place while the human or
+organizational control behind one member can change.
 
 For readers, the practical idea is continuity. A pure proxy helps separate the long-lived account
 structure from the people currently responsible for parts of that structure.
-
-Reference: [Understanding Pure Proxies](https://docs.learnbittensor.org/keys/proxies/pure-proxies)
 
 ## Security Boundaries
 
@@ -80,26 +59,6 @@ pure proxy's stable address does not eliminate operational risk.
 Pure proxies should therefore be read as a specialized account-architecture concept. They are useful
 for stable membership patterns, but ordinary proxy wallets remain the simpler concept for day-to-day
 delegated wallet protection.
-
-## Rotating Members Without Changing the Multisig Address
-
-Multisig wallets require a fixed set of signatories to approve actions, which creates a continuity
-problem when team membership changes. If one member leaves and another joins, a naive multisig may
-need a new shared address because the visible member keys changed. Pure proxies address that by
-serving as stable stand-in accounts inside the multisig structure.
-
-The official [Understanding Pure Proxies](https://docs.learnbittensor.org/keys/proxies/pure-proxies)
-documentation describes this pattern for teams that want the multisig address to remain the same
-while control behind one member slot changes. The visible pure-proxy member stays in the multisig
-list; what changes is who controls the underlying account that acts as that member. For readers,
-pure proxy separates the long-lived wallet structure from the current people operating parts of it.
-
-That continuity can matter for counterparties, treasury records, and subnet or validator operations
-that already reference one shared multisig address. Pure proxies reduce the need to re-register or
-reconfigure every external dependency each time one human signer rotates off the team.
-
-References: [Understanding Pure Proxies](https://docs.learnbittensor.org/keys/proxies/pure-proxies),
-[Secure a Coldkey with a Multisig Wallet](https://docs.learnbittensor.org/keys/multisig)
 
 ## Control Rotation Versus Keyless Safety
 
@@ -113,9 +72,6 @@ authority from a protected wallet to a less sensitive account for day-to-day ope
 proxies solve identity stability inside multisig designs. Choosing between them depends on whether
 the problem is routine delegated access or stable shared-wallet membership.
 
-References: [Understanding Pure Proxies](https://docs.learnbittensor.org/keys/proxies/pure-proxies),
-[Proxies overview](https://docs.learnbittensor.org/keys/proxies)
-
 ## When Pure Proxies Fit Best
 
 The documentation highlights multisig continuity as the primary use case: organizations, subnet
@@ -126,18 +82,9 @@ membership turnover would otherwise force frequent address changes and counterpa
 
 Readers evaluating wallet design should match the tool to the failure mode: pure proxies for stable
 multisig slots, ordinary proxies for limiting how often a safe wallet is used directly, and multisig
-thresholds for ensuring no single signer can act alone. The official multisig guide still applies to
-the approval model itself — pure proxies change how member slots stay stable, not how many
-signatures are required before an action can proceed.
-
-Reference: [Understanding Pure Proxies](https://docs.learnbittensor.org/keys/proxies/pure-proxies)
-
-## Reader Boundary
-
-Pure proxies should not be read as ordinary proxy wallets, coldkey replacements, or accounts with
-their own spendable private keys. They name keyless stand-in accounts used mainly to keep multisig
-membership stable when signers rotate
-([Understanding Pure Proxies](https://docs.learnbittensor.org/keys/proxies/pure-proxies)).
+thresholds for ensuring no single signer can act alone. The multisig guide still applies to the
+approval model itself — pure proxies change how member slots stay stable, not how many signatures
+are required before an action can proceed.
 
 ## Keyless Means No Direct Signing Key, Not No Control
 
@@ -149,16 +96,6 @@ model ([Understanding Pure Proxies](https://docs.learnbittensor.org/keys/proxies
 For readers, keyless describes the absence of a user-held signing key on the stand-in account
 itself. It does not remove threshold approval or signatory responsibility in the surrounding
 multisig design.
-
-## Pure Proxies Keep Multisig Addresses Stable
-
-The pure-proxy guide highlights multisig continuity as the primary use case: member turnover can
-change who controls a stand-in slot without forcing the shared wallet address to change
-([Understanding Pure Proxies](https://docs.learnbittensor.org/keys/proxies/pure-proxies)).
-
-That separates pure proxies from ordinary proxy wallets. Ordinary proxies delegate limited authority
-for day-to-day operations, while pure proxies solve stable identity inside shared-control
-structures.
 
 ## Development Stage Context
 
@@ -184,6 +121,146 @@ The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-netw
 separates mainnet, testnet, and localnet. A pure proxy example from one environment should not be
 read as representing account configuration or wallet structure in another environment.
 
+## Distinction from Proxy Wallets
+
+Pure proxies and proxy wallets are related but different parts of Bittensor wallet architecture.
+Proxy wallets use delegated authority patterns where one account acts for another account with
+limited permissions, providing a security layer by keeping sensitive keys offline while allowing
+routine operations. Pure proxies are keyless stand-in accounts used primarily in multisig structures
+to maintain address stability when membership changes
+([Proxies overview](https://docs.learnbittensor.org/keys/proxies),
+[Understanding Pure Proxies](https://docs.learnbittensor.org/keys/proxies/pure-proxies)).
+
+Delegation vocabulary and continuity vocabulary answer different wallet-design questions. Proxy
+wallets delegate limited authority for day-to-day operations; pure proxies keep multisig member
+slots stable when signers rotate.
+
+- **Proxy wallets** — delegated authority from a protected account to a less sensitive one.
+- **Pure proxies** — keyless stand-ins that preserve multisig address stability.
+
+Pure proxies are related to proxy wallets, but they solve a different problem. The official
+[Proxies overview](https://docs.learnbittensor.org/keys/proxies) explains ordinary proxy wallets as
+a security pattern where one account acts for another account with limited authority. That pattern
+is useful when a valuable wallet should stay in a more protected environment.
+
+Pure proxies are not mainly about letting a less sensitive account perform routine work for a more
+sensitive wallet. Their main value is stable account identity. They are best understood as durable
+stand-ins inside a larger wallet design, especially a multisig design.
+
+## Distinction from Multisig
+
+Pure proxies and multisig are related but different parts of Bittensor wallet-security vocabulary.
+Multisig is the wallet pattern that requires approval from multiple signatories before an action
+proceeds, providing protection against single-key compromise. Pure proxies are keyless accounts used
+as stable stand-in members within multisig structures, allowing the shared wallet address to remain
+unchanged even when one signer rotates off the team and another joins
+([Secure a Coldkey with a Multisig Wallet](https://docs.learnbittensor.org/keys/multisig),
+[Understanding Pure Proxies](https://docs.learnbittensor.org/keys/proxies/pure-proxies)).
+
+Threshold vocabulary and stable-identity vocabulary answer different questions. Multisig names how
+many signatories must approve; pure proxies name stand-in slots that keep the shared address fixed
+when membership changes.
+
+- **Multisig** — shared control requiring multiple signatory approvals.
+- **Pure proxies** — keyless stand-in members that preserve multisig address continuity.
+
+The pure-proxy guide highlights this continuity as the primary use case: member turnover can change
+who controls a stand-in slot without forcing the shared wallet address to change
+([Understanding Pure Proxies](https://docs.learnbittensor.org/keys/proxies/pure-proxies)).
+
+Multisig wallets require a fixed set of signatories to approve actions, which creates a continuity
+problem when team membership changes. If one member leaves and another joins, a naive multisig may
+need a new shared address because the visible member keys changed. Pure proxies address that by
+serving as stable stand-in accounts inside the multisig structure.
+
+The [Understanding Pure Proxies](https://docs.learnbittensor.org/keys/proxies/pure-proxies)
+documentation describes this pattern for teams that want the multisig address to remain the same
+while control behind one member slot changes. The visible pure-proxy member stays in the multisig
+list; what changes is who controls the underlying account that acts as that member. For readers,
+pure proxy separates the long-lived wallet structure from the current people operating parts of it.
+
+That continuity can matter for counterparties, treasury records, and subnet or validator operations
+that already reference one shared multisig address. Pure proxies reduce the need to re-register or
+reconfigure every external dependency each time one human signer rotates off the team.
+
+## Distinction from Coldkey
+
+Pure proxies are keyless stand-in accounts used to preserve multisig address stability when members
+rotate. A coldkey is the primary ownership key that controls wallet authority in Bittensor
+([Understanding Pure Proxies](https://docs.learnbittensor.org/keys/proxies/pure-proxies),
+[Glossary: Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey)).
+
+- **Pure proxy** — keyless stand-in member that keeps a multisig address stable.
+- **Coldkey** — primary ownership key controlling wallet authority.
+
+Pure proxies solve identity continuity inside shared-control structures; coldkeys name custody
+([Secure a Coldkey with a Multisig Wallet](https://docs.learnbittensor.org/keys/multisig)).
+
+## Distinction from Hotkey
+
+Pure proxies are keyless stand-in accounts used to preserve multisig address stability when members
+rotate. A hotkey is an operational signing key used for frequent network operations such as
+validation and mining
+([Understanding Pure Proxies](https://docs.learnbittensor.org/keys/proxies/pure-proxies),
+[Glossary: Hotkey](https://docs.learnbittensor.org/resources/glossary#hotkey)).
+
+- **Pure proxy** — keyless stand-in member that keeps a multisig address stable.
+- **Hotkey** — operational signing key used for frequent network operations.
+
+## Distinction from Seed Phrase
+
+A pure proxy and a seed phrase name different sides of key custody. A pure proxy is a keyless
+stand-in account that deliberately has no user-held private key, so there is nothing for an
+individual to back up or recover for the stand-in itself, while a seed phrase is a series of at
+least twelve words generated alongside a wallet's key pair that can be used to recover the coldkey
+private key
+([Glossary: Seed Phrase](https://docs.learnbittensor.org/resources/glossary#seed-phrase)).
+
+- **Pure proxy** — a keyless stand-in account with no private key to back up or recover.
+- **Seed phrase** — recovery words that restore the coldkey private key.
+
+## Distinction from SS58 Encoded Addresses
+
+A pure proxy and an SS58 encoded address name different things about an account's identity. A pure
+proxy is a keyless stand-in account whose value is keeping a shared wallet's identity stable when
+membership rotates, while SS58 encoding is the compact representation of a public key that is used
+as a wallet address for TAO transfers
+([Glossary: SS58 Encoded](https://docs.learnbittensor.org/resources/glossary#ss58-encoded)).
+
+- **Pure proxy** — a keyless stand-in that keeps a wallet's account identity stable across
+  membership changes.
+- **SS58 encoded address** — the encoded representation of a public key used as a wallet address.
+
+## Distinction from Yuma Consensus
+
+A pure proxy is an account type that can act for a coldkey with scoped permissions while keeping the
+owner key offline. It names proxy-account vocabulary, not the on-chain step that turns validator
+weight submissions into emission shares
+([Understanding Pure Proxies](https://docs.learnbittensor.org/keys/proxies/pure-proxies),
+[Proxies overview](https://docs.learnbittensor.org/keys/proxies)).
+
+Yuma Consensus is the on-chain process that converts submitted validator weights into emission
+shares after evaluation completes. Pure proxies authorize selected extrinsics; Yuma Consensus
+settles scoring outcomes on a subnet
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Readers should keep pure-proxy vocabulary separate from the settlement step. Pure proxies answer how
+scoped delegation is represented on chain; Yuma Consensus answers how validator weights become
+emission shares in a subnet
+([Understanding Pure Proxies](https://docs.learnbittensor.org/keys/proxies/pure-proxies),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+- **Pure proxy** — scoped proxy account that acts for a coldkey owner.
+- **Yuma Consensus** — on-chain weight aggregation that settles emissions.
+
+## Reader Boundary
+
+Pure proxies should not be read as ordinary proxy wallets, coldkey replacements, or accounts with
+their own spendable private keys. They name keyless stand-in accounts used mainly to keep multisig
+membership stable when signers rotate
+([Understanding Pure Proxies](https://docs.learnbittensor.org/keys/proxies/pure-proxies)).
+
 ## Further Reading
 
 - [Understanding Pure Proxies](https://docs.learnbittensor.org/keys/proxies/pure-proxies)
@@ -191,43 +268,3 @@ read as representing account configuration or wallet structure in another enviro
 - [Secure a Coldkey with a Multisig Wallet](https://docs.learnbittensor.org/keys/multisig)
 - [Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)
 - [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)
-
-## Relationship to Proxy Wallets
-
-Pure proxies and proxy wallets are related but different parts of Bittensor wallet architecture.
-Proxy wallets use delegated authority patterns where one account acts for another account with
-limited permissions, providing a security layer by keeping sensitive keys offline while allowing
-routine operations. Pure proxies are keyless stand-in accounts used primarily in multisig structures
-to maintain address stability when membership changes. The
-[Proxies overview](https://docs.learnbittensor.org/keys/proxies) describes ordinary proxy wallets as
-the delegation pattern for limiting authority, while
-[Understanding Pure Proxies](https://docs.learnbittensor.org/keys/proxies/pure-proxies) describes
-pure proxies as keyless accounts whose main use is multisig continuity.
-
-For readers, proxy wallets solve the problem of delegating limited authority to a less sensitive
-account for day-to-day operations, while pure proxies solve the problem of stable multisig
-membership when the people behind shared control need to change.
-
-References: [Proxies overview](https://docs.learnbittensor.org/keys/proxies),
-[Understanding Pure Proxies](https://docs.learnbittensor.org/keys/proxies/pure-proxies)
-
-## Relationship to Multisig
-
-Pure proxies and multisig are related but different parts of Bittensor wallet-security vocabulary.
-Multisig is the wallet pattern that requires approval from multiple signatories before an action
-proceeds, providing protection against single-key compromise. Pure proxies are keyless accounts used
-as stable stand-in members within multisig structures, allowing the shared wallet address to remain
-unchanged even when one signer rotates off the team and another joins. The
-[Secure a Coldkey with a Multisig Wallet](https://docs.learnbittensor.org/keys/multisig)
-documentation describes the multisig approval threshold model, while
-[Understanding Pure Proxies](https://docs.learnbittensor.org/keys/proxies/pure-proxies) describes
-how pure proxies serve as stable member slots inside that multisig so membership turnover does not
-force address changes.
-
-For readers, multisig names the signature-threshold security pattern, while pure proxies name the
-stable-identity layer that can be added inside a multisig to separate long-lived account structure
-from current human membership.
-
-References:
-[Secure a Coldkey with a Multisig Wallet](https://docs.learnbittensor.org/keys/multisig),
-[Understanding Pure Proxies](https://docs.learnbittensor.org/keys/proxies/pure-proxies)

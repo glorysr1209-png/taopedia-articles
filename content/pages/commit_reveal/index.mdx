@@ -38,27 +38,6 @@ of weight disclosure; Yuma Consensus later interprets available validator signal
 ([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
 [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-## Copying Resistance
-
-The weight-copying problem comes from visible weight information being useful to validators that did
-not independently evaluate subnet work
-([Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor),
-[Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights)).
-
-Commit Reveal reduces that timing advantage by hiding fresh weight signals until a later reveal
-point. The protection is narrow: it makes recent signals harder to copy before disclosure, while the
-underlying evaluation meaning of validator weights remains separate.
-
-The copying-resistance value comes from the delay. A validator that wants to copy fresh weights
-cannot read those encrypted weights during the concealment interval, so the copied signal is less
-useful for immediate weight-setting behavior
-([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
-[Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor)).
-
-That makes Commit Reveal most relevant to fresh, recently produced weights. Historical public
-weights can still be read, but the mechanism reduces the value of copying weights before their
-intended reveal point ([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal)).
-
 ## Timing Model
 
 At a high level, the mechanism separates a concealed phase from a later reveal phase. That two-step
@@ -77,40 +56,6 @@ calculation ([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-rev
 That timing model keeps the concept distinct from consensus scoring. Commit Reveal answers when
 weight information can be seen; available validator signals are aggregated into subnet outcomes
 through Yuma Consensus ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
-
-## Automatic Reveal
-
-The automatic reveal path is different from a manual disclosure step. Validators submit weights as
-usual, and the chain performs the time-lock encryption and reveal process around those weights
-([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal)).
-
-This automatic path matters because revealed weights are still ordinary validator signals once they
-become readable. Commit Reveal changes their visibility schedule; it does not turn them into a
-separate kind of consensus input
-([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
-
-The reveal step therefore changes availability, not meaning. Once readable, the weights are still
-validator-weight signals in the subnet's consensus path
-([Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights)).
-
-## Drand Time-Lock Timing
-
-Drand time-lock encryption prevents concealed weight data from being decrypted before the intended
-reveal time ([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
-[Glossary: Drand/time-lock encryption](https://docs.learnbittensor.org/resources/glossary#drandtime-lock-encryption)).
-
-Here, Drand is timing infrastructure for hidden weights. The important concept is the visibility
-gap: weight material can exist before observers can read it.
-
-The Drand connection is therefore about unlock timing. The committed encrypted data is present
-before the reveal, but the cryptographic material needed to read it arrives only when the relevant
-beacon pulse is available ([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
-[Glossary: Drand/time-lock encryption](https://docs.learnbittensor.org/resources/glossary#drandtime-lock-encryption)).
-
-That timing relationship makes Drand time-lock encryption narrower than Commit Reveal. Commit Reveal
-is the whole conceal-and-reveal mechanism; Drand time-lock encryption supplies the
-delayed-readability piece.
 
 ## Subnet Settings
 
@@ -131,7 +76,128 @@ subnet-quality label ([Commit Reveal](https://docs.learnbittensor.org/concepts/c
 This keeps the setting separate from the validator's evaluation. A subnet can configure the
 visibility mechanism, while validators still supply the weight signals that later enter consensus.
 
-## Consensus Role
+## Development Stage Context
+
+The
+[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction#subnet-development)
+describes subnet development as moving from localnet to testnet and then mainnet. For commit reveal
+on a subnet such as netuid 1, that sequence changes how readers should interpret concealed weight
+submission and reveal-timing examples.
+
+In localnet, commit-reveal flows can be tested in an isolated environment. Local reveal intervals
+and weight visibility do not represent production subnet behavior.
+
+On testnet, commit-reveal hyperparameters can be exercised in a shared non-production network.
+Testnet concealment windows on a selected netuid are separate from mainnet subnet state.
+
+On mainnet, commit reveal is a live per-subnet mechanism on production networks. Observed reveal
+timing and weight visibility depend on the selected subnet's hyperparameter settings
+([Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)).
+
+The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
+separates mainnet, testnet, and localnet. A commit-reveal example from one environment should not be
+read as representing production weight-disclosure behavior in another environment.
+
+## Distinction from Activity Cutoff
+
+Commit reveal and activity cutoff are different weight-timing rules. Commit reveal delays when
+submitted validator weights become visible, concealing fresh weights for a reveal window, while
+activity cutoff is the early-epoch block window within which a validator must submit weights to
+count in the current Yuma Consensus pass
+([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
+[Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)).
+
+- **Commit reveal** — delays visibility of submitted weights until the reveal window.
+- **Activity cutoff** — bounds how early in the epoch weights must arrive to count.
+
+## Distinction from MEV Shield
+
+Commit Reveal and MEV Shield are both pre-inclusion concealment mechanisms, but they protect
+different things. Commit Reveal conceals validator weight submissions until a later reveal so
+recently produced weights are harder to copy, while MEV Shield encrypts sensitive pending
+transaction contents, such as staking and unstaking, until block inclusion so front-running and
+sandwich attacks cannot read them in the mempool
+([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
+[MEV Shield](https://docs.learnbittensor.org/concepts/mev-shield)).
+
+The two answer different questions. Commit Reveal protects a validator's fresh weights from copiers,
+while MEV Shield protects a trader's pending transaction from mempool observers, so one belongs to
+weight-disclosure timing and the other to transaction-ordering safety even though both delay when
+sensitive data becomes readable ([MEV Shield](https://docs.learnbittensor.org/concepts/mev-shield)).
+
+## Distinction from Weights Rate Limit
+
+Commit reveal changes when committed weights become visible, while the weights rate limit changes
+how frequently a validator can submit new commits. Commit reveal is a visibility-timing mechanism;
+the weights rate limit is a submission-pacing hyperparameter
+([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
+[Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)).
+
+## Distinction from Weight Copying
+
+Weight copying is reusing another validator's visible weights instead of independent evaluation.
+Commit reveal delays when fresh committed weights become readable
+([Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor),
+[Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal)).
+
+- **Weight copying** — dependence on copied visible weight signals.
+- **Commit reveal** — visibility delay before weights become readable.
+
+Problem vocabulary names the exploit; commit-reveal vocabulary names the timing defense
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+The weight-copying problem comes from visible weight information being useful to validators that did
+not independently evaluate subnet work
+([Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor),
+[Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#weight-vector)).
+
+Commit Reveal reduces that timing advantage by hiding fresh weight signals until a later reveal
+point. The protection is narrow: it makes recent signals harder to copy before disclosure, while the
+underlying evaluation meaning of validator weights remains separate.
+
+The copying-resistance value comes from the delay. A validator that wants to copy fresh weights
+cannot read those encrypted weights during the concealment interval, so the copied signal is less
+useful for immediate weight-setting behavior
+([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
+[Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor)).
+
+That makes Commit Reveal most relevant to fresh, recently produced weights. Historical public
+weights can still be read, but the mechanism reduces the value of copying weights before their
+intended reveal point ([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal)).
+
+## Distinction from Yuma Consensus
+
+Commit reveal delays when validator weight signals become visible to observers. Validators still
+submit weights, but the chain conceals those signals until the configured reveal window opens
+([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
+[Glossary: Commit Reveal](https://docs.learnbittensor.org/resources/glossary#commit-reveal)).
+
+Yuma Consensus is the later step that aggregates revealed validator signals into subnet incentive
+outcomes at tempo boundaries. It concerns reward settlement once readable weights are present, not
+the concealment schedule that precedes them
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal)).
+
+During the concealment interval, committed weights stay encrypted and are not yet part of the open
+consensus calculation. After reveal, the same weights become ordinary validator signals for the next
+Yuma pass on the selected netuid
+([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+The weight-copying problem shows why that timing gap matters. Commit reveal makes recently produced
+weights harder to reuse before disclosure, while Yuma still depends on revealed validator signals
+when crediting subnet outcomes
+([Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor),
+[Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#weight-vector)).
+
+Subnet hyperparameters configure whether commit reveal is active and how long the reveal interval
+lasts on a netuid. Those settings change visibility timing; they do not replace Yuma settlement
+inside the same weight path
+([Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters),
+[Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal)).
+
+- **Commit reveal** — delayed visibility for validator weight signals.
+- **Yuma Consensus** — aggregation that turns revealed weights into emission shares.
 
 Commit Reveal and Yuma Consensus sit at different points in the validator-weight path. Commit Reveal
 concerns delayed visibility before weights are openly readable, while Yuma Consensus concerns
@@ -152,77 +218,99 @@ recently visible weights; Yuma Consensus uses revealed validator signals in late
 ([Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor),
 [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-## Delayed Visibility Protects Evaluation Timing
+## Distinction from Weight Setting
 
-Commit Reveal does not name a validator strategy, a reward rule, a complete subnet protocol, or a
-guarantee about scoring quality
-([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
-
-The concise reading is that Commit Reveal identifies delayed visibility for validator weight signals
-before those signals become readable to observers.
-
-## Neighboring Terms Cover Scoring and Aggregation
-
-Validator weights, weight copying, Drand time-lock encryption, subnet hyperparameters, and Yuma
-Consensus name neighboring parts of the path
-([Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights),
-[Glossary: Weight Copying](https://docs.learnbittensor.org/resources/glossary#weight-copying),
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
-
-Commit Reveal belongs to the visibility-timing step. Yuma Consensus belongs to the later aggregation
-step that uses revealed signals.
-
-## Concealment Interval Is Subnet-Configured
-
-Reveal timing is set through subnet hyperparameters rather than as one fixed network-wide constant
-([Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters),
+Weight setting is the validator action that records miner scores on chain. Commit reveal delays when
+those committed weights become visible to observers
+([Glossary: Weight Setting](https://docs.learnbittensor.org/resources/glossary#weight-setting),
 [Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal)).
 
-A precise claim should name the subnet whose concealment interval is being cited.
+- **Weight setting** — validator submission of miner scores.
+- **Commit reveal** — concealment interval before weights are readable.
 
-## Immunity Period Must Exceed Reveal Window
-
-Official [Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal) guidance warns
-subnet owners to keep the
-[Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period)
-longer than the concealment interval measured in blocks. The reveal interval in blocks equals the
-configured reveal period multiplied by the subnet's
-[Glossary: Tempo](https://docs.learnbittensor.org/resources/glossary#tempo).
-
-That pairing protects newly registered miners during the hidden-weight window. If immunity expires
-before concealed scores become visible, a new miner could lose protection and face deregistration
-before its evaluation work is reflected in publicly readable weights
-([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal)).
-
-The comparison is between two block counts on the same subnet. Immunity period is already measured
-in blocks, while the reveal setting is measured in tempos and must be converted using the subnet
-tempo hyperparameter before the two intervals can be compared
+Action vocabulary names submission; commit-reveal vocabulary names delayed visibility
 ([Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)).
 
-References: [Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
-[Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period)
+## Distinction from Commit Reveal Period
 
-## Static Rankings Limit Copying Protection
-
-Official documentation states that Commit Reveal prevents weight copying only when miner performance
-actually changes over the timescale of the concealment period
+Commit reveal is the conceal-and-reveal weight scheme. The commit reveal period is the
+hyperparameter that sets how many subnet tempos the hidden window lasts
 ([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
-[Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor)).
+[Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)).
 
-When ground-truth miner rankings stay overly static, stale weights from earlier tempos can remain
-accurate enough to copy profitably. The visibility delay then loses much of its deterrent value even
-when the mechanism is enabled and running on schedule
-([Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor)).
+The mechanism names the encrypted commit-and-reveal path; the period names its duration in tempos.
+Precise timing claims should cite the subnet whose hyperparameters are being read.
 
-Subnet design therefore matters alongside the reveal interval. Documentation points subnet owners
-toward tasks that require continuous miner improvement so yesterday's weights become less reliable
-than fresh evaluation. Where weight values change only rarely, consensus-based weights, also called
-liquid alpha, is named as a complementary tool for addressing copiers
+The automatic reveal path is different from a manual disclosure step. Validators submit weights as
+usual, and the chain performs the time-lock encryption and reveal process around those weights
 ([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal)).
 
-References: [Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
-[Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor)
+This automatic path matters because revealed weights are still ordinary validator signals once they
+become readable. Commit Reveal changes their visibility schedule; it does not turn them into a
+separate kind of consensus input
+([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+The reveal step therefore changes availability, not meaning. Once readable, the weights are still
+validator-weight signals in the subnet's consensus path
+([Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#weight-vector)).
+
+## Distinction from Consensus-Based Weights
+
+Consensus-based weights adjust validator bonds around consensus alignment as a separate copier
+deterrent. Commit reveal limits when fresh weight signals become visible
+([Consensus-based Weights](https://docs.learnbittensor.org/concepts/consensus-based-weights),
+[Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal)).
+
+Delayed visibility and bond adjustment address different parts of the weight-copying problem. One
+changes readability timing; the other changes how aligned or stale signals affect bond outcomes.
+
+## Distinction from Yuma Consensus 3
+
+Yuma Consensus 3 and Commit Reveal act at different points around validator weights. Commit Reveal
+changes when weight information becomes visible, while YC3 changes how far an already submitted
+weight influences bond formation after consensus is known
+([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
+[How Yuma Consensus 3 Makes Bittensor More Fair](https://docs.learnbittensor.org/learn/yc3-blog)).
+
+- **Commit Reveal** — controls when weight information becomes visible.
+- **Yuma Consensus 3** — controls how submitted weights shape bonds after consensus.
+
+## Distinction from Drand Time-Lock Encryption
+
+Commit Reveal is the commit-then-reveal weight submission process: validators submit concealed
+weights first and reveal readable weight information later
+([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal)). Drand time-lock
+encryption is the timing layer inside that process — committed weight ciphertext stays unreadable
+until the public Drand beacon reaches the target round, even for the validator who created it
+([Glossary: Drand/time-lock encryption](https://docs.learnbittensor.org/resources/glossary#drandtime-lock-encryption),
+[Glossary: Weight Vector](https://docs.learnbittensor.org/resources/glossary#weight-vector)).
+
+- **Commit Reveal** — the two-step submission pattern that separates commit from later reveal.
+- **Drand time-lock encryption** — the beacon-timed lock that keeps committed weights concealed
+  until reveal.
+
+Drand time-lock encryption prevents concealed weight data from being decrypted before the intended
+reveal time ([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
+[Glossary: Drand/time-lock encryption](https://docs.learnbittensor.org/resources/glossary#drandtime-lock-encryption)).
+
+Here, Drand is timing infrastructure for hidden weights. The important concept is the visibility
+gap: weight material can exist before observers can read it.
+
+The Drand connection is therefore about unlock timing. The committed encrypted data is present
+before the reveal, but the cryptographic material needed to read it arrives only when the relevant
+beacon pulse is available ([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
+[Glossary: Drand/time-lock encryption](https://docs.learnbittensor.org/resources/glossary#drandtime-lock-encryption)).
+
+That timing relationship makes Drand time-lock encryption narrower than Commit Reveal. Commit Reveal
+is the whole conceal-and-reveal mechanism; Drand time-lock encryption supplies the
+delayed-readability piece.
+
+In short, the two relate as a scheme and the cryptographic primitive that powers it: the committed
+weights decrypt automatically once the target Drand round's randomness is published, with no manual
+reveal step required from the validator who created them
+([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
+[Glossary: Drand/time-lock encryption](https://docs.learnbittensor.org/resources/glossary#drandtime-lock-encryption)).
 
 ## Reader Boundary
 
@@ -231,54 +319,6 @@ copying, or proof that independent evaluation occurred. It names delayed visibil
 weight signals before those signals become readable to observers
 ([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
 [Glossary: Commit Reveal](https://docs.learnbittensor.org/resources/glossary#commit-reveal)).
-
-## Drand Time-Lock Encryption Conceals the Commit Payload
-
-The commit-reveal documentation and glossary describe concealed commits using Drand time-lock
-encryption. That concealment step is what delays readability of fresh weight material rather than
-changing the meaning of the weights themselves
-([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
-[Glossary: Drand/time-lock encryption](https://docs.learnbittensor.org/resources/glossary#drandtime-lock-encryption)).
-
-For readers, commit reveal is a visibility-timing mechanism on weight disclosure, not a separate
-reward formula.
-
-## Reveal Timing Is a Subnet Hyperparameter
-
-Subnet hyperparameters include commit-reveal timing controls such as the reveal interval. That makes
-the concealment window subnet-configurable rather than a single network-wide constant
-([Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters),
-[Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal)).
-
-A precise claim should name the subnet whose hyperparameters are being cited when discussing reveal
-timing.
-
-## Stake-Weighted Median Makes Visible Weights Valuable
-
-When validator weights are immediately public, sophisticated copiers can use a stake-weighted median
-strategy rather than copying one neighbor's vector at random. Official weight-copying documentation
-describes copiers who wait for revealed weights, compute the stake-weighted median score for each
-miner, submit weights aligned with that predicted consensus, and thereby maximize
-[Glossary: Validator Trust](https://docs.learnbittensor.org/resources/glossary#validator-trust)
-([Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor),
-[Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score)).
-
-That strategy can yield higher validator dividends per staked TAO than honest independent evaluation
-when fresh weights are readable. Yuma Consensus rewards validators for alignment with emerging
-consensus, so a copier who predicts the
-[Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score)
-threshold well can outperform validators who disagree with the median
-([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
-
-Commit Reveal changes the input available to that strategy by withholding the newest
-[Glossary: Weight Vector](https://docs.learnbittensor.org/resources/glossary#weight-vector) signals
-until they age through the concealment interval. Copiers left with stale median inputs face greater
-distance from live consensus when miner performance has moved
-([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal)).
-
-References:
-[Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor),
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
 
 ## Further Reading
 
@@ -289,4 +329,4 @@ References:
 - [Glossary: Drand/time-lock encryption](https://docs.learnbittensor.org/resources/glossary#drandtime-lock-encryption)
 - [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
 - [Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)
-- [Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights)
+- [Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#weight-vector)

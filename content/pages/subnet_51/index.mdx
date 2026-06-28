@@ -66,19 +66,6 @@ Live SN51 data is available on [TaoStats](https://taostats.io/subnets/51). The m
 this article are tied to the lium.io README and documentation intro rather than to live identity
 fields.
 
-## Relationship to Yuma Consensus
-
-Subnet 51 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert the
-hardware-quality weight vectors that validators submit into the emission shares distributed to
-miners and validators within the subnet each tempo. The linked documentation describes how validator
-weight submissions are aggregated into consensus weights for each miner registered on the subnet.
-
-In lium.io's context, validators securely connect to miner machines to verify GPU type, GPU count,
-bandwidth, and overall performance, and translate those measured hardware scores into weight vectors
-for the subnet. The [Emission](https://docs.learnbittensor.org/learn/emissions) documentation
-describes how those consensus weights determine each participant's share of the subnet's accumulated
-emission each tempo.
-
 ## Development Stage Context
 
 The
@@ -104,6 +91,70 @@ The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-netw
 separates mainnet, testnet, and localnet. A hardware-verification result or emission outcome from
 one environment should not be read as representing production subnet performance in another
 environment.
+
+## Validators Connect to Miner Machines for Hardware Verification
+
+The lium.io README describes validators securely connecting to miner machines to verify hardware
+specifications and performance
+([lium.io README source](https://raw.githubusercontent.com/Datura-ai/lium-io/main/README.md)).
+
+Scoring therefore depends on measured capacity rather than self-reported listings alone.
+
+## Renters Match Demand to Verified GPU Supply
+
+The Lium docs intro describes providers contributing GPU resources, renters accessing them on
+demand, and validators scoring performance to distribute rewards fairly
+([Lium docs intro](https://docs.lium.io/intro.md)).
+
+The product loop includes external renters, not only on-chain emission participants.
+
+## Validator Weights Still Flow Through Yuma Consensus
+
+Subnet 51 uses Yuma Consensus to convert validator weight submissions into emission shares each
+tempo ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+## Distinction from Yuma Consensus
+
+lium.io on netuid 51 is a peer-to-peer GPU rental marketplace where miners list hardware capacity,
+renters pay for workloads, and validators verify specifications and measured performance. That
+compute-marketplace vocabulary names how Datura measures rentable GPU supply on netuid 51, not the
+on-chain step that turns validator weight submissions into emission shares each tempo
+([Datura-ai/lium-io](https://raw.githubusercontent.com/Datura-ai/lium-io/main/README.md),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on the selected netuid. It
+reads the weight matrix from eligible validators, applies clipping and bonding, and converts the
+result into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Earlier sections connect external renters with provider machines scored on GPU type, count,
+bandwidth, and performance. Validators securely connect to miner hosts to confirm hardware claims.
+Yuma aggregates the weight signals that flow from that verification marketplace rather than renting
+GPUs itself ([Lium docs intro](https://docs.lium.io/intro.md),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+Peer-to-peer rental verification therefore sits upstream of settlement. Yuma still credits emissions
+from included validator weights on netuid 51 once the tempo closes
+([Datura-ai/lium-io](https://raw.githubusercontent.com/Datura-ai/lium-io/main/README.md),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Readers should treat lium.io as the decentralized GPU rental protocol on netuid 51, and Yuma
+Consensus as the recurring mechanism that allocates rewards from validator weights each tempo.
+
+- **Subnet 51 (lium.io)** — peer-to-peer GPU rental marketplace subnet.
+- **Yuma Consensus** — epoch-boundary settlement from validator weights to emission shares on a task
+  subnet
+  ([Yuma Consensus: Validator emissions](https://docs.learnbittensor.org/learn/yuma-consensus#validator-emissions)).
+
+## Reader Boundary
+
+Subnet 51 lium.io should not be read as generic Bittensor subnet documentation, a model-benchmarking
+subnet, or proof that claimed GPU names alone determine rewards. It names one subnet's decentralized
+GPU rental marketplace on netuid 51
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
 
 ## Further Reading
 

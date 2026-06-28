@@ -85,39 +85,15 @@ and expected conversion rates.
 
 ## On-Chain Identity
 
-BitAds is registered at netuid 16 on Bittensor with 256 neurons, verifiable via
-[taostats.io/subnets/16](https://taostats.io/subnets/16). The subnet owner coldkey is
-`5CqRkhQUEgkQ4nBB4SCKnc9AzKPs9VLYv28erjeXPqQYVt9V`. The codebase is at
-[FirstTensorLabs/BitAds](https://github.com/FirstTensorLabs/BitAds) and the project site is
-[bitads.ai](https://bitads.ai).
+Live Finney registration for netuid 16 should be read from
+[TaoStats](https://taostats.io/subnets/16). Subnet name, description, repository URL, and contact
+fields are owner-controlled and can change when registration is updated.
 
-## Relationship to Multiple Mechanisms
-
-BitAds has validators confirm verified sales before crediting miner rewards. The
-[Glossary](https://docs.learnbittensor.org/resources/glossary#multiple-incentive-mechanisms) and
-[Multiple Incentive Mechanisms](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets)
-docs note that validators must evaluate miners separately for each mechanism.
-
-For readers, this article documents one subnet market. If that netuid runs more than one incentive
-mechanism, validator scores and weights should be read per mechanism rather than as one combined
-path.
-
-## Relationship to Yuma Consensus
-
-Subnet 16 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert the
-30-day rolling performance weight vectors that validators submit into the emission shares
-distributed to miners and validators within the subnet each tempo. The
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) documentation describes how
-validator weight submissions are aggregated into consensus weights for each miner registered on the
-subnet.
-
-In BitAds's context, validators independently collect webhook-confirmed sales data, compute
-per-miner scores using the dual-weighted revenue and volume formula, apply refund-rate penalties,
-normalize scores before submitting weights, and also run the emission-burn comparison. Yuma
-Consensus aggregates those weight submissions across the validator set into a single consensus
-ranking. The [Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes how
-those consensus weights determine each participant's share of the subnet's accumulated emission each
-tempo.
+This article documents the BitAds proof-of-sale marketing subnet from the
+[BitAds repository](https://github.com/FirstTensorLabs/BitAds) and [bitads.ai](https://bitads.ai).
+When live chain identity fields match those project sources, readers can align netuid 16 with
+BitAds; when they diverge, trust the reproducible TaoStats identity record for registration metadata
+and the project repository for mechanism design.
 
 ## Development Stage Context
 
@@ -143,6 +119,64 @@ for SN16 on the production network.
 The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. A verified-sale result or emission outcome from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Miner and Validator Roles
+
+Subnet 16 operates under the standard Bittensor two-role structure. Miners supply the subnet's
+capability and validators evaluate those contributions and set weights. Reward distribution follows
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus).
+
+## Webhook Confirmation Counts Verified Sales
+
+The BitAds repository credits miners only when merchant webhooks confirm completed purchases rather
+than clicks or impressions alone ([BitAds repository](https://github.com/FirstTensorLabs/BitAds)).
+
+Unconverted campaign traffic therefore does not advance a miner's verified-sales score.
+
+## Emission Burn Aligns Rewards With Commerce Value
+
+When alpha emissions exceed the dollar value of verified sales, validators burn the excess to keep
+rewards proportional to commerce outcomes
+([BitAds repository](https://github.com/FirstTensorLabs/BitAds)).
+
+That mechanism ties subnet emissions to measured sales rather than unconstrained token issuance.
+
+## Validator Weights Still Flow Through Yuma Consensus
+
+Subnet 16 uses Yuma Consensus to convert validator weight submissions into emission shares each
+tempo ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+## Distinction from Multiple Incentive Mechanisms
+
+BitAds has validators confirm verified sales before crediting miner rewards. The
+[Glossary: Multiple Incentive Mechanisms](https://docs.learnbittensor.org/resources/glossary#multiple-incentive-mechanisms)
+and
+[Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets)
+docs note that validators must evaluate miners separately for each mechanism when a netuid runs more
+than one.
+
+For readers, this article documents one subnet market. If netuid 16 runs more than one incentive
+mechanism, validator scores and weights should be read per mechanism rather than as one combined
+path.
+
+## Distinction from Yuma Consensus
+
+Subnet 16 is a Bittensor subnet at netuid 16. Yuma Consensus is the separate mechanism that converts
+validator weight submissions into emission shares each tempo
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+- **Subnet 16** — subnet market covered in this article on netuid 16.
+- **Yuma Consensus** — mechanism that turns validator weights into emission shares.
+
+## Reader Boundary
+
+Subnet 16 BitAds should not be read as generic Bittensor subnet documentation, a pay-per-click ad
+network, or proof that promotional traffic alone earns emissions. It names one subnet's
+proof-of-sale marketing competition on netuid 16
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
 
 ## Further Reading
 

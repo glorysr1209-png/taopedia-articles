@@ -59,30 +59,40 @@ Protected execution also keeps the article from overstating the service as gener
 distinctive claim is narrower: Targon centers secure infrastructure for AI workloads that benefit
 from isolation and attestation.
 
-## Relationship to Yuma Consensus
+## On-Chain Identity
 
-Subnet 4 still fits the ordinary Bittensor incentive path. Validators evaluate miner output inside
-the subnet's task context, submit weights, and those weights feed into Yuma Consensus. Yuma
-aggregates validator weight submissions into consensus weights, and the emission system uses those
-weights to distribute subnet emissions
-([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
-[Emission](https://docs.learnbittensor.org/learn/emissions)).
+Live data for Subnet 4 is available on [TaoStats](https://taostats.io/subnets/4). Readers can also
+reproduce the registered chain identity fields with the Bittensor CLI command documented in the
+[btcli reference](https://docs.learnbittensor.org/btcli/#btcli-subnets-get-identity):
+`btcli subnets get-identity --netuid 4 --network finney`.
 
-For Targon, that means the confidential-compute work remains connected to Bittensor's standard
-weight-and-emission machinery. The subnet-specific task is protected AI compute; the protocol
-relationship to emissions still runs through validator weights and Yuma Consensus.
+That Finney identity reports the subnet name as Targon, and the GitHub repository is
+[manifold-inc/targon](https://github.com/manifold-inc/targon), which documents the
+confidential-compute behavior described above.
 
-## Environment Context
+## Development Stage Context
 
-Examples involving Targon can belong to localnet, testnet, or mainnet contexts, and those
-environments should not be mixed. A localnet example can help explain development behavior, while
-testnet and mainnet are separate Bittensor network environments with separate histories
-([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
-[Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)).
+The
+[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction#subnet-development)
+describes subnet development as moving from localnet to testnet and then mainnet. For Subnet 4
+Targon on netuid 4, that sequence changes how readers should interpret confidential-compute
+examples, validator weights, and emission outcomes.
 
-Keeping the environment attached prevents overreading examples. A demonstration of confidential
-compute behavior in one network context should not be treated as proof of performance, emissions, or
-availability in another.
+In localnet, Targon examples can help explain development behavior in an isolated environment.
+Localnet confidential-compute demonstrations do not represent production subnet performance on live
+networks.
+
+On testnet, Subnet 4 activity can be observed in a shared, non-production network. Testnet miner
+scores and validator weights on netuid 4 are separate from mainnet subnet state
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+On mainnet, Subnet 4 Targon is a live Bittensor subnet whose fee-based validator weights and Yuma
+Consensus emissions apply on the production network
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
+separates mainnet, testnet, and localnet. A netuid 4 example from one environment should not be read
+as representing production Targon performance or emissions in another environment.
 
 ## Concept Boundaries
 
@@ -95,6 +105,87 @@ confidential-compute infrastructure for protected AI workloads
 Exact hardware availability, deployment details, pricing, and project-specific operating details
 belong in the project's own materials. The stable distinction is that Targon is a
 confidential-compute subnet, not a general AI application article.
+
+## Miner and Validator Roles
+
+Subnet 4 operates under the standard Bittensor two-role structure. Miners supply the subnet's
+capability and validators evaluate those contributions and set weights. Reward distribution follows
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus).
+
+## Protected Compute, Not Raw Capacity Listings
+
+The same public materials emphasize Confidential Compute, Protected PCIe, memory isolation, and
+remote attestation as infrastructure guarantees. Availability of ordinary compute hours alone does
+not map onto Targon's stated value proposition without those protection and verification features.
+
+## Attestation Is Part of the Offered Environment
+
+The repository describes remote attestation alongside hardware-supported isolation and verifiable
+computation. A returned inference result should not be treated as equivalent evidence without the
+attestation and protected-execution context the project associates with its compute stack.
+
+Validator weights still flow through Yuma Consensus to determine emissions each tempo
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+## Distinction from Subnet Protocol
+
+Targon is Subnet 4's market on netuid 4: miners supply confidential compute with attestation and
+protected execution, and validators score those contributions for Yuma Consensus emissions. A subnet
+protocol is the separate rule set that defines how validators request work and miners return
+responses for evaluation on any netuid
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)). This
+article describes Targon's market identity and confidential-compute focus; the protocol layer is the
+exchange mechanism validators and miners follow when moving attested compute tasks on SN4.
+
+## Distinction from Dynamic TAO
+
+Targon on netuid 4 participates in Bittensor emissions as one subnet market among many. Dynamic TAO
+names the broader tokenomics model where each subnet has its own alpha context alongside network
+TAO; this article covers Targon's confidential-compute positioning, not the full Dynamic TAO
+mechanics ([Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+## Distinction from Yuma Consensus
+
+Targon on netuid 4 is a confidential-compute subnet where miners supply protected AI infrastructure
+with hardware isolation, secure boot, and remote attestation for sensitive workloads. That
+confidential-execution vocabulary names how Targon measures verifiable protected compute on netuid
+4, not the on-chain step that turns validator weight submissions into emission shares each tempo
+([manifold-inc/targon](https://github.com/manifold-inc/targon),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on the selected netuid. It
+reads the weight matrix from eligible validators, applies clipping and bonding, and converts the
+result into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Earlier sections separate protected PCIe and GPU trusted execution environments from ordinary remote
+GPU rental. Validators score whether compute capacity can be attested and reasoned about when models
+run outside the requester's hardware. Yuma aggregates the weight signals that flow from that
+infrastructure verification path rather than provisioning confidential VMs itself
+([Subnet 4 on TaoStats](https://taostats.io/subnets/4),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+Remote attestation and memory isolation therefore sit upstream of settlement. Yuma still credits
+emissions from included validator weights on netuid 4 once the tempo closes
+([manifold-inc/targon](https://github.com/manifold-inc/targon),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Readers should treat Targon as the confidential AI compute protocol on netuid 4, and Yuma Consensus
+as the recurring mechanism that allocates rewards from validator weights each tempo.
+
+- **Subnet 4 (Targon)** — confidential-compute AI infrastructure subnet with attestation.
+- **Yuma Consensus** — epoch-boundary settlement from validator weights to emission shares on a task
+  subnet
+  ([Yuma Consensus: Validator emissions](https://docs.learnbittensor.org/learn/yuma-consensus#validator-emissions)).
+
+## Reader Boundary
+
+Subnet 4 Targon should not be read as a generic GPU marketplace or prompt-leaderboard subnet. The
+[Targon repository](https://github.com/manifold-inc/targon) frames SN4 around confidential
+decentralized AI compute with protected execution for sensitive workloads rather than
+undifferentiated remote capacity.
 
 ## Further Reading
 

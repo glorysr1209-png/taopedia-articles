@@ -40,85 +40,150 @@ The term is a timing concept, not a performance score. It says that ordinary low
 is temporarily limited for a new subnet entrant; it does not say the entrant has already produced
 strong results.
 
-## Entry Grace Window
+## Distinction from Activity Cutoff
 
-The miner documentation describes the immunity period as a number of blocks that begins when a miner
-or validator enters a subnet
-([Mining: Immunity period](https://docs.learnbittensor.org/miners#immunity-period)).
-
-That makes the subnet-entry event part of the meaning. The window exists because a new entrant needs
-time to begin contributing before ordinary removal rules based on poor performance can apply.
-
-## Block Measurement
-
-Immunity period is measured in blocks. The glossary gives the default as 4096 blocks, and the subnet
-hyperparameter reference lists `ImmunityPeriod` as the subnet setting for the protection window
+Immunity period and activity cutoff are different block-counted windows. Immunity period is the
+grace window that protects a newly registered neuron from deregistration for a number of blocks,
+while activity cutoff is the early-epoch block window within which a validator must submit weights
+to count in the current Yuma Consensus pass
 ([Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period),
-[Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters#immunityperiod)).
-
-Readers should treat the block count as timing context. A block-based window advances with chain
-progression, so wall-clock interpretation depends on the surrounding network and block context.
-
-## Deregistration Boundary
-
-Immunity period is closely tied to ordinary entrant deregistration. Miner documentation explains
-that, when a subnet is full and a new subnet entry arrives, the lowest-emission eligible entrant can
-be replaced; an entrant still inside the immunity period is protected from that ordinary removal
-path ([Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration)).
-
-## What It Does Not Prove
-
-Immunity period does not prove quality, emission rank, or long-term subnet participation. It is a
-temporary block-count boundary. Performance, weights, and emissions are still interpreted through
-the subnet's evaluation and reward mechanisms after subnet entry
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
-[Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period)).
-
-That boundary keeps the term from being overread. An entrant can be protected from ordinary
-low-performance removal while still needing to earn its later standing under the subnet's normal
-rules.
-
-## Evidence Boundary
-
-The immunity-period references support claims about temporary post-entry protection. They do not by
-themselves prove an entrant's current status, diagnose why an entrant was removed, or state the
-active window for every subnet without the selected subnet context.
-
-For readers, the safe use of immunity period is as a reference label for a block-measured grace
-window after subnet entry
-([Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period),
-[Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters#immunityperiod)).
-
-## Registration Timing Boundary
-
-The immunity period should be read as a timing context after subnet registration, not as permanent
-protection. Registration documentation explains how a participant obtains a UID slot, while subnet
-hyperparameters describe activity and timing controls that shape subnet participation
-([Mining: Miner registration](https://docs.learnbittensor.org/miners#miner-registration),
 [Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)).
 
-For readers, immunity-period claims should keep the relevant subnet and block context attached. The
-concept describes an early participation window, not a guarantee that the participant remains active
-or protected indefinitely.
+- **Immunity period** — blocks a new neuron is shielded from deregistration.
+- **Activity cutoff** — blocks within the epoch for a weight submission to count.
 
-## Development Stage Context
+## Distinction from Deregistration
 
-The
-[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction#subnet-development)
-describes subnet development as moving from localnet to testnet and then mainnet. For Immunity
-Period, this sequence gives readers a boundary for interpreting registration examples,
-deregistration timing, and subnet lifecycle notes.
+Immunity period is the block-measured protection window after registration. Deregistration removes
+an eligible participant when subnet capacity and replacement rules require it
+([Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period),
+[Glossary: Deregistration](https://docs.learnbittensor.org/resources/glossary#deregistration)).
 
-Localnet examples are isolated and reflect local chain state, so they are useful for controlled
-experiments rather than evidence of live Bittensor behavior. Testnet examples add shared
-non-production conditions, which can reveal integration behavior without touching mainnet state.
+Protection vocabulary delays ordinary removal for a new entrant; deregistration vocabulary names the
+displacement event once eligibility rules apply after the window ends
+([Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration)).
 
-On mainnet, Immunity Period examples should be read as live production subnet lifecycle behavior on
-the production Bittensor network.
+## Distinction from Subnet Creator
 
-The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
-separates mainnet, testnet, and localnet, so outcomes from one environment should not be treated as
-proof of behavior in another environment.
+Immunity period is an owner-settable hyperparameter that fixes how long a new UID is protected from
+deregistration. The subnet creator is the role that defines a subnet and sets its hyperparameters
+([Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period),
+[Glossary: Subnet Creator](https://docs.learnbittensor.org/resources/glossary#subnet-creator)).
+
+Protection length is therefore a per-subnet setting at the creator's discretion rather than a fixed
+network constant
+([Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)).
+
+## Distinction from Active UID
+
+Immunity period is the block window that exempts a newly registered UID from deregistration. Active
+UID names whether a slot currently satisfies activity conditions on the metagraph
+([Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period),
+[Glossary: Active UID](https://docs.learnbittensor.org/resources/glossary#active-uid)).
+
+The immunity window is block-counted and expires; active-UID status can change with participation
+and scores without sharing that fixed grace duration.
+
+## Distinction from Register
+
+Register is the subnet-entry action that grants the UID slot where immunity timing begins. Immunity
+period names how long ordinary deregistration protection lasts after that entry
+([Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
+[Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period)).
+
+Entry vocabulary names admission; immunity vocabulary names the post-entry protection window on the
+same netuid.
+
+## Distinction from Pruning Score
+
+Pruning score ranks which UID is removed first when a full subnet accepts a new registration.
+Immunity period temporarily exempts a newly registered UID from that removal ranking
+([Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period),
+[Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration)).
+
+During immunity, a low pruning score does not trigger displacement. After the configured block
+window ends, ordinary ranking rules resume
+([Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters#immunityperiod)).
+
+## Distinction from Commit Reveal
+
+Commit reveal guidance recommends keeping immunity period longer than the concealed-weight window
+measured in blocks. Immunity period protects newly registered miners during that hidden-weight
+interval on the same subnet
+([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
+[Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period)).
+
+Weight-disclosure timing and post-entry removal protection are separate hyperparameter comparisons.
+Both should be cited with the netuid whose settings are being read
+([Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)).
+
+## Distinction from UID Slot
+
+A UID slot is the subnet position registration grants. Immunity period is the grace window that
+begins after that slot is occupied
+([Glossary: UID Slot](https://docs.learnbittensor.org/resources/glossary#uid-slot),
+[Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period)).
+
+Slot vocabulary names the position; immunity vocabulary names how long ordinary deregistration
+protection lasts once the entrant holds that position on the selected netuid.
+
+## Distinction from Subnet Deregistration
+
+Subnet deregistration is the removal mechanism, while an immunity period is the protection that
+delays it. The documentation describes an immunity window that keeps a newly created subnet out of
+the removal comparison while it establishes price history
+([Subnet Deregistration](https://docs.learnbittensor.org/subnets/subnet-deregistration),
+[Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period)).
+
+- **Subnet deregistration** — the rule that frees a slot when the cap is full.
+- **Immunity period** — the window that keeps a new subnet out of the removal comparison.
+
+## Distinction from Last Update
+
+Immunity period names post-registration protection from displacement. Last update measures whether a
+neuron has updated recently enough to count as active
+([Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period),
+[Glossary: Last Update](https://docs.learnbittensor.org/resources/glossary#last-update)).
+
+- **Immunity period** — block-counted grace window after registration.
+- **Last update** — recency signal for ongoing activity requirements.
+
+Entry-timing vocabulary and activity-recency vocabulary answer different participation questions
+([Understanding Neurons](https://docs.learnbittensor.org/learn/neurons)).
+
+## Distinction from Yuma Consensus
+
+Immunity period names the post-registration block window that protects a new UID from displacement.
+That lifecycle-protection vocabulary is separate from the tempo pass that converts validator weight
+submissions into emission shares
+([Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period),
+[Mining: Immunity period](https://docs.learnbittensor.org/miners#immunity-period)).
+
+Yuma Consensus still aggregates submitted weights and credits miner incentives and validator
+dividends when the epoch closes on the netuid
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Pruning and deregistration can displace miners after immunity ends. Those roster events are not the
+same vocabulary as the recurring settlement pass that reads evaluation signals
+([Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration)).
+
+- **Immunity period** — post-registration protection from pruning or displacement.
+- **Yuma Consensus** — on-chain mechanism that uses validator weights to determine emission shares
+  ([Yuma Consensus: Validator emissions](https://docs.learnbittensor.org/learn/yuma-consensus#validator-emissions)).
+
+## Distinction from Miner Registration
+
+Immunity period names post-registration protection from displacement. Miner registration names the
+initial entry step into a subnet UID slot
+([Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period),
+[Mining: Miner registration](https://docs.learnbittensor.org/miners#miner-registration)).
+
+- **Immunity period** — grace window after a UID is obtained.
+- **Miner registration** — entry step that obtains the UID slot.
+
+Protection-window vocabulary and entry-action vocabulary sit at different lifecycle stages
+([Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register)).
 
 ## Reader Boundary
 
@@ -127,40 +192,18 @@ remains active. It names a block-counted grace window after subnet registration
 ([Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period),
 [Mining: Immunity period](https://docs.learnbittensor.org/miners#immunity-period)).
 
-## Immunity Delays Miner Deregistration
+## Distinction from Validator Deregistration
 
-Miner deregistration documentation explains that a participant can be removed when a subnet is full
-and a new registration displaces the lowest-scoring incumbent, but immunity period can delay that
-displacement for a newly registered UID
-([Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration),
-[Mining: Immunity period](https://docs.learnbittensor.org/miners#immunity-period)).
-
-For readers, immunity period is a timing shield on the registration block axis, not a performance
-waiver. Once the configured block window ends, normal deregistration rules can apply again.
-
-## Each Subnet Sets Its Own Immunity Length
-
-The
-[Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters#immunityperiod)
-entry lists immunity period as a subnet-configurable value measured in blocks after registration.
-That makes the window subnet-specific rather than a single network-wide constant.
-
-A precise immunity-period claim should name the subnet whose hyperparameters are being cited. The
-same term can describe different block counts on different subnets.
-
-## Block Window Scope
-
-Immunity period should be read as a block-counted grace window measured from the registration block,
-not as an uptime guarantee, a performance window, or a stake-quality threshold. The mining
-documentation and the subnet hyperparameters entry both describe immunity period as a number of
-blocks after registration, with the formula comparing the current block against the registration
-block ([Mining: Immunity period](https://docs.learnbittensor.org/miners#immunity-period),
+Immunity period and validator deregistration are opposite ends of a neuron's lifecycle. The immunity
+period is the grace window after registration during which a UID cannot be pruned for a low score,
+while validator deregistration is the removal that can occur once that protection lapses and the
+neuron ranks below the deregistration threshold
+([Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period),
+[Validating: Validator deregistration](https://docs.learnbittensor.org/validators#validator-deregistration),
 [Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters#immunityperiod)).
 
-For readers, the relevant boundary is the unit and the starting point. The window is measured in
-blocks, not in time, and it begins at the registration block of a UID rather than at any quality,
-stake, or activity event. A precise claim should keep the block-counted grace window separate from
-the surrounding performance, deregistration, and subnet configuration vocabulary.
+- **Immunity period** — the post-registration window that blocks pruning.
+- **Validator deregistration** — the removal that can follow once immunity lapses.
 
 ## Further Reading
 

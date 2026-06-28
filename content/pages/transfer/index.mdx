@@ -18,159 +18,96 @@ infoboxRows:
 
 # Transfer
 
-A transfer is Bittensor terminology for sending TAO from one wallet address to another. The official
-[Transfer glossary](https://docs.learnbittensor.org/resources/glossary#transfer) describes it as the
-process of sending TAO tokens between wallet addresses in the Bittensor network.
+A transfer is Bittensor terminology for sending TAO from one wallet address to another
+([Glossary: Transfer](https://docs.learnbittensor.org/resources/glossary#transfer)).
 
-## Address Context
+## What It Represents
 
-Transfers rely on wallet addresses as destinations. The
-[Wallet Address glossary](https://docs.learnbittensor.org/resources/glossary#wallet-address)
-describes a wallet address as a public-key-derived identifier used as a TAO destination.
-
-## Wallet Context
-
-In Taopedia prose, transfer should be read as wallet-movement vocabulary. It is not a staking
-position, subnet role, or live balance claim. It also does not describe the protected key material
-that authorizes account activity.
-
-## Transfer Relocates Existing TAO Balances
-
-A transfer moves TAO that already exists on chain from one wallet address to another. It does not
-create new emission proceeds or change subnet registration state by itself
+A transfer moves existing TAO on chain from one coldkey wallet address to another. It does not
+create new emission proceeds, change subnet registration state, or attach TAO to a validator hotkey
 ([Glossary: Transfer](https://docs.learnbittensor.org/resources/glossary#transfer),
 [Coinbase Implementation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase)).
 
-Readers should keep supply-creation vocabulary separate from wallet-to-wallet movement vocabulary.
+Coldkeys authorize transfers as sensitive financial operations. Destination addresses are
+public-key-derived identifiers; transfer vocabulary names the movement, not the signing key material
+([Glossary: Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey),
+[Glossary: Wallet Address](https://docs.learnbittensor.org/resources/glossary#wallet-address)).
 
-## Destination Address Labels the Receiver
+Transfer examples from one network environment should not be read as representing production wallet
+balances on another
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
 
-The [Glossary: Wallet Address](https://docs.learnbittensor.org/resources/glossary#wallet-address)
-describes the public-key-derived identifier used as a TAO destination. Transfer actions cite that
-address label; they do not by themselves prove possession of the receiving key material
-([Bittensor wallet documentation](https://docs.learnbittensor.org/keys/wallets)).
+## Distinction from Staking
 
-## Transfer Vocabulary Excludes Operation Steps
+A transfer sends free TAO between wallet addresses. Staking attaches TAO to a validator hotkey to
+support it inside a subnet
+([Glossary: Staking](https://docs.learnbittensor.org/resources/glossary#staking),
+[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
 
-This article is a concept boundary. It does not provide transaction steps, CLI commands, or wallet
-operation guidance. Official wallet and fee documentation covers how to submit transfers on chain
-([Bittensor wallet documentation](https://docs.learnbittensor.org/keys/wallets),
-[Transaction Fees in Bittensor](https://docs.learnbittensor.org/learn/fees)).
+- **Transfer** — sending free TAO between wallet addresses.
+- **Staking** — attaching TAO to a validator hotkey inside a subnet.
 
-Readers should keep procedural claims tied to those references rather than to transfer vocabulary
-alone.
+## Distinction from Moving Stake
 
-## State-Changing Transaction Context
+Moving stake relocates an existing stake position from one hotkey to another without first returning
+it to free balance
+([Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
 
-Sending TAO between wallet addresses is a state-changing chain action rather than a passive read.
-The [Transaction Fees](https://docs.learnbittensor.org/learn/fees) documentation separates free
-chain reads from state-changing actions that the runtime must process, which is the context in which
-wallet transfers are submitted on chain.
+- **Transfer** — sending free TAO between coldkey wallet addresses.
+- **Moving stake** — relocating stake between hotkeys without unstaking.
 
-## Moving TAO Between Wallet Addresses
+## Distinction from Coldkey Swap
 
-A transfer sends TAO from one Bittensor wallet address to another. The
-[Glossary: Transfer](https://docs.learnbittensor.org/resources/glossary#transfer) describes that
-movement in simple wallet terms: one address sends TAO, and another address receives it.
+Coldkey swap migrates on-chain identity to a new coldkey while preserving hotkeys and registrations.
+A transfer only relocates free TAO between addresses
+([Coldkey Swap](https://docs.learnbittensor.org/keys/coldkey-swap)).
 
-Readers should read transfer as free TAO movement between addresses. It is not the same action as
-staking TAO to a validator or registering on a subnet.
+- **Transfer** — token movement between addresses.
+- **Coldkey swap** — identity migration to a new coldkey.
 
-References: [Glossary: Transfer](https://docs.learnbittensor.org/resources/glossary#transfer),
-[Glossary: Wallet Address](https://docs.learnbittensor.org/resources/glossary#wallet-address)
+## Distinction from Address Poisoning Scams
 
-## Submitted as an On-Chain Transaction
+Address poisoning plants a lookalike wallet address so a transfer reaches the wrong recipient.
+Transfer names the legitimate send action itself
+([Address Poisoning Scams](https://docs.learnbittensor.org/keys/address-poisoning-scams)).
 
-Sending a transfer is a state-changing action on Subtensor. The
-[Transaction Fees in Bittensor](https://docs.learnbittensor.org/learn/fees) documentation groups
-wallet transfers with other submitted actions that can incur base chain fees when processed by the
-runtime.
+- **Transfer** — sending TAO to a chosen wallet address.
+- **Address poisoning scam** — deception that corrupts which address is chosen.
 
-That means a transfer has both a destination and a submission cost. This article names the movement;
-official fee documentation names what executing the transfer can cost on chain.
+## Distinction from SS58 Encoded
 
-References: [Glossary: Transfer](https://docs.learnbittensor.org/resources/glossary#transfer),
-[Transaction Fees in Bittensor](https://docs.learnbittensor.org/learn/fees)
+SS58 encoded names the compact address format for public-key-derived destinations. Transfer names
+the movement action
+([Glossary: SS58 Encoded](https://docs.learnbittensor.org/resources/glossary#ss58-encoded)).
 
-## Signing Authority Boundary
+- **Transfer** — action of sending TAO to a destination address.
+- **SS58 encoded** — address format that identifies that destination.
 
-Transfer names the TAO movement between wallet addresses, while wallet-key documentation names the
-authority that can approve that movement. The
-[Bittensor wallet documentation](https://docs.learnbittensor.org/keys/wallets) separates wallet
-applications, public addresses, and key material, so a destination address should not be read as
-proof that the destination can authorize the sender's transfer.
+## Distinction from Coinbase
 
-For readers, that keeps the action and the authority separate. A transfer changes where TAO is sent;
-the controlling wallet key is what authorizes the send from the source wallet.
+Coinbase is the per-block emission mechanism that produces and routes new TAO. A transfer relocates
+TAO that already exists
+([Glossary: Coinbase](https://docs.learnbittensor.org/resources/glossary#coinbase)).
 
-## Separate from Staking Actions
+- **Transfer** — wallet-to-wallet send of existing TAO.
+- **Coinbase** — per-block emission mechanism that produces new TAO.
 
-Staking and nomination place TAO behind validator support inside a subnet. Transfer only moves TAO
-between wallet addresses and does not by itself create that delegation relationship. The
-[Glossary: Staking](https://docs.learnbittensor.org/resources/glossary#staking) describes staking as
-attaching TAO to a validator hotkey, which is a different action from a wallet-to-wallet send.
+## Distinction from Crowdloans
 
-Readers comparing wallet and staking articles should keep those verbs separate. Transfer answers
-where free TAO moves; staking answers how TAO can support a validator after a separate staking step.
+A crowdloan is a pooled-funding campaign. A transfer is one allowed finalization action that moves
+balances between accounts ([Crowdloans](https://docs.learnbittensor.org/subnets/crowdloans)).
 
-Wallet examples that only show a send between two addresses should be read as transfer examples, not
-as evidence that staking or delegation already changed on the same step.
+- **Crowdloan** — pooled-funding campaign with a finalization action.
+- **Transfer** — balance movement used as a finalization action.
 
-References: [Glossary: Transfer](https://docs.learnbittensor.org/resources/glossary#transfer),
-[Glossary: Staking](https://docs.learnbittensor.org/resources/glossary#staking)
+## Distinction from Yuma Consensus
 
-## Relationship to SS58 Encoded
+Transfer names ledger balance movement on chain. Yuma Consensus converts submitted validator weights
+into emission shares after evaluation completes
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-Transfer and SS58 encoded are related but different parts of Bittensor wallet vocabulary. The
-[Glossary: Transfer](https://docs.learnbittensor.org/resources/glossary#transfer) describes transfer
-as sending TAO tokens between wallet addresses, and the
-[Glossary: SS58 Encoded](https://docs.learnbittensor.org/resources/glossary#ss58-encoded) describes
-SS58 encoded as the compact address format for those public-key-derived wallet addresses.
-
-For readers, transfer names the movement action that sends TAO to a destination, while SS58 encoded
-names the address format used to identify that destination. A transfer targets an SS58 encoded
-address, but the two terms should not be read as interchangeable wallet concepts.
-
-References: [Glossary: Transfer](https://docs.learnbittensor.org/resources/glossary#transfer),
-[Glossary: SS58 Encoded](https://docs.learnbittensor.org/resources/glossary#ss58-encoded)
-
-## Relationship to Coldkey Swap
-
-Transfer and coldkey swap are related but different on-chain actions in Bittensor wallet vocabulary.
-A transfer sends TAO tokens from one wallet address to another — it is a token movement between
-addresses — while a coldkey swap migrates an entire on-chain coldkey identity to a new coldkey,
-reassigning all associated hotkeys and preserving subnet registrations without resetting them. The
-[Glossary: Transfer](https://docs.learnbittensor.org/resources/glossary#transfer) describes the TAO
-movement action, and the [Coldkey Swap](https://docs.learnbittensor.org/keys/coldkey-swap)
-documentation describes moving on-chain identity to a new coldkey while preserving hotkey
-associations and registrations.
-
-A transfer changes which wallet address holds TAO tokens; a coldkey swap changes which coldkey
-controls a set of hotkeys and their subnet registrations. One is a token movement action; the other
-is an identity migration. The two are separate on-chain actions, and either could be relevant after
-a security event: a user might transfer TAO to a new address, or coldkey swap to a new coldkey, or
-both — but the terms name different operations rather than steps in the same process.
-
-References: [Glossary: Transfer](https://docs.learnbittensor.org/resources/glossary#transfer),
-[Coldkey Swap](https://docs.learnbittensor.org/keys/coldkey-swap)
-
-## Relationship to Coinbase
-
-A transfer and coinbase are related but different parts of how TAO moves in Bittensor. A transfer is
-the user-initiated action of sending existing TAO from one wallet address to another. Coinbase is
-the per-block protocol mechanism that drives TAO emission, injects TAO into emitting subnets' pool
-reserves, accumulates pending emissions, and checks epoch boundaries to trigger Yuma Consensus
-rounds. The [Glossary: Transfer](https://docs.learnbittensor.org/resources/glossary#transfer)
-describes the wallet-to-wallet send, and the
-[Coinbase Implementation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase)
-documentation describes the per-block emission operation.
-
-The two move TAO in fundamentally different ways. A transfer relocates TAO that already exists
-between two addresses and changes no token supply; it is something a user chooses to do. Coinbase is
-a protocol-level process the runtime executes every block to generate and distribute new emission
-proceeds — it is not a user action and not a wallet-to-wallet send. A transfer answers how a holder
-moves their own TAO; coinbase answers how the network produces and routes the new TAO that emissions
-create each epoch.
+- **Transfer** — moving TAO between accounts.
+- **Yuma Consensus** — on-chain settlement from validator weights to emission shares.
 
 ## Reader Boundary
 
@@ -178,56 +115,22 @@ Transfer should not be read as staking, subnet registration, or coinbase emissio
 wallet-to-wallet movement of existing TAO between addresses
 ([Glossary: Transfer](https://docs.learnbittensor.org/resources/glossary#transfer)).
 
-## Coldkey Authority Signs Transfers
+## Distinction from Unstaking
 
-[Bittensor wallet documentation](https://docs.learnbittensor.org/keys/wallets) describes coldkeys as
-the keys that control TAO balances and authorize sensitive financial operations. Transfer vocabulary
-therefore belongs to coldkey-signed balance movement rather than to hotkey operational actions.
+Transfer and unstaking both change where TAO sits, but at different layers. A transfer moves free
+TAO from one coldkey address to another without touching stake, while unstaking removes stake from a
+hotkey — converting staked alpha back to TAO — and returns it to the owner's free balance rather
+than sending it to another account
+([Glossary: Transfer](https://docs.learnbittensor.org/resources/glossary#transfer),
+[Glossary: Unstaking](https://docs.learnbittensor.org/resources/glossary#unstaking),
+[Staking and Delegation](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
 
-Readers should not cite a destination address alone as proof that a transfer occurred; submission
-still requires the controlling key material for the sending wallet.
-
-## Transfers Differ From Staking Moves
-
-The [Glossary: Transfer](https://docs.learnbittensor.org/resources/glossary#transfer) describes
-sending TAO between wallet addresses, while staking vocabulary describes committing TAO to support a
-validator inside a subnet market
-([Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
-
-A transfer relocates free balance between addresses. Staking changes delegation state on a selected
-netuid without using transfer as the same operation label.
-
-## Development Stage Context
-
-The
-[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction#subnet-development)
-describes subnet development as moving from localnet to testnet and then mainnet. For transfer, that
-sequence changes how readers should interpret evidence about TAO movement between addresses.
-
-In localnet, transfers can be tested in an isolated environment. Localnet transfer outcomes reflect
-local chain state and do not represent real TAO value or production wallet balances.
-
-On testnet, transfers operate in a shared, non-production network with testnet TAO that is separate
-from mainnet balances.
-
-On mainnet, a transfer is a live Subtensor operation that moves real TAO between coldkey addresses.
-The [Glossary: Transfer](https://docs.learnbittensor.org/resources/glossary#transfer) describes the
-TAO transfer operation that applies on the production network.
-
-The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
-separates mainnet, testnet, and localnet. A transfer example from one environment should not be read
-as representing wallet balances or TAO amounts in another environment.
+- **Transfer** — moves free TAO between coldkey addresses.
+- **Unstaking** — withdraws stake back into the owner's free balance.
 
 ## Further Reading
 
 - [Glossary: Transfer](https://docs.learnbittensor.org/resources/glossary#transfer)
-- [Glossary: Wallet Address](https://docs.learnbittensor.org/resources/glossary#wallet-address)
-- [Glossary: SS58 Encoded](https://docs.learnbittensor.org/resources/glossary#ss58-encoded)
-- [Glossary: Staking](https://docs.learnbittensor.org/resources/glossary#staking)
-- [Glossary: Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey)
 - [Bittensor wallet documentation](https://docs.learnbittensor.org/keys/wallets)
 - [Transaction Fees in Bittensor](https://docs.learnbittensor.org/learn/fees)
-- [Coldkey Swap](https://docs.learnbittensor.org/keys/coldkey-swap)
-- [Coinbase Implementation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase)
-- [Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)
-- [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)
+- [Address Poisoning Scams](https://docs.learnbittensor.org/keys/address-poisoning-scams)

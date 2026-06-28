@@ -8,165 +8,78 @@ tags: ["Security"]
 ---
 
 Proxy wallets are a Bittensor security pattern where one account is allowed to act on behalf of
-another account. The official [Proxies overview](https://docs.learnbittensor.org/keys/proxies)
-describes the protected account as the safe wallet or real account, and the acting account as the
-proxy wallet.
+another account. The [Proxies overview](https://docs.learnbittensor.org/keys/proxies) describes the
+protected account as the safe wallet or real account, and the acting account as the proxy wallet.
+
+## What It Represents
 
 The goal is controlled delegation. A user can keep the more sensitive wallet in a higher-security
-environment while allowing a separate proxy account to perform selected operations.
+environment while allowing a separate proxy account to perform selected operations under a scoped
+proxy type such as `NonTransfer`, `Staking`, or `Governance`
+([Proxies overview](https://docs.learnbittensor.org/keys/proxies)).
 
-For readers, proxy wallets answer the question of how to delegate authority without exposing the
-protected account. The delegation is scoped and revocable, which keeps the security benefit separate
-from full key transfer or key sharing
-([Proxies overview](https://docs.learnbittensor.org/keys/proxies),
-[Wallets, Coldkeys and Hotkeys](https://docs.learnbittensor.org/keys/wallets)).
+Optional delay and announcement behavior can give the safe wallet holder time to reject a pending
+proxy action before it executes. Delay protection requires active monitoring; it does not notify the
+holder automatically
+([Working with Proxies](https://docs.learnbittensor.org/keys/proxies/working-with-proxies)).
 
-## Why Proxies Matter
+[Managing Your Stakes](https://docs.learnbittensor.org/staking-and-delegation/managing-stake-sdk)
+describes proxy-based staking as the recommended approach for mainnet, in contrast to signing
+staking actions directly from a coldkey.
 
-The official [wallets guide](https://docs.learnbittensor.org/keys/wallets) explains that Bittensor
-wallets use coldkey and hotkey roles for different kinds of authority. Proxy wallets add another
-layer: a safe wallet can delegate limited action authority to a proxy account rather than being used
-directly for every supported operation.
+Proxy examples depend on which network you connect to. Delegation state from one environment should
+not be read as production behavior on another
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
 
-The security value comes from limits. The
-[Proxies overview](https://docs.learnbittensor.org/keys/proxies) describes proxy types that restrict
-which categories of calls a proxy can make. It also describes optional delay and announcement
-behavior, which can give the safe wallet holder time to reject a pending proxy action.
+## Distinction from Coldkey
 
-For readers, proxy wallets reduce key exposure rather than eliminate all risk. The security gain
-depends on how narrowly the proxy's authority is scoped and whether the safe wallet holder monitors
-proxy actions. A broad proxy type can still introduce risk if the proxy key is misused, so the proxy
-type selection and key handling practices for the proxy account both contribute to the overall
-security model ([Proxies overview](https://docs.learnbittensor.org/keys/proxies),
-[Coldkey and hotkey workstation security](https://docs.learnbittensor.org/keys/coldkey-hotkey-security)).
-
-## Safe Wallet and Proxy Wallet
-
-The safe wallet is the account being protected. The
-[Working with proxies](https://docs.learnbittensor.org/keys/proxies/working-with-proxies) guide
-emphasizes that the safe wallet and proxy wallet are separate accounts and that both require careful
-key handling.
-
-The proxy wallet is the account granted delegated authority. A proxy relationship is most useful
-when its scope matches the intended operational task. A broad proxy can still create risk, so the
-official docs recommend using the narrowest proxy type that fits.
-
-For readers, the safe wallet and proxy wallet are not interchangeable. The safe wallet remains the
-ownership anchor — it controls assets and can revoke proxy authority. The proxy wallet holds
-delegated operating access that is constrained by the proxy type and can be removed by the safe
-wallet at any time
-([Working with proxies](https://docs.learnbittensor.org/keys/proxies/working-with-proxies),
+A coldkey controls TAO balances and owns hotkeys. A proxy wallet is the delegated-authority pattern
+that lets a separate account perform limited operations without exposing the coldkey directly
+([Glossary: Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey),
 [Proxies overview](https://docs.learnbittensor.org/keys/proxies)).
 
-## Security Boundaries
+- **Coldkey** — the custody anchor that controls balances and owns hotkeys.
+- **Proxy wallet** — scoped delegation that limits how often the coldkey must sign directly.
 
-Proxy wallets do not replace normal key security. The
-[coldkey and hotkey workstation security](https://docs.learnbittensor.org/keys/coldkey-hotkey-security)
-guide treats coldkey material as highly sensitive, and the proxy documentation warns that proxy
-benefits depend on using constraints correctly.
+## Distinction from Coldkey Swap
 
-Pure proxies are related but different. The
-[pure proxies guide](https://docs.learnbittensor.org/keys/proxies/pure-proxies) describes them as
-keyless accounts controlled through a delegator, mainly useful for account indirection patterns such
-as multisignature setups. For ordinary wallet delegation, regular proxy wallets are the simpler
-concept.
+A proxy wallet grants scoped authority without changing which coldkey controls the wallet. Coldkey
+swap migrates on-chain identity to a new coldkey address
+([Coldkey Swap](https://docs.learnbittensor.org/keys/coldkey-swap),
+[Proxies overview](https://docs.learnbittensor.org/keys/proxies)).
 
-For readers, security boundaries should be read as complementary layers. Proxy wallets reduce direct
-coldkey exposure; coldkey and hotkey security practices protect the underlying keys; and proxy type
-selection limits blast radius if a proxy key is compromised. No single layer covers all risk by
-itself ([Proxies overview](https://docs.learnbittensor.org/keys/proxies),
-[Coldkey and hotkey workstation security](https://docs.learnbittensor.org/keys/coldkey-hotkey-security)).
+- **Proxy wallet** — delegated permission without changing coldkey ownership.
+- **Coldkey swap** — permanent migration of the controlling coldkey and its hotkey state.
 
-## Multisig Boundary
+## Distinction from Multisig
 
-Proxy wallets and multisig wallets both reduce direct coldkey exposure, but they do it through
-different control models. The proxy documentation describes a separate proxy account acting for a
-safe wallet under a scoped proxy type, while the official multisig guide describes a wallet whose
-actions require approvals from multiple signers.
+A proxy account acts for a safe wallet under a scoped proxy type. A multisig wallet requires
+approvals from multiple signers before action
+([Proxies overview](https://docs.learnbittensor.org/keys/proxies),
+[Secure your Coldkey with a Multisig Wallet](https://docs.learnbittensor.org/keys/multisig)).
 
-For readers, proxy wallets are delegated-operation tools, while multisig wallets are shared-approval
-custody tools. A proxy can make selected calls for a protected account; a multisig setup changes how
-the protected account's authority is approved before action.
+- **Proxy wallet** — scoped delegation where one account acts for another under a proxy type.
+- **Multisig** — shared-approval custody where multiple signers must approve before action.
 
-References: [Proxies overview](https://docs.learnbittensor.org/keys/proxies),
-[Secure your Coldkey with a Multisig Wallet](https://docs.learnbittensor.org/keys/multisig)
+## Distinction from Pure Proxies
 
-## Proxy type scopes
+Proxy wallets delegate limited authority for day-to-day operations. Pure proxies are keyless
+stand-ins used mainly in multisig structures to keep an address stable when membership changes
+([Proxies overview](https://docs.learnbittensor.org/keys/proxies),
+[Understanding Pure Proxies](https://docs.learnbittensor.org/keys/proxies/pure-proxies)).
 
-The official [Proxies overview](https://docs.learnbittensor.org/keys/proxies) groups proxy
-permissions into scoped categories rather than granting blanket control of the safe wallet. `Any`
-proxies can perform any call the safe wallet could make, while narrower types such as `NonTransfer`,
-`Staking`, and `Governance` limit which extrinsics the proxy may submit. Choosing the narrowest type
-that still covers the intended workflow reduces blast radius if a proxy key is misused or
-compromised.
+- **Proxy wallets** — delegated authority from a protected account to a less sensitive one.
+- **Pure proxies** — keyless stand-ins that preserve multisig address stability.
 
-The same overview notes that some proxy types support optional delay and announcement behavior. When
-enabled, a proxy can signal an upcoming action before it executes, giving the safe wallet holder a
-window to reject the pending call. That pattern is useful for high-value accounts where operational
-convenience must not remove human review entirely.
+## Distinction from Staking Proxy Attacks
 
-Reference: [Proxies overview](https://docs.learnbittensor.org/keys/proxies)
+Staking proxy attacks name the risk when delegated staking authority is misused. Proxy wallets name
+the scoped-delegation pattern that can reduce coldkey exposure when configured narrowly
+([Avoid Staking Proxy Attacks](https://docs.learnbittensor.org/learn/avoid-staking-proxy-attacks),
+[Proxies overview](https://docs.learnbittensor.org/keys/proxies)).
 
-## Relationship to Coldkey Swap
-
-Proxy wallets and coldkey swap are related but different parts of Bittensor wallet security
-vocabulary. A proxy wallet grants a separate account limited, scoped authority to act on behalf of a
-protected safe wallet, without giving that proxy account full ownership or changing which coldkey
-controls the safe wallet. Coldkey swap is the on-chain identity migration that replaces a coldkey's
-controlling address, moving all associated hotkeys and their registrations to a new coldkey without
-resetting them. The [Proxies overview](https://docs.learnbittensor.org/keys/proxies) describes the
-proxy-wallet delegation model, and the
-[Coldkey Swap](https://docs.learnbittensor.org/keys/coldkey-swap) documentation describes how
-ownership can be migrated to a new coldkey while preserving existing hotkey state.
-
-A proxy wallet does not change which coldkey owns the safe wallet — it only grants another account
-temporary, scoped permission to submit specific categories of calls on the safe wallet's behalf.
-Coldkey swap does change the controlling coldkey permanently, replacing the original SS58 address
-with a new one that inherits the same hotkeys and their registrations. Use a proxy wallet to protect
-your coldkey by operating through a less exposed account; use coldkey swap when you need to change
-the controlling coldkey itself — for example, after a security incident or to migrate to a more
-secure key environment.
-
-References: [Proxies overview](https://docs.learnbittensor.org/keys/proxies),
-[Coldkey Swap](https://docs.learnbittensor.org/keys/coldkey-swap)
-
-## Relationship to Coldkeys
-
-Proxy wallets and coldkeys are related but different parts of Bittensor wallet-security vocabulary.
-A coldkey is the security-sensitive key that controls TAO balances and owns hotkeys, while a proxy
-wallet is the delegated-authority pattern that allows a separate account to perform limited
-operations on behalf of a protected coldkey without exposing the coldkey itself to
-internet-connected environments. The
-[Wallets, Coldkeys and Hotkeys](https://docs.learnbittensor.org/keys/wallets) documentation
-describes coldkeys as the custody anchor that should be kept offline when possible, and the
-[Proxies overview](https://docs.learnbittensor.org/keys/proxies) describes proxy wallets as the
-security pattern for scoped delegation where the safe wallet (coldkey) remains protected while a
-proxy account handles routine operations.
-
-For readers, the coldkey names the high-security key being protected, while proxy wallets name the
-delegation mechanism that reduces how often that coldkey must be exposed for operational tasks.
-
-References: [Wallets, Coldkeys and Hotkeys](https://docs.learnbittensor.org/keys/wallets),
-[Proxies overview](https://docs.learnbittensor.org/keys/proxies)
-
-## Relationship to Staking Proxy Attacks
-
-Proxy wallets and staking proxy attacks are related but different parts of Bittensor wallet-security
-vocabulary. Proxy wallets are the normal delegation pattern where one account acts for a protected
-wallet with limited authority, while staking proxy attacks describe the specific risk scenario where
-a compromised staking proxy misuses its delegated authority to perform unfavorable staking
-operations even though it lacks full transfer authority. The
-[Proxies overview](https://docs.learnbittensor.org/keys/proxies) describes proxy wallets as the
-scoped-delegation security pattern, and
-[Avoid Staking Proxy Attacks](https://docs.learnbittensor.org/learn/avoid-staking-proxy-attacks)
-explains the residual risk when staking-proxy authority is compromised.
-
-For readers, proxy wallets name the security architecture itself, while staking proxy attacks name
-the specific threat model where delegated staking authority becomes a value-positioning risk if the
-proxy account is exposed or misused.
-
-References: [Proxies overview](https://docs.learnbittensor.org/keys/proxies),
-[Avoid Staking Proxy Attacks](https://docs.learnbittensor.org/learn/avoid-staking-proxy-attacks)
+- **Staking proxy attacks** — misuse of delegated staking authority on a compromised proxy key.
+- **Proxy wallet** — scoped delegation that can limit how often the coldkey signs staking actions.
 
 ## Reader Boundary
 
@@ -174,59 +87,9 @@ Proxy wallet should not be read as coldkey replacement, multisig threshold contr
 wallet authority. It names scoped delegation where a separate account can submit limited call types
 on behalf of a protected coldkey ([Proxies overview](https://docs.learnbittensor.org/keys/proxies)).
 
-## The Safe Wallet Remains the Protected Coldkey
-
-Proxy documentation describes a safe wallet whose coldkey stays protected while a proxy account
-performs delegated actions. Delegation changes who may submit certain calls, not which coldkey owns
-the underlying wallet records ([Proxies overview](https://docs.learnbittensor.org/keys/proxies),
-[Wallets, Coldkeys and Hotkeys](https://docs.learnbittensor.org/keys/wallets)).
-
-For readers, proxy vocabulary is about authority scoping around an existing coldkey. It should not
-be confused with coldkey swap, which migrates controlling coldkey identity on chain.
-
-## Proxy Types Limit Different Call Categories
-
-The proxies overview lists proxy types that scope which categories of extrinsic a delegate may
-submit, including staking-related authority that is narrower than full transfer control
-([Proxies overview](https://docs.learnbittensor.org/keys/proxies),
-[Avoid Staking Proxy Attacks](https://docs.learnbittensor.org/learn/avoid-staking-proxy-attacks)).
-
-A precise claim should name the proxy type being discussed. Staking delegation, transfer authority,
-and other scoped permissions are related wallet-safety topics but not interchangeable labels.
-
-## Development Stage Context
-
-The
-[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction#subnet-development)
-describes subnet development as moving from localnet to testnet and then mainnet. For proxy wallets,
-that sequence changes how readers should interpret evidence about delegated authority and proxy
-account configuration.
-
-In localnet, proxy wallet mechanics can be tested in an isolated environment. Localnet proxy
-delegation and permission outcomes reflect local chain configuration and do not represent production
-wallet security state.
-
-On testnet, proxy wallet behavior can be observed in a shared, non-production network. Testnet proxy
-account interactions are separate from mainnet wallet authority state.
-
-On mainnet, proxy wallets are live Subtensor accounts that use delegated authority to perform
-on-chain actions on behalf of a controlling coldkey. The
-[Proxies overview](https://docs.learnbittensor.org/keys/proxies) documentation describes the proxy
-wallet mechanics that apply on the production network.
-
-The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
-separates mainnet, testnet, and localnet. A proxy wallet example from one environment should not be
-read as representing delegation authority or proxy configuration in another environment.
-
 ## Further Reading
 
 - [Proxies overview](https://docs.learnbittensor.org/keys/proxies)
-- [Working with proxies](https://docs.learnbittensor.org/keys/proxies/working-with-proxies)
-- [Wallets, coldkeys, and hotkeys](https://docs.learnbittensor.org/keys/wallets)
+- [Working with Proxies](https://docs.learnbittensor.org/keys/proxies/working-with-proxies)
 - [Coldkey and hotkey workstation security](https://docs.learnbittensor.org/keys/coldkey-hotkey-security)
-- [Avoid Staking Proxy Attacks](https://docs.learnbittensor.org/learn/avoid-staking-proxy-attacks)
-- [Coldkey Swap](https://docs.learnbittensor.org/keys/coldkey-swap)
-- [Secure your Coldkey with a Multisig Wallet](https://docs.learnbittensor.org/keys/multisig)
-- [Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)
 - [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)
-- [Pure proxies](https://docs.learnbittensor.org/keys/proxies/pure-proxies)

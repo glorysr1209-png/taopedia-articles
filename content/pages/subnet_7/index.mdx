@@ -124,32 +124,19 @@ enforced by stake at risk plus independent observation, not by a central operato
 References: [Allways repository](https://github.com/entrius/allways),
 [Subnet 7 on TaoStats](https://taostats.io/subnets/7)
 
-## Relationship to Yuma Consensus
+## Distinction from Dynamic TAO
 
-Subnet 7 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert the
-binary votes that validators cast on swap fulfillments into the per-block TAO emissions distributed
-across the miner set. The [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
-documentation describes how validator weight submissions are aggregated into consensus weights for
-each miner registered on the subnet.
+Subnet 7 (Allways) is one subnet market inside Bittensor's broader Dynamic TAO context. Dynamic TAO
+names the protocol setting where subnet-level alpha and TAO interact across subnet markets; this
+article covers Allways' trustless swap and collateral verification market rather than the full
+tokenomics model ([Emission](https://docs.learnbittensor.org/learn/emissions),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
 
-In Allways's context, validators do not evaluate model outputs or data quality — they read the state
-of native blockchains and cast binary verified-or-rejected votes on each claimed settlement. Those
-votes translate into miner weights, and Yuma Consensus aggregates the weight submissions from all
-active validators into a single consensus ranking. Miners whose trade fulfillments are consistently
-verified by an independent validator set earn the highest emission share.
-
-## Relationship to Dynamic TAO
-
-Subnet 7 receives its emission allocation through Dynamic TAO, the protocol mechanism that
-distributes TAO emissions across all active subnets based on relative stake weight. The
-[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction) describes how
-Dynamic TAO determines each subnet's share of the total network emission pool, which then flows to
-that subnet's miners and validators according to their consensus weights.
-
-For Allways, the total liquidity-providing and verification rewards available per block depend on
-SN7's stake weight relative to all other subnets. Within that pool,
-[Emission](https://docs.learnbittensor.org/learn/emissions) is distributed to miners in proportion
-to their validated trade volume as determined through Yuma Consensus weight aggregation.
+For Allways, rewards available per block depend on SN7's stake weight relative to other subnets.
+Within that pool, emission flows to miners in proportion to validated trade volume through Yuma
+Consensus weight aggregation
+([Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
 ## Development Stage Context
 
@@ -181,6 +168,37 @@ That distinction matters for Allways because external-chain settlement depends o
 pair, order, time window, and validator observations involved. A local or test example can explain
 the mechanism, while a production example depends on the actual native-chain transfers and
 verification context that produced it.
+
+## Miner and Validator Roles
+
+Subnet 7 operates under the standard Bittensor two-role structure. Miners supply the subnet's
+capability and validators evaluate those contributions and set weights. Reward distribution follows
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus), which converts those weights
+into per-tempo [emissions](https://docs.learnbittensor.org/learn/emissions).
+
+## Distinction from Yuma Consensus
+
+Subnet 7 is a Bittensor subnet at netuid 7. Yuma Consensus is the separate mechanism that converts
+validator weight submissions into emission shares each tempo
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+- **Subnet 7** — subnet market covered in this article on netuid 7.
+- **Yuma Consensus** — mechanism that turns validator weights into emission shares.
+
+## Reader Boundary
+
+Subnet 7 Allways should not be read as generic Bittensor subnet documentation, a custodial bridge or
+wrapped-token service, or trading and investment advice. It names one subnet's trustless native
+cross-chain swap layer — a collateral-and-slashing contract coordinating market-maker miners and
+independent verifier validators, launched with BTC ↔ TAO — on netuid 7
+([Allways repository](https://github.com/entrius/allways),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
+
+Assets settle on their native chains rather than as wrapped tokens, so the article describes the
+protocol's verification and collateral mechanism, not a guarantee of swap availability, price, or
+liquidity for any pair ([Allways site — all-ways.io](https://all-ways.io/)).
 
 ## Further Reading
 

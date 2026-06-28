@@ -37,190 +37,17 @@ migrating to a new coldkey or reorganizing wallet custody. The
 places transferring stake as a participant-facing alternative to unstaking and restaking from the
 new coldkey.
 
-## What Ownership Changes Without Unstaking
-
-Transferring stake reassigns coldkey ownership over a delegated position that remains staked. The
-[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)
-lists transferring stake alongside moving stake and direct unstaking as ways to rearrange an
-existing position, but transferring stake specifically changes which coldkey owns the stake rather
-than withdrawing it to an unstaked balance. The validator hotkey receiving the delegation can stay
-the same while ownership moves.
-
-Readers should not treat transferring stake as an automatic withdrawal. Unstaking returns stake to
-the coldkey as unstaked TAO or converted alpha proceeds; transferring stake moves ownership of the
-still-delegated position to another coldkey. Operational fees, conversion paths, and command details
-belong in official staking documentation rather than in this concept definition.
-
-References:
-[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation),
-[Glossary: Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey)
-
-## Validator Target Unchanged During Transfer
-
-Moving stake changes which hotkey or subnet holds a delegated position; transferring stake changes
-which coldkey owns that position. The staking overview treats both as rearrangement operations, but
-they act at different layers of the wallet model. A transfer can leave the same validator hotkey in
-place while the owning coldkey changes, which is why the two operations answer different participant
-questions.
-
-For readers deciding between operations, moving stake re-points delegation; transferring stake
-reassigns ownership. A participant who wants a different validator target should look to moving
-stake or unstaking rather than assuming a transfer changes the hotkey destination.
-
-References:
-[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation),
-[Glossary: Hotkey](https://docs.learnbittensor.org/resources/glossary#hotkey)
-
-## When Transfer Fits Better Than Coldkey Swap
-
-Transferring stake and coldkey swap both involve coldkey ownership, but at different scopes. The
-staking overview describes transferring stake as changing ownership of one staked position, while
-[Coldkey Swap](https://docs.learnbittensor.org/keys/coldkey-swap) documentation describes moving an
-entire on-chain identity to a new coldkey while preserving associated hotkeys and subnet
-registrations. A targeted stake transfer can reassign one delegated amount without migrating every
-registration tied to the wallet hierarchy.
-
-Readers comparing custody changes should match the operation to the scope of what must move.
-Transfer fits when only one staked position should change owner; coldkey swap fits when the
-participant needs the broader identity migration described in official coldkey swap material.
-Neither operation replaces careful coldkey and hotkey protection during custody changes.
-
-References:
-[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation),
-[Coldkey Swap](https://docs.learnbittensor.org/keys/coldkey-swap)
-
-## Relationship to Staking
-
-Staking adds new TAO to a validator; transferring stake reassigns ownership of stake that is already
-there. The [Glossary: Staking](https://docs.learnbittensor.org/resources/glossary#staking) describes
-staking as attaching TAO to a validator hotkey, while transferring stake changes which coldkey owns
-that attachment.
-
-## Relationship to Unstaking
-
-Unstaking withdraws stake back to the coldkey so it is no longer delegated; transferring stake moves
-the ownership of the staked position to a different coldkey without withdrawing it. A participant
-who wants TAO back must unstake; a participant who wants a different coldkey to own the position can
-transfer.
-
-## Relationship to Moving Stake
-
-Moving stake changes which hotkey the stake sits on; transferring stake changes which coldkey owns
-the stake. The
-[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)
-describes both as stake-rearrangement operations, but they act at different levels of the wallet
-model — one changes the delegation target, the other changes the owner.
-
-## Relationship to Coldkey
-
-The coldkey is the ownership identity that transferring stake changes. The
-[Glossary: Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey) describes a coldkey
-as the security-critical key that controls TAO and stake, and transferring stake reassigns that
-control over a particular staked position to a new coldkey.
-
-## Relationship to Coldkey Swap
-
-Transferring stake and coldkey swap both involve changing coldkey ownership of something on-chain,
-but they operate at different scopes. Transferring stake changes which coldkey owns a specific
-staked position — it reassigns ownership of one staked amount already placed with a validator while
-leaving other on-chain positions unchanged. Coldkey swap is a mechanism that moves an entire
-on-chain identity to a new coldkey, including all associated hotkeys and their subnet registrations,
-without resetting those registrations. The
-[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)
-describes transferring stake as a targeted ownership change for one staked position, and the
-[Coldkey Swap](https://docs.learnbittensor.org/keys/coldkey-swap) documentation describes coldkey
-swap as moving on-chain identity to a new coldkey while preserving hotkey registrations.
-
-A participant who wants a new coldkey to own one stake position while keeping everything else
-unchanged can use transferring stake. A participant who wants to move their entire on-chain identity
-— including all hotkeys, subnet registrations, and associated staking contexts — to a new coldkey
-would use coldkey swap instead. Transferring stake targets a single position; coldkey swap
-comprehensively reassigns the full on-chain identity that all those positions exist under.
-
-References:
-[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation),
-[Coldkey Swap](https://docs.learnbittensor.org/keys/coldkey-swap)
-
-## Relationship to Autostaking
-
-Transferring stake and autostaking are related but distinct parts of Bittensor staking vocabulary.
-Transferring stake is the operation that changes which coldkey owns a particular staked position
-while keeping that stake on the same validator and subnet, while autostaking is a mechanism that
-automatically routes a miner's emission proceeds into a staking position on a chosen validator. The
-[Staking and delegation overview: Transferring stake](https://docs.learnbittensor.org/staking-and-delegation/delegation#transferring-stake)
-describes transferring stake as a targeted ownership reassignment, and the
-[Auto Staking for Miners](https://docs.learnbittensor.org/miners/autostaking) documentation
-describes autostaking as automatically staking a miner's emissions to a chosen validator.
-
-For readers, transferring stake is a participant-side action that reassigns ownership of an existing
-staked position to a different coldkey, while autostaking is a continuous-routing mechanism that
-grows a validator's stake from incoming emissions. The two are not interchangeable: transferring
-stake moves ownership of one staked position between coldkeys, autostaking automatically sends
-emission proceeds to a chosen validator. A miner who has accumulated a staked position through
-autostaking could later use transferring stake to move that position's ownership to a different
-coldkey, but the two operations act on different sides of the staking flow.
-
-References:
-[Staking and delegation overview: Transferring stake](https://docs.learnbittensor.org/staking-and-delegation/delegation#transferring-stake),
-[Auto Staking for Miners](https://docs.learnbittensor.org/miners/autostaking)
-
-## Relationship to Conviction and Locked Stake
-
-Transferring stake and conviction both act on an existing staked position, but they describe
-different things. Transferring stake is the operation of changing which coldkey owns a staked
-position, as the
-[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)
-describes. Conviction and locked stake, by the
-[Conviction and locked stake](https://docs.learnbittensor.org/staking-and-delegation/conviction-staking)
-documentation, describe locking subnet alpha so that it builds a time-based commitment score and the
-staked balance cannot be silently reduced below the locked amount.
-
-For readers, transferring stake answers who owns a staked position, while conviction answers whether
-that position has been locked against reduction to signal commitment. The two are not
-interchangeable: transferring stake reassigns ownership of a position between coldkeys, whereas
-conviction is a lock that constrains how far the staked balance can be reduced. One changes the
-owner of a position; the other constrains reductions of the staked alpha and builds a commitment
-score over time.
-
-References:
-[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation),
-[Conviction and locked stake](https://docs.learnbittensor.org/staking-and-delegation/conviction-staking)
-
-## Reader Boundary
-
-This article defines transferring stake as a concept. It does not describe transfer steps, recommend
-when to transfer, or state current stake amounts, fees, or subnet behavior. Readers should use the
-official staking documentation for operational detail.
-
-## Relationship to Coinbase
-
-Transferring stake and coinbase are related but different parts of Bittensor's stake management and
-emission pipeline. Transferring stake is a user-initiated operation that reassigns ownership of a
-staked position to a different coldkey. The
-[Coinbase Implementation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase)
-documentation describes coinbase as the per-block protocol mechanism that drives TAO emission,
-accumulates pending emissions, and triggers Yuma Consensus rounds at epoch boundaries, while the
-[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)
-describes the stake-management operations.
-
-The two sit on different sides of the system. Transferring stake is a wallet-level action a
-participant chooses to perform on an existing staked position; coinbase is a protocol-level process
-the runtime executes every block to generate and advance emissions, not a user action. Transferring
-stake answers who controls a staked position and how it is reorganized across coldkeys or subnets;
-coinbase answers how the network produces emissions and triggers the epoch calculations that
-distribute them. One is a participant-facing stake-management operation, while the other is the
-recurring emission mechanism that operates regardless of any individual ownership change.
-
 ## Development Stage Context
 
 The
 [Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction#subnet-development)
 describes subnet development as moving from localnet to testnet and then mainnet. For transferring
-stake, that sequence changes how readers should interpret evidence about stake transfer mechanics
-and ownership reassignment outcomes.
+stake on a delegated position in a subnet such as netuid 1, that sequence changes how readers should
+interpret evidence about stake transfer mechanics and ownership reassignment outcomes.
 
 In localnet, stake transfer mechanics can be tested in an isolated environment. Localnet stake
-transfer outcomes reflect local chain configuration and do not represent production staking state.
+transfer outcomes reflect local chain configuration and do not represent production staking state on
+a subnet such as netuid 1.
 
 On testnet, stake transfers can be observed in a shared, non-production network. Testnet stake
 transfer outcomes and coldkey assignment changes are separate from mainnet delegation state.
@@ -234,49 +61,128 @@ The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-netw
 separates mainnet, testnet, and localnet. A stake transfer example from one environment should not
 be read as representing ownership reassignment or staking outcomes in another environment.
 
-## Unstaking Withdraws; Transferring Stake Reassigns
+## Distinction from Toggle Transfer
 
-The
+Transferring stake is the action of moving a staked position between coldkeys, while toggle transfer
+is the per-subnet switch that determines whether that action is permitted at all
+([Glossary: Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey),
+[Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)).
+
+- **Transferring stake** — the operation that moves stake to another coldkey.
+- **Toggle transfer** — the subnet setting that allows or blocks that operation.
+
+## Distinction from Effective Stake
+
+Transferring stake and effective stake separate ownership from validator influence. Transferring
+stake is the operation that changes which coldkey owns a staked position while leaving it on the
+same hotkey, whereas effective stake is the total associated with the validator that position backs,
+so transferring ownership does not move effective stake between validators the way moving stake does
+([Glossary: Effective Stake](https://docs.learnbittensor.org/resources/glossary#effective-stake),
+[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation),
+[Glossary: Stake Weight](https://docs.learnbittensor.org/resources/glossary#stake-weight)).
+
+- **Transferring stake** — changing the coldkey that owns a position, same validator.
+- **Effective stake** — the validator total, unmoved when only ownership transfers.
+
+## Distinction from Unstaking
+
+Transferring stake reassigns coldkey ownership of an existing delegated position. Unstaking
+withdraws stake back to the coldkey, often converting subnet alpha through the pool
+([Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation),
+[Glossary: Staking](https://docs.learnbittensor.org/resources/glossary#staking)).
+
+- **Transferring stake** — change ownership while the position stays delegated.
+- **Unstaking** — exit the delegated position and return stake to the coldkey.
+
+Readers choosing custody change without exit use transfer; readers seeking TAO back use unstaking
+([Glossary: Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey)).
+
+Transferring stake reassigns coldkey ownership over a delegated position that remains staked. The
 [Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)
-lists direct unstaking and transferring stake as different ways to rearrange an existing delegated
-position. [Unstaking](https://docs.learnbittensor.org/resources/glossary#unstaking) withdraws stake
-back to the coldkey, often converting subnet alpha through the pool. Transferring stake instead
-changes which [coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey) owns a position
-that remains delegated.
+lists transferring stake alongside moving stake and direct unstaking as ways to rearrange an
+existing position, but transferring stake specifically changes which coldkey owns the stake rather
+than withdrawing it to an unstaked balance. The validator hotkey receiving the delegation can stay
+the same while ownership moves
+([Glossary: Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey)).
 
-That distinction matters when the goal is custody change rather than exit. A participant who wants
-TAO back in the coldkey unstakes; a participant who wants the same delegated position under a new
-owner transfers instead of withdrawing and restaking separately
-([Glossary: Staking](https://docs.learnbittensor.org/resources/glossary#staking)).
+Readers should not treat transferring stake as an automatic withdrawal.
+[Unstaking](https://docs.learnbittensor.org/resources/glossary#unstaking) returns stake to the
+coldkey as unstaked TAO or converted alpha proceeds; transferring stake moves ownership of the
+still-delegated position to another coldkey. Operational fees, conversion paths, and command details
+belong in staking documentation rather than in this concept definition.
 
-## Moving Stake Changes the Validator Target Instead
+## Distinction from Moving Stake
 
-Moving stake and transferring stake both rearrange an existing position, but they act on different
-wallet layers. Moving stake transfers delegated support between hotkeys and/or subnets in one atomic
-step, while transferring stake changes the owning coldkey without necessarily changing the validator
-hotkey that receives the delegation
-([Staking and delegation overview: Moving stake](https://docs.learnbittensor.org/staking-and-delegation/delegation#moving-stake)).
+Moving stake transfers delegated support between hotkeys and/or subnets in one atomic step.
+Transferring stake changes which coldkey owns a delegated position without necessarily changing the
+validator hotkey that receives the delegation
+([Staking and delegation overview: Moving stake](https://docs.learnbittensor.org/staking-and-delegation/delegation#moving-stake),
+[Staking and delegation overview: Transferring stake](https://docs.learnbittensor.org/staking-and-delegation/delegation#transferring-stake)).
 
-Readers comparing operations should match the change they need. Moving stake re-points delegation;
-transferring stake reassigns ownership of the same delegated position
-([Glossary: Hotkey](https://docs.learnbittensor.org/resources/glossary#hotkey)).
+Moving stake re-points delegation. Transferring stake reassigns ownership of the same delegated
+position.
 
-## The Delegated Position Stays Active After a Transfer
+- **Transferring stake** — changes which coldkey owns a delegated position.
+- **Moving stake** — re-points delegated support between hotkeys or subnets.
 
-Transferring stake reassigns coldkey ownership while the stake itself stays in the delegated
-position described in official staking documentation. The validator relationship and subnet context
-can remain in place even though control moves to a different coldkey.
+## Distinction from Transfer
 
-That is why transfer can be an alternative to unstaking and restaking from a new coldkey when only
-ownership needs to change. Operational steps, fees, and command details belong in official staking
-material rather than in this concept definition
-([Staking and delegation overview: Transferring stake](https://docs.learnbittensor.org/staking-and-delegation/delegation#transferring-stake)).
+Transferring stake and a transfer move different things. Transferring stake reassigns which coldkey
+owns a delegated stake position, while a transfer sends free TAO from one wallet address to another
+([Glossary: Transfer](https://docs.learnbittensor.org/resources/glossary#transfer),
+[Staking and delegation overview: Transferring stake](https://docs.learnbittensor.org/staking-and-delegation/delegation#transferring-stake)).
+
+- **Transferring stake** — reassigns ownership of a delegated stake position.
+- **Transfer** — sends free TAO from one wallet address to another.
+
+## Distinction from Coldkey Swap
+
+Transferring stake changes ownership of one staked position between coldkeys. Coldkey swap migrates
+the wallet's full on-chain identity to a new coldkey while preserving associated hotkeys and subnet
+registrations ([Coldkey Swap](https://docs.learnbittensor.org/keys/coldkey-swap),
+[Staking and delegation overview: Transferring stake](https://docs.learnbittensor.org/staking-and-delegation/delegation#transferring-stake)).
+
+Use transferring stake when only one delegated position should change owner. Use coldkey swap when
+the participant needs the broader identity migration described in coldkey swap documentation.
+
+- **Transferring stake** — reassigns ownership of one staked position between coldkeys.
+- **Coldkey swap** — migrates the full on-chain identity to a new coldkey.
+
+## Distinction from Yuma Consensus
+
+Transferring stake is the operation of changing which coldkey owns a staked position without
+withdrawing delegation first. It names a stake-ownership reassignment, not the on-chain step that
+turns validator weight submissions into emission shares
+([Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation),
+[Glossary: Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey)).
+
+Yuma Consensus is the on-chain process that converts submitted validator weights into emission
+shares after evaluation completes. It settles scoring outcomes on a subnet; it does not by itself
+reassign coldkey ownership over delegated stake
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Readers should keep ownership reassignment separate from the settlement step. Transferring stake
+answers which coldkey owns a delegated position; Yuma Consensus answers how validator weights become
+emission shares in that subnet
+([Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+- **Transferring stake** — reassignment of coldkey ownership over delegated stake.
+- **Yuma Consensus** — on-chain weight aggregation that settles emissions.
+
+## Reader Boundary
+
+This article defines transferring stake as a concept. It does not describe transfer steps, recommend
+when to transfer, or state current stake amounts, fees, or subnet behavior. Readers should use the
+staking documentation for operational detail.
 
 ## Further Reading
 
 - [Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)
 - [Glossary: Staking](https://docs.learnbittensor.org/resources/glossary#staking)
 - [Glossary: Stake](https://docs.learnbittensor.org/resources/glossary#stake)
+- [Glossary: Effective Stake](https://docs.learnbittensor.org/resources/glossary#effective-stake)
 - [Glossary: Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey)
 - [Glossary: Delegate](https://docs.learnbittensor.org/resources/glossary#delegate)
 - [Coinbase Implementation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase)

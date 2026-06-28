@@ -24,9 +24,6 @@ Bittensor emissions describe how newly created TAO and subnet-specific alpha tok
 network's reward system. The term connects token creation, subnet context, and reward allocation
 rather than naming one balance or one role outcome.
 
-References: [Emission](https://docs.learnbittensor.org/learn/emissions),
-[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)
-
 ## Asset Scope
 
 Emissions can involve TAO and subnet alpha tokens. TAO belongs to the network-wide side of Bittensor
@@ -38,10 +35,6 @@ reward amount.
 
 Emissions are also different from plain issuance. Issuance names a circulating supply measure, while
 emissions describe creation and distribution flows.
-
-References: [Emission](https://docs.learnbittensor.org/learn/emissions),
-[Glossary: Alpha Tokens](https://docs.learnbittensor.org/resources/glossary#alpha-tokens),
-[Glossary: Issuance](https://docs.learnbittensor.org/resources/glossary#issuance)
 
 ## Injection and Distribution
 
@@ -56,10 +49,6 @@ in view.
 Flow-based emissions are one example of terminology that depends on subnet context rather than only
 on a network-wide release schedule.
 
-References:
-[Emission: Injection and distribution](https://docs.learnbittensor.org/learn/emissions#injection-and-distribution-two-stages-of-the-emissions-process),
-[Flow-Based Emissions](https://docs.learnbittensor.org/learn/emissions#flow-based-emissions)
-
 ## Subnet Allocation
 
 Subnets give emissions a work-and-evaluation setting. Subnet incentives connect useful work,
@@ -67,24 +56,6 @@ validator evaluation, and reward outcomes.
 
 That makes emissions more than accounting terminology. The emitted assets matter because they are
 routed through subnet-specific incentive systems rather than distributed as a generic supply faucet.
-
-References: [Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
-[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)
-
-## Consensus Context
-
-Yuma Consensus explains how validator evaluation signals are aggregated into subnet outcomes.
-Emissions are related because rewards need consensus-driven allocation context.
-
-The two concepts answer different questions. Emissions explain what value enters the reward system,
-while Yuma Consensus explains how subnet evaluation signals shape reward allocation after validator
-signals are available.
-
-This keeps emission language separate from consensus-result language. A rank, trust value, or
-dividend is downstream of mechanism context; emissions describe the rewards being allocated.
-
-References: [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
-[Emission](https://docs.learnbittensor.org/learn/emissions)
 
 ## Staking Context
 
@@ -94,10 +65,6 @@ emissions system.
 
 Emission terminology keeps the broader tokenomics context attached: reward creation and allocation
 remain larger than the staking surface where some outcomes appear.
-
-References:
-[Staking and Delegation](https://docs.learnbittensor.org/staking-and-delegation/delegation),
-[Emission](https://docs.learnbittensor.org/learn/emissions)
 
 ## Halving and Flow
 
@@ -109,12 +76,8 @@ allocation context, and Bittensor emissions names the broader reward creation an
 topic.
 
 That distinction helps readers place tokenomics terms in order. Halving adjusts the rate, injection
-and distribution describe movement into and through subnet contexts, and consensus context explains
+and distribution describe movement into and through subnet contexts, and Yuma Consensus explains
 allocation outcomes.
-
-References: [Halving](https://docs.learnbittensor.org/concepts/halving),
-[Flow-Based Emissions](https://docs.learnbittensor.org/learn/emissions#flow-based-emissions),
-[Emission](https://docs.learnbittensor.org/learn/emissions)
 
 ## Dynamic TAO Context
 
@@ -135,17 +98,27 @@ The useful reading is the two-level structure: network-level TAO allocation and 
 distribution. Bittensor emissions names the broader topic that connects those levels without turning
 every reserve, staking, or consensus term into a synonym for emissions.
 
-References: [Emission](https://docs.learnbittensor.org/learn/emissions),
-[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)
+## Development Stage Context
 
-## Reader Boundary
+The
+[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction#subnet-development)
+describes subnet development as moving from localnet to testnet and then mainnet. For Bittensor
+emissions, that sequence changes how readers should interpret TAO injection, alpha distribution, and
+subnet allocation examples.
 
-Bittensor emissions are tokenomics and reward-distribution terminology, not reward estimates,
-staking guidance, validator guidance, or network summaries
-([Emission](https://docs.learnbittensor.org/learn/emissions),
-[Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
+In localnet, emission flows can be tested in an isolated environment. Localnet coinbase cadence and
+subnet allocation examples do not represent production tokenomics behavior.
 
-Exact observed values belong to the specific network context that produced them.
+On testnet, emission and consensus distribution can be exercised in a shared non-production network.
+Testnet reserve injection and role-facing rewards are separate from mainnet subnet state.
+
+On mainnet, Bittensor emissions describe live production value creation and allocation across
+subnets. Observed injection shares and role outcomes depend on the selected subnet, epoch timing,
+and network conditions at the time ([Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
+separates mainnet, testnet, and localnet. An emissions example from one environment should not be
+read as representing production allocation behavior in another environment.
 
 ## Coinbase Keeps the Block-Cadence Process Moving
 
@@ -159,13 +132,104 @@ Coinbase also triggers each subnet's Yuma Consensus epoch, the process that dist
 emissions to miners and validators. Epochs across subnets are staggered, so coinbase is recurring
 block-level processing rather than a single payout event.
 
+## Issuance Measures Supply; Emissions Describe Flow
+
+[Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes reward creation
+and allocation, while
+[Glossary: Issuance](https://docs.learnbittensor.org/resources/glossary#issuance) names the
+circulating TAO supply measure. Bittensor emissions vocabulary therefore sits on the flow side: it
+explains how newly created TAO and subnet
+[protocol alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha) enter subnet
+contexts and reach role-facing outcomes, not the total TAO counted as circulating at a moment in
+time ([Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving)).
+
+For readers, that keeps emissions separate from supply accounting. Issuance answers how much TAO is
+circulating; emissions answer how reward material is created, injected, and distributed through
+subnet incentive systems.
+
+## Distinction from Tempo
+
+Bittensor emissions are newly created TAO and subnet alpha entering the reward system. Tempo is the
+block interval that defines each subnet epoch and paces release and distribution
+([Glossary: Tempo](https://docs.learnbittensor.org/resources/glossary#tempo),
+[Emission](https://docs.learnbittensor.org/learn/emissions),
+[Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)).
+
+## Distinction from Recycling
+
+Bittensor emissions and recycling move TAO in opposite directions. Emissions create new TAO and
+subnet alpha and route them into the reward system, while recycling removes TAO from current
+issuance and circulation so an equivalent amount can be emitted again later, such as the TAO
+consumed by a registration cost ([Emission](https://docs.learnbittensor.org/learn/emissions),
+[Glossary: Recycle](https://docs.learnbittensor.org/resources/glossary#recycle)).
+
+- **Bittensor emissions** — newly created TAO and alpha entering reward distribution.
+- **Recycling** — TAO removed from current issuance so an equivalent amount can be emitted again.
+
+## Distinction from Dividend
+
+Bittensor emissions and a dividend differ as the whole reward flow and one share of it. Emissions
+name the creation and distribution of new TAO and alpha across subnet incentives, while a dividend
+is the portion of those distributed rewards paid to a validator and its stakers for their stake
+([Emission: Distribution](https://docs.learnbittensor.org/learn/emissions#distribution),
+[Staking and Delegation](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
+
+- **Bittensor emissions** — the overall creation and distribution of reward tokens.
+- **Dividend** — the stake-based share of distributed rewards a validator and its stakers receive.
+
+## Distinction from Yuma Consensus
+
+Bittensor emissions name the full value-creation and allocation flow for newly created TAO and
+subnet alpha across network and subnet contexts. Yuma Consensus is one subnet-level step inside that
+broader process: it converts eligible validator weights into miner incentives and validator
+dividends each tempo ([Emission](https://docs.learnbittensor.org/learn/emissions),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+That keeps emission language separate from consensus-result language: a rank, trust value, or
+dividend is downstream of mechanism context, while emissions describe the rewards being allocated
+([Glossary: Emission](https://docs.learnbittensor.org/resources/glossary#emission)).
+
+Emission documentation separates injection from distribution. Coinbase runs each block to inject TAO
+and subnet alpha into pools and to trigger the Yuma epoch that distributes accumulated value to
+miners and validators on a subnet
+([Coinbase documentation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase),
+[Emissions](https://docs.learnbittensor.org/learn/emissions)).
+
+Flow-based emissions compare net TAO movement across subnets before reserve injection is assigned.
+That cross-subnet comparison sits upstream of Yuma settlement, which still allocates role shares
+from validator weights on the selected netuid
+([Flow-Based Emissions](https://docs.learnbittensor.org/learn/emissions#flow-based-emissions),
+[Emission: Distribution](https://docs.learnbittensor.org/learn/emissions#distribution)).
+
+Halving mechanisms change TAO and subnet alpha emission rates at supply milestones. Yuma still
+performs weight-to-share settlement inside whatever emission setting those schedules produce
+([Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+Issuance vocabulary counts circulating TAO supply, while Bittensor emissions vocabulary describes
+reward creation and movement through subnet incentive systems rather than one balance snapshot
+([Glossary: Issuance](https://docs.learnbittensor.org/resources/glossary#issuance),
+[Glossary: Protocol Alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha)).
+
+- **Bittensor emissions** — full generation and allocation of network rewards.
+- **Yuma Consensus** — within-subnet settlement from validator weights into emission shares.
+
+## Reader Boundary
+
+Bittensor emissions are tokenomics and reward-distribution terminology, not reward estimates,
+staking guidance, validator guidance, or network summaries
+([Emission](https://docs.learnbittensor.org/learn/emissions),
+[Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
+
+Exact observed values belong to the specific network context that produced them.
+
 ## Further Reading
 
 - [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)
 - [Emission](https://docs.learnbittensor.org/learn/emissions)
 - [Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)
 - [Glossary: Emission](https://docs.learnbittensor.org/resources/glossary#emission)
-- [Glossary: Alpha Tokens](https://docs.learnbittensor.org/resources/glossary#alpha-tokens)
+- [Glossary: Protocol Alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha)
 - [Coinbase documentation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase)
 - [Glossary: Issuance](https://docs.learnbittensor.org/resources/glossary#issuance)
 - [Flow-Based Emissions](https://docs.learnbittensor.org/learn/emissions#flow-based-emissions)

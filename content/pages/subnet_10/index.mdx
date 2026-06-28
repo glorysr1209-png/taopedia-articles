@@ -30,11 +30,11 @@ participants who provide real on-chain liquidity to a TAO/USDC pool on
 
 ## How the Mechanism Works
 
-According to the [official repository](https://github.com/Swap-Subnet/swap-subnet), Swap's scoring
-is grounded in fee revenue rather than subjective output quality. TaoFi uses a concentrated
-liquidity model where providers choose a price range within which their capital is active and earns
-fees from traders. Every 24 hours, validators measure how much trading fee income each registered
-position collected during that window. Miners whose positions generated the highest fees earn a
+According to the [repository](https://github.com/Swap-Subnet/swap-subnet), Swap's scoring is
+grounded in fee revenue rather than subjective output quality. TaoFi uses a concentrated liquidity
+model where providers choose a price range within which their capital is active and earns fees from
+traders. Every 24 hours, validators measure how much trading fee income each registered position
+collected during that window. Miners whose positions generated the highest fees earn a
 proportionally larger share of the epoch's emissions through
 [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) and Dynamic TAO.
 
@@ -64,11 +64,10 @@ fees earn top-decile subnet emissions.
 ## Participating as a Validator
 
 Validators on Swap score miners by measuring the fee income accumulated by each registered liquidity
-position over the prior 24-hour window. The
-[official repository](https://github.com/Swap-Subnet/swap-subnet) describes this as objective
-on-chain data rather than subjective output quality: validators compute per-miner fee scores,
-normalize the results across the active miner set, and submit the resulting weight vector to
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus).
+position over the prior 24-hour window. The [repository](https://github.com/Swap-Subnet/swap-subnet)
+describes this as objective on-chain data rather than subjective output quality: validators compute
+per-miner fee scores, normalize the results across the active miner set, and submit the resulting
+weight vector to [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus).
 
 ## On-Chain Identity
 
@@ -78,35 +77,11 @@ Swap is registered at netuid 10 on Bittensor with 256 neurons, verifiable via
 [Swap-Subnet/swap-subnet](https://github.com/Swap-Subnet/swap-subnet) and the liquidity interface is
 at [taofi.com/pool](https://www.taofi.com/pool).
 
-## Relationship to Yuma Consensus
+## Miner and Validator Roles
 
-Subnet 10 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert the
-fee-based weight vectors that validators submit into the emission shares distributed to miners and
-validators within the subnet each tempo. The
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) documentation describes how
-validator weight submissions are aggregated into consensus weights for each miner registered on the
-subnet.
-
-In Swap's context, validator scoring is entirely objective: validators query the fee income
-accumulated by each registered liquidity position over the prior 24-hour window, normalize the
-results across the active miner set, and submit the resulting weight vector. Because scoring depends
-on on-chain trading-fee records rather than subjective judgment, the consensus mechanism aggregates
-weight submissions from all active validators into a single consistent ranking. The
-[Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes how those
-consensus weights determine each participant's share of the subnet's accumulated emission each
-tempo.
-
-## Reader Boundary
-
-Subnet 10 Swap should not be read as generic Bittensor subnet documentation, a guarantee of current
-fee results, or proof that every subnet scores liquidity providers the same way. It names one
-subnet's fee-based incentive context on netuid 10
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
-[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
-
-Validator fee scores still flow through Yuma Consensus before emissions are allocated. Fee income
-vocabulary and consensus reward vocabulary answer different questions
-([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+Subnet 10 operates under the standard Bittensor two-role structure. Miners supply the subnet's
+capability and validators evaluate those contributions and set weights. Reward distribution follows
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus).
 
 ## Fee Scoring Uses On-Chain Trading Records
 
@@ -123,13 +98,78 @@ miners and validators within the subnet each tempo
 ([Emission](https://docs.learnbittensor.org/learn/emissions),
 [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-## Environment Scope
+## Development Stage Context
 
-Bittensor separates mainnet, testnet, and localnet. A liquidity-position example, fee measurement,
-or validator weight from one environment should not be read as representing production subnet
-performance in another
-([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
-[Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)).
+The
+[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction#subnet-development)
+describes subnet development as moving from localnet to testnet and then mainnet. For Subnet 10 Swap
+on netuid 10, that sequence changes how readers should interpret liquidity-position examples, fee
+measurements, and validator weights.
+
+In localnet, Swap examples can help explain development behavior in an isolated environment.
+Localnet fee scoring does not represent production subnet performance on live networks.
+
+On testnet, Subnet 10 activity can be observed in a shared, non-production network. Testnet miner
+fee scores and validator weights on netuid 10 are separate from mainnet subnet state
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+On mainnet, Subnet 10 Swap is a live Bittensor subnet whose fee-based validator weights and Yuma
+Consensus emissions apply on the production network
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
+separates mainnet, testnet, and localnet. A netuid 10 example from one environment should not be
+read as representing production Swap performance or emissions in another environment.
+
+## Distinction from Dynamic TAO
+
+Subnet 10 (Swap) is one subnet market inside Bittensor's broader Dynamic TAO context. Dynamic TAO
+names the protocol setting where subnet-level alpha and TAO interact across subnet markets; this
+article covers TaoFi TAO/USDC liquidity provision rewards rather than the full tokenomics model
+([Emission](https://docs.learnbittensor.org/learn/emissions),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+- **Subnet 10 (Swap)** — subnet market covered in this article.
+- **Dynamic TAO** — protocol context for subnet markets, alpha, and TAO interaction.
+
+## Distinction from Yuma Consensus
+
+Subnet 10 (Swap) is the netuid where validators score TaoFi liquidity providers from on-chain fee
+records over rolling windows and submit normalized weight vectors. It names the fee-based liquidity
+incentive context, not the recurring settlement step that converts validator weight submissions into
+emission shares ([Swap repository](https://github.com/Swap-Subnet/swap-subnet),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on each subnet. It reads
+the weight matrix from eligible validators, applies clipping and bonding, and converts the result
+into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Earlier sections separate Swap fee scoring from on-chain trading records, development stage
+boundaries, and Dynamic TAO context from generic subnet registration. Validators score liquidity fee
+income into weights; Yuma settles the consensus outcome from eligible submissions on netuid 10—not
+the liquidity position payload itself
+([Glossary: Weight Matrix](https://docs.learnbittensor.org/resources/glossary#weight-matrix),
+[Weight Copying](https://docs.learnbittensor.org/learn/yuma-consensus#weight-copying)).
+
+Readers should treat Subnet 10 as Swap's TaoFi liquidity incentive subnet, and Yuma as the
+epoch-boundary mechanism that allocates rewards from consensus while validators remain active.
+
+- **Subnet 10 (Swap)** — fee-based liquidity incentive subnet on netuid 10.
+- **Yuma Consensus** — epoch-boundary settlement from eligible validator weights to emission shares.
+
+## Reader Boundary
+
+Subnet 10 Swap should not be read as generic Bittensor subnet documentation, a guarantee of current
+fee results, or proof that every subnet scores liquidity providers the same way. It names one
+subnet's fee-based incentive context on netuid 10
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
+
+Validator fee scores still flow through Yuma Consensus before emissions are allocated. Fee income
+vocabulary and consensus reward vocabulary answer different questions
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
 ## Further Reading
 

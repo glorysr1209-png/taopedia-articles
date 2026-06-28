@@ -18,28 +18,15 @@ time of writing.
 ## Miner and Validator Roles
 
 Subnet 27 operates under the standard Bittensor two-role structure. Miners supply a capability to
-the network, and validators evaluate those contributions and set weights. Those weights feed into
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus), which converts validator
-assessments into emissions that reward the strongest performers.
+the network, and validators evaluate those contributions and set weights that feed into
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus), whose consensus weights then
+help determine per-tempo [emissions](https://docs.learnbittensor.org/learn/emissions).
 
 ## On-Chain Identity
 
 The on-chain identity for netuid 27 lists the subnet name as Team TBC. All other identity fields —
 description, GitHub repository, project URL, and Discord — are blank. Live identity data is
 available on [TaoStats](https://taostats.io/subnets/27).
-
-## Relationship to Yuma Consensus
-
-Subnet 27 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert
-validator weight vectors into the emission shares distributed to miners and validators within the
-subnet each tempo. The linked documentation describes how validator weight submissions are
-aggregated into consensus weights for each miner registered on the subnet.
-
-Team TBC's on-chain identity lists only a subnet name; all other fields — description, GitHub
-repository, project URL, and Discord — are blank at the time of writing. No public source provides a
-source-verified description of how validators score miners on Subnet 27. The
-[Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes how consensus
-weights determine each participant's share of the subnet's accumulated emission each tempo.
 
 ## Development Stage Context
 
@@ -54,6 +41,39 @@ On mainnet, Team TBC (SN27) is registered as the live production subnet at netui
 [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. Participation examples or emission outcomes from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Netuid 27 Identifies the Subnet On-Chain
+
+Bittensor assigns every subnet a unique numeric identifier called a netuid, and Subnet 27 is the
+subnet registered at netuid 27
+([Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)). The
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets) reference
+explains that each subnet runs its own incentive mechanism while sharing the same underlying
+Subtensor chain, so the netuid is the stable handle that distinguishes Subnet 27 from every other
+subnet.
+
+For a reader, this means "Subnet 27" and "netuid 27" refer to the same on-chain slot. A claim about
+Subnet 27 should be tied to that netuid rather than to the registered name alone, because the name
+field can be changed on-chain while the netuid stays fixed.
+
+## Distinction from Yuma Consensus
+
+Team TBC on netuid 27 is registered with a name only and blank project identity fields. Yuma
+Consensus is the separate mechanism that converts validator weight submissions into emission shares
+each tempo ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+- **Subnet 27 (Team TBC)** — sparse on-chain identity at netuid 27.
+- **Yuma Consensus** — mechanism that turns validator weights into emission shares.
+
+## Reader Boundary
+
+Subnet 27 should not be read as generic Bittensor subnet documentation, confirmation that the subnet
+has a published, working mechanism, or a substitute for the subnet's own primary sources. It names
+the on-chain subnet slot registered at netuid 27; see this article's On-Chain Identity section for
+its current registered fields
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
 
 ## Further Reading
 

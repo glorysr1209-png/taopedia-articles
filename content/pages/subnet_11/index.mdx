@@ -98,31 +98,6 @@ The on-chain identity for netuid 11 lists the following public metadata:
 
 Live identity data is available on [TaoStats](https://taostats.io/subnets/11).
 
-## Relationship to Multiple Mechanisms
-
-TrajectoryRL has validators evaluate miner agent skills in sandboxed scenarios before setting
-weights. The
-[Glossary](https://docs.learnbittensor.org/resources/glossary#multiple-incentive-mechanisms) and
-[Multiple Incentive Mechanisms](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets)
-docs note that validators must evaluate miners separately for each mechanism.
-
-For readers, this article documents one subnet market. If that netuid runs more than one incentive
-mechanism, validator scores and weights should be read per mechanism rather than as one combined
-path.
-
-## Relationship to Yuma Consensus
-
-Subnet 11 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert the
-skill-evaluation weight vectors that validators submit into the emission shares distributed to
-miners and validators within the subnet each tempo. The linked documentation describes how validator
-weight submissions are aggregated into consensus weights for each miner registered on the subnet.
-
-In TrajectoryRL's context, validators execute miner-submitted agent skills in sandboxed scenarios,
-score each skill against programmatic verifiers, and translate those evaluation results into
-on-chain weights. The [Emission](https://docs.learnbittensor.org/learn/emissions) documentation
-describes how those consensus weights determine each participant's share of the subnet's accumulated
-emission each tempo.
-
 ## Development Stage Context
 
 The
@@ -146,6 +121,85 @@ applies on the production network.
 The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. A skill evaluation score or emission example from one
 environment should not be read as representing production subnet performance in another environment.
+
+## SKILL.md Artifacts Are the Miner Deliverable
+
+The TrajectoryRL repository describes the miner artifact as an installable `SKILL.md` pack rather
+than a model endpoint or always-on server
+([TrajectoryRL repository](https://github.com/trajectoryRL/trajectoryRL)).
+
+Readers should evaluate miner output as reusable agent guidance rather than as a single benchmark
+answer.
+
+## Sandbox Verifiers Define the Scored Signal
+
+The trajrl-bench repository describes scenario containers with programmatic verifiers. Validators
+run agents through scenarios and score passed-test results across the active scenario set
+([trajrl-bench](https://github.com/trajectoryRL/trajrl-bench)).
+
+That makes the useful signal task completion under verifiers rather than subjective prompt ranking.
+
+## Validator Weights Still Flow Through Yuma Consensus
+
+Subnet 11 uses Yuma Consensus to convert validator weight submissions into emission shares each
+tempo ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+## Distinction from Multiple Incentive Mechanisms
+
+TrajectoryRL has validators evaluate miner agent skills in sandboxed scenarios before setting
+weights. The
+[Glossary: Multiple Incentive Mechanisms](https://docs.learnbittensor.org/resources/glossary#multiple-incentive-mechanisms)
+and
+[Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets)
+docs note that validators must evaluate miners separately for each mechanism when a netuid runs more
+than one.
+
+For readers, this article documents one subnet market. If netuid 11 runs more than one incentive
+mechanism, validator scores and weights should be read per mechanism rather than as one combined
+path.
+
+## Distinction from Yuma Consensus
+
+TrajectoryRL on netuid 11 is an agentic reinforcement-learning subnet where miners submit
+installable SKILL.md agent packs and validators score them in sandboxed scenarios with programmatic
+verifiers. That skill-evaluation vocabulary names how TrajectoryRL measures agent guidance quality
+on netuid 11, not the on-chain step that turns validator weight submissions into emission shares
+each tempo ([TrajectoryRL repository](https://github.com/trajectoryRL/trajectoryRL),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on the selected netuid. It
+reads the weight matrix from eligible validators, applies clipping and bonding, and converts the
+result into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Earlier sections separate reusable skill artifacts from sandbox scoring. Validators run agents
+through scenario containers and score passed-test shares across the active scenario set; miners
+compete on generalizable agent guidance rather than one benchmark answer. Yuma aggregates those
+submitted weight signals ([trajrl-bench](https://github.com/trajectoryRL/trajrl-bench),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+Programmatic verifiers therefore define the upstream evaluation signal. Yuma still settles Bittensor
+emissions from included validator weights on netuid 11 once the tempo closes
+([TrajectoryRL miner guide](https://github.com/trajectoryRL/trajectoryRL/blob/main/docs/MINER_GUIDE.md),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Readers should treat TrajectoryRL as the sandboxed agent-skill protocol on netuid 11, and Yuma
+Consensus as the recurring mechanism that allocates rewards from validator weights each tempo.
+
+- **Subnet 11 (TrajectoryRL)** — SKILL.md agent-skill subnet with programmatic verifier scoring.
+- **Yuma Consensus** — epoch-boundary settlement from validator weights to emission shares on a task
+  subnet
+  ([Yuma Consensus: Validator emissions](https://docs.learnbittensor.org/learn/yuma-consensus#validator-emissions)).
+
+## Reader Boundary
+
+Subnet 11 TrajectoryRL should not be read as generic Bittensor subnet documentation, a guarantee of
+agent safety outcomes, or proof that every skill format scores the same way. It names one subnet's
+agentic reinforcement-learning competition on netuid 11
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
 
 ## Further Reading
 

@@ -26,66 +26,163 @@ staked TAO with TAO delegated by nominators
 The term is amount vocabulary inside the staking model. It is not a separate asset, a new role, or a
 validator-quality score.
 
-## Delegate and Nominator Context
+## Distinction from Staking
 
-A delegate is a validator that can receive stake from nominators. A nominator stakes TAO to a
-validator rather than becoming that validator
-([Glossary: Delegate](https://docs.learnbittensor.org/resources/glossary#delegate),
-[Glossary: Nominator](https://docs.learnbittensor.org/resources/glossary#nominator)).
+Staking names the process of attaching TAO support to a validator hotkey, while effective stake
+names the combined total of delegate-owned and nominated TAO behind that hotkey after support is
+recorded ([Glossary: Staking](https://docs.learnbittensor.org/resources/glossary#staking),
+[Glossary: Effective Stake](https://docs.learnbittensor.org/resources/glossary#effective-stake),
+[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
 
-Effective stake summarizes the total TAO associated with the delegate after both sides of that
-relationship are counted. It is broader than delegate stake because delegate stake only names the
-TAO supplied by the delegate themselves
-([Glossary: Delegate Stake](https://docs.learnbittensor.org/resources/glossary#delegate-stake)).
+- **Staking** — attaching TAO support to a validator hotkey.
+- **Effective stake** — combined delegate-owned plus nominated total behind that hotkey.
 
-That makes effective stake a relationship-aware staking amount. It reflects delegate support from
-both self-stake and nomination, without turning the delegate and nominator into the same role.
+## Distinction from Delegation
 
-## Delegation Boundary
+Delegation names how nominated TAO becomes attached to a validator hotkey, while effective stake
+names the combined total of delegate-owned and nominated TAO behind that hotkey
+([Glossary: Delegation](https://docs.learnbittensor.org/resources/glossary#delegation),
+[Glossary: Effective Stake](https://docs.learnbittensor.org/resources/glossary#effective-stake),
+[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
 
-Delegation places delegates, nominators, and delegated stake inside the broader staking model.
-Effective stake belongs to that model as the combined total behind a delegate after nomination is
-included ([Delegation](https://docs.learnbittensor.org/staking-and-delegation/delegation),
+- **Delegation** — nominated TAO attached to a validator hotkey.
+- **Effective stake** — combined delegate-owned plus nominated total behind that hotkey.
+
+## Distinction from Delegate Stake
+
+For netuid 1 examples, effective stake and delegate stake name different figures behind the same
+validator hotkey. Effective stake is the combined total of delegate-owned and nominator-delegated
+TAO behind that hotkey, while delegate stake names only the TAO the delegate stakes personally
+([Glossary: Effective Stake](https://docs.learnbittensor.org/resources/glossary#effective-stake),
+[Glossary: Delegate Stake](https://docs.learnbittensor.org/resources/glossary#delegate-stake),
+[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
+
+- **Effective stake** — combined self-stake plus nominated support behind the hotkey.
+- **Delegate stake** — validator self-staked TAO only.
+
+## Distinction from Validator Take
+
+Effective stake and validator take describe a delegate's economics as amount and split. Effective
+stake is the total TAO associated with a delegate after self-stake and nominator-delegated stake are
+counted, while validator take is the commission the delegate keeps from emissions earned on
+delegated stake before the remainder flows to nominators
+([Glossary: Effective Stake](https://docs.learnbittensor.org/resources/glossary#effective-stake),
+[Glossary: Validator Take %](https://docs.learnbittensor.org/resources/glossary#validator-take-),
+[Emission: Distribution](https://docs.learnbittensor.org/learn/emissions#distribution)).
+
+- **Effective stake** — combined backing total behind the delegate hotkey.
+- **Validator take** — commission on delegated-stake returns at distribution.
+
+## Distinction from Delegated Stake
+
+Effective stake and delegated stake answer different questions about support behind a validator
+hotkey. Delegated stake names TAO nominators attach to a delegate, while effective stake names the
+combined total after that nominated support is added to the delegate's own stake
+([Glossary: Delegation](https://docs.learnbittensor.org/resources/glossary#delegation),
+[Glossary: Effective Stake](https://docs.learnbittensor.org/resources/glossary#effective-stake),
 [Glossary: Stake](https://docs.learnbittensor.org/resources/glossary#stake)).
 
-This makes effective stake descriptive rather than advisory. It can explain why a delegate has more
-staking support than its own delegate stake alone, but it does not choose a validator or quote a
-reward outcome.
+- **Delegated stake** — nominator-supplied TAO attached to the delegate.
+- **Effective stake** — combined delegate-owned plus nominated total behind the hotkey.
 
-The delegation boundary also keeps effective stake separate from broader ownership terminology. The
-term summarizes stake associated with a delegate in the staking model; it does not describe every
-account relationship around staking actions.
+## Distinction from Nominator
 
-## Stake Weight Boundary
+A nominator is a participant role that delegates TAO to a validator hotkey. Effective stake is the
+combined total recorded behind that hotkey after nomination is included
+([Glossary: Nominator](https://docs.learnbittensor.org/resources/glossary#nominator),
+[Glossary: Effective Stake](https://docs.learnbittensor.org/resources/glossary#effective-stake)).
 
-Effective stake and stake weight answer different questions. Effective stake describes the staked
-TAO amount associated with a delegate. Stake weight is the computed stake value used for validator
-consensus power and emissions in a subnet
-([Glossary: Stake Weight](https://docs.learnbittensor.org/resources/glossary#stake-weight),
-[Understanding Subnets: Validator stake weight](https://docs.learnbittensor.org/subnets/understanding-subnets#validator-stake-weight)).
+- **Nominator** — participant role that delegates TAO to a validator hotkey.
+- **Effective stake** — combined total recorded behind that hotkey after nomination.
 
-This boundary keeps a staking total separate from a consensus influence measure. Effective stake
-helps explain the staking base behind a delegate, while stake weight explains how stake context is
-interpreted inside subnet consensus.
+## Distinction from Autostaking
 
-TAO weight and alpha stake are also stake-weight context terms. They belong to how validator
-influence is computed inside a subnet, while effective stake remains a delegate-associated staking
-total ([Glossary: TAO Weight](https://docs.learnbittensor.org/resources/glossary#tao-weight),
+Autostaking routes miner emissions into delegated stake automatically. Effective stake is the
+combined total behind a delegate hotkey that those routed amounts can increase over time
+([Auto Staking for Miners](https://docs.learnbittensor.org/miners/autostaking),
+[Glossary: Effective Stake](https://docs.learnbittensor.org/resources/glossary#effective-stake)).
+
+- **Autostaking** — automatic routing of miner emissions into validator stake.
+- **Effective stake** — combined delegate-owned plus nominated total behind the hotkey.
+
+Routing vocabulary names how emissions become stake; effective-stake vocabulary names the measured
+total ([Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+## Distinction from Dividends
+
+Dividends are validator-side emission outcomes after consensus processing. Effective stake remains
+the combined staking total behind a delegate hotkey before payout vocabulary enters the discussion
+([Glossary: Dividends](https://docs.learnbittensor.org/resources/glossary#emission),
+[Glossary: Effective Stake](https://docs.learnbittensor.org/resources/glossary#effective-stake)).
+
+- **Dividends** — validator-side emission outcomes after consensus processing.
+- **Effective stake** — combined staking total behind the hotkey before payout vocabulary.
+
+## Distinction from Hotkey-Coldkey Pair
+
+Effective stake and the hotkey-coldkey pair describe different parts of the same staking picture.
+Effective stake is the aggregate stake a validator's hotkey carries across its own and all delegated
+stake, while the hotkey-coldkey pair is the authentication relationship between the operational
+hotkey and the ownership coldkey under which that validator acts
+([Glossary: Effective Stake](https://docs.learnbittensor.org/resources/glossary#effective-stake),
+[Glossary: Hotkey-Coldkey Pair](https://docs.learnbittensor.org/resources/glossary#hotkey-coldkey-pair)).
+
+- **Hotkey-coldkey pair** — ownership-and-operation link for one wallet identity.
+- **Effective stake** — combined delegate-owned plus nominated total behind the hotkey.
+
+## Distinction from Stake Weight
+
+Effective stake and stake weight are related but different delegate terms. Effective stake names the
+total staked support behind a delegate after self-stake and nomination are combined, while stake
+weight names how strongly that delegate's signals count when validator inputs are merged in Yuma
+Consensus
+([Glossary: Effective Stake](https://docs.learnbittensor.org/resources/glossary#effective-stake),
+[Glossary: Stake Weight](https://docs.learnbittensor.org/resources/glossary#stake-weight),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+- **Effective stake** — combined staked support behind a delegate hotkey.
+- **Stake weight** — computed influence used in subnet consensus processing.
+
+## Distinction from Transferring Stake
+
+Transferring stake and effective stake separate ownership from validator backing totals.
+Transferring stake is the operation that changes which coldkey owns a staked position while leaving
+it on the same hotkey, whereas effective stake is the combined delegate-owned plus nominated total
+associated with the validator that position backs
+([Glossary: Effective Stake](https://docs.learnbittensor.org/resources/glossary#effective-stake),
+[Staking and delegation overview: Transferring stake](https://docs.learnbittensor.org/staking-and-delegation/delegation#transferring-stake),
 [Glossary: Stake Weight](https://docs.learnbittensor.org/resources/glossary#stake-weight)).
 
-## Validator Influence Context
+Transferring ownership does not move effective stake between validators the way moving stake does.
 
-Effective stake can matter to validator discussions because delegates participate in validation and
-can receive nominated stake. That does not make effective stake the same thing as validator weights,
-rank, trust, or dividends
-([Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights),
-[Glossary: Dividends](https://docs.learnbittensor.org/resources/glossary#dividends)).
+- **Transferring stake** — changing the coldkey that owns a position on the same validator.
+- **Effective stake** — combined backing total behind the validator hotkey.
 
-Validator weights are miner-evaluation signals. Dividends are validator-side emission outcomes.
-Effective stake stays on the staking-total side of the vocabulary.
+## Distinction from Alpha Staker
 
-Keeping those terms separate prevents a delegate's staking support from being mistaken for a direct
-miner-evaluation result or a payout forecast.
+An alpha staker holds subnet alpha by staking to a validator on that subnet. Effective stake is the
+validator's combined self-and-delegated total that those positions feed
+([Glossary: Effective Stake](https://docs.learnbittensor.org/resources/glossary#effective-stake),
+[Staking into Subnets](https://docs.learnbittensor.org/staking-and-delegation/delegation#staking-into-subnets)).
+
+- **Alpha staker** — participant holding subnet alpha through validator staking.
+- **Effective stake** — combined backing total behind the validator hotkey.
+
+Holder vocabulary names who supplies alpha; effective-stake vocabulary names the validator total
+([Glossary: Stake](https://docs.learnbittensor.org/resources/glossary#stake)).
+
+## Distinction from Yuma Consensus
+
+Effective stake names the combined staking total behind a validator on one subnet. Yuma Consensus
+settles stake-weighted validator submissions into emission shares each tempo
+([Glossary: Effective Stake](https://docs.learnbittensor.org/resources/glossary#effective-stake),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+- **Effective stake** — combined self-and-delegated stake backing a validator.
+- **Yuma Consensus** — epoch-boundary settlement from weighted submissions to emission shares.
+
+Amount vocabulary names backing behind a delegate; Yuma vocabulary names reward settlement
+([Glossary: Stake Weight](https://docs.learnbittensor.org/resources/glossary#stake-weight)).
 
 ## Reader Boundary
 
@@ -100,40 +197,18 @@ consensus influence
 ([Delegation](https://docs.learnbittensor.org/staking-and-delegation/delegation),
 [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-## Environment Scope
+## Distinction from Stake
 
-Bittensor separates localnet, testnet, and mainnet environments. Effective-stake examples from one
-environment should not be treated as evidence for another because validator sets, balances, and
-delegation relationships are environment-specific
-([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
-[Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)).
+Stake and effective stake describe a raw amount and an aggregated influence figure. Stake is TAO
+committed to a hotkey, while effective stake is a validator's combined self-and-delegated total that
+the protocol uses to weigh its consensus influence, so individual stake contributions sum into the
+effective stake of the validator they back
+([Glossary: Stake](https://docs.learnbittensor.org/resources/glossary#stake),
+[Glossary: Effective Stake](https://docs.learnbittensor.org/resources/glossary#effective-stake),
+[Understanding Subnets: Validator stake weight](https://docs.learnbittensor.org/subnets/understanding-subnets#validator-stake-weight)).
 
-Localnet examples are isolated development examples. Testnet examples are shared non-production
-examples. Mainnet effective stake concerns production validator relationships and production TAO.
-
-## Autostaking and Emission-Derived Stake Context
-
-Autostaking adds emission-derived entries to effective stake. When miners configure autostaking,
-mining emissions are automatically routed as new delegated stake to the configured validator. That
-delegated stake adds to the validator's effective stake total each time emissions are routed,
-without requiring a separate staking transaction from the miner
-([Auto Staking for Miners](https://docs.learnbittensor.org/miners/autostaking),
-[Emission](https://docs.learnbittensor.org/learn/emissions)).
-
-For readers, effective stake increases from two sources: delegate-provided stake and externally
-delegated stake from nominators and autostaking miners. Tracking only one source understates the
-total. The effective stake total captures both components as a single staking-context measure.
-
-The Dynamic TAO model extends this context to alpha tokens. In alpha-enabled subnets, effective
-stake can be measured in subnet alpha rather than TAO, and autostaked emissions in those subnets can
-add alpha-denominated stake to the validator's effective stake
-([Dynamic TAO](https://docs.learnbittensor.org/learn/introduction#dynamic-tao),
-[Emission](https://docs.learnbittensor.org/learn/emissions)).
-
-That makes effective stake a multi-asset term in Dynamic TAO contexts. The concept — combined
-delegate-provided and externally delegated stake — stays the same, but the asset denomination
-follows the subnet's tokenomics rather than always being TAO
-([Dynamic TAO](https://docs.learnbittensor.org/learn/introduction#dynamic-tao)).
+- **Stake** — TAO committed to a hotkey.
+- **Effective stake** — the validator's combined self-and-delegated total that sets influence.
 
 ## Further Reading
 
@@ -143,8 +218,9 @@ follows the subnet's tokenomics rather than always being TAO
 - [Glossary: Delegate Stake](https://docs.learnbittensor.org/resources/glossary#delegate-stake)
 - [Glossary: Stake Weight](https://docs.learnbittensor.org/resources/glossary#stake-weight)
 - [Glossary: TAO Weight](https://docs.learnbittensor.org/resources/glossary#tao-weight)
-- [Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights)
-- [Glossary: Dividends](https://docs.learnbittensor.org/resources/glossary#dividends)
+- [Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#weight-vector)
+- [Glossary: Dividends](https://docs.learnbittensor.org/resources/glossary#emission)
 - [Delegation](https://docs.learnbittensor.org/staking-and-delegation/delegation)
+- [Auto Staking for Miners](https://docs.learnbittensor.org/miners/autostaking)
 - [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
 - [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)

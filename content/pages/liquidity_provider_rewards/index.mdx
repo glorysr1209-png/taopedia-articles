@@ -10,6 +10,8 @@ infoboxCaption: Fees earned for supplying a pool.
 infoboxRows:
   - label: Context
     value: Subnet liquidity pools
+  - label: Example
+    value: netuid 1
   - label: Reward
     value: Trading fees
   - label: Earned from
@@ -21,101 +23,97 @@ infoboxRows:
 # Liquidity Provider Rewards
 
 Liquidity provider rewards are the trading fees a provider earns for supplying liquidity to a
-subnet's pool. Bittensor's liquidity positions are based on a concentrated-liquidity model, and the
-documentation describes positions accumulating fees from the staking and unstaking activity that
-flows through them.
+subnet's pool. Positions accumulate fees from staking and unstaking activity that flows through the
+provider's selected price range
+([User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)).
 
-References: [User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)
+## What It Represents
 
-## Earning Fees from Activity
+On netuid 1, documentation describes concentrated liquidity positions earning fees when other
+participants stake or unstake inside the provider's range. Accumulated fees stay in the position
+until the provider modifies or removes it; a position does not earn fees from staking by the owning
+coldkey ([User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions),
+[User Liquidity Positions: Fee Distribution](https://docs.learnbittensor.org/liquidity-positions#fee-distribution)).
 
-The reward is a share of the trading a provider's liquidity makes possible. The documentation
-describes a position accumulating fees as users stake and unstake within the price range the
-position covers, and the provider can later withdraw those accumulated fees into their wallet. In
-other words, supplying the pool turns other people's trading into income for the provider.
+Examples tied to netuid 1 illustrate one subnet's fee-accrual path. They should not be read as
+representing production provider returns on another network
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
 
-References: [User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)
+Fee income sits opposite impermanent loss, the price-drift exposure a provider carries while
+liquidity remains in the pool
+([User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)).
 
-## The Price Range Matters
+## Distinction from Delegation Rewards
 
-These are concentrated positions, so the range a provider chooses shapes what it earns. A position
-collects fees from activity that falls inside its range, and a position whose range the current
-price has left simply holds its assets without taking in new fees. Choosing where to place liquidity
-is therefore part of what determines the reward, not just how much is supplied.
+Liquidity provider rewards are fee income from trades crossing a provided range. Delegation rewards
+are a share of a validator's emissions for delegated stake
+([Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
 
-References: [User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)
+- **Liquidity provider rewards** — fees from activity crossing a liquidity range.
+- **Delegation rewards** — share of validator emissions for delegated stake.
 
-## Not From Your Own Trades
+## Distinction from Impermanent Loss
 
-A documented limitation shapes who the reward comes from. The documentation notes that a position
-does not accumulate fees for staking operations performed by the coldkey that owns it. A provider
-therefore earns from other users' activity, not by trading against its own liquidity, which closes
-an obvious loophole where someone might try to pay fees to themselves.
+Impermanent loss is the hold-versus-pool opportunity cost from price drift. Liquidity provider
+rewards are fee income that can offset that cost
+([User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)).
 
-References: [User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)
+- **Impermanent loss** — opportunity cost from price drift while in the pool.
+- **Liquidity provider rewards** — fee income from supported activity.
 
-## Reward Set Against Risk
+## Distinction from User Liquidity Positions
 
-Fees are the upside of providing liquidity, and they sit opposite the downside described as
-impermanent loss, the exposure to price drift a provider carries while in the pool. The decision to
-provide liquidity weighs expected fee income against that drift risk, so rewards are best understood
-next to the risk rather than on their own.
+User liquidity positions define where and how much liquidity a provider supplies. Liquidity provider
+rewards are the fee income those positions earn
+([User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)).
 
-References: [User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions),
-[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)
+- **User liquidity positions** — concentrated position structure and range placement.
+- **Liquidity provider rewards** — fee income from others' activity in range.
+
+## Distinction from Emission
+
+Subnet emissions route miner and validator shares through tempo distribution and Yuma Consensus.
+Liquidity provider rewards accumulate as trading fees inside a supplied range and withdraw
+separately ([Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+- **Liquidity provider rewards** — pool fee balances from supported activity.
+- **Emission** — broader subnet reward and injection flow.
+
+## Distinction from Yuma Consensus
+
+Liquidity provider rewards are returns earned from supplying liquidity to a subnet pool within a
+chosen price range. They name pool fee income from trading activity, not the recurring settlement
+step that converts validator weight submissions into emission shares
+([User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on each subnet. It reads
+the weight matrix from eligible validators, applies clipping and bonding, and converts the result
+into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission: Distribution](https://docs.learnbittensor.org/learn/emissions#distribution)).
+
+Earlier sections separate liquidity provider rewards from general subnet emissions. Pool fees
+accumulate from swaps inside a supplied range; Yuma settles evaluation signals from eligible
+validators on that netuid—not the LP position balance itself
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+Readers should treat liquidity provider rewards as pool-trading fee vocabulary, and Yuma as the
+epoch-boundary mechanism that allocates subnet rewards from consensus while validators remain
+active.
+
+- **Liquidity provider rewards** — returns from pool liquidity provision.
+- **Yuma Consensus** — epoch-boundary settlement from eligible validator weights to emission shares.
 
 ## Reader Boundary
 
 This page defines the concept at a high level and is not financial advice. What a position actually
-earns depends on live trading activity, the chosen range, and prices, all of which change over time.
-The durable point is the shape of the reward: a provider is paid in fees out of the activity its
-liquidity supports.
-
-References: [User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)
-
-## Liquidity Fees Are Separate From Emission Payouts
-
-Subnet [incentives](https://docs.learnbittensor.org/resources/glossary#incentives) flow to miners
-and validators through [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
-ranking and tempo distribution. Liquidity provider rewards instead come from trading fees collected
-inside a supplied price range. Fee income and emission shares follow different documented paths.
-
-A provider can therefore earn from pool activity without receiving miner or validator emission
-allocations. Reading liquidity rewards next to emission material keeps the two income sources
-separate ([Emission](https://docs.learnbittensor.org/learn/emissions)).
-
-References: [User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions),
-[Emission](https://docs.learnbittensor.org/learn/emissions)
-
-## Staking Conversions Drive Much of the Fee Flow
-
-[Understanding Slippage](https://docs.learnbittensor.org/learn/slippage) describes staking and
-unstaking as conversions that pass through subnet pool reserves. Positions accumulate fees when that
-activity falls inside the provider's range, so reward size depends on how much delegation traffic
-moves through the supplied liquidity.
-
-Swaps are not the only source of pool movement. Staking and unstaking use the same reserve pair, and
-concentrated positions collect fees only from activity that crosses their chosen bounds
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
-
-References: [Understanding Slippage](https://docs.learnbittensor.org/learn/slippage),
-[User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)
-
-## Accumulated Fees Stay in the Position Until Withdrawn
-
-[User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions) describes fees
-building up inside a position as activity passes through it. A provider later withdraws those
-accumulated fees to their wallet rather than receiving them as automatic emission credits.
-
-That structure keeps liquidity income in pool-fee vocabulary. The reward is a balance accrued inside
-the position from supported trading and staking activity, distinct from consensus dividends paid
-through subnet emission
-([Glossary: Liquidity Positions](https://docs.learnbittensor.org/resources/glossary#liquidity-positions)).
-
-References: [User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions),
-[Glossary: Liquidity Positions](https://docs.learnbittensor.org/resources/glossary#liquidity-positions)
+earns depends on live trading activity, the chosen range, and prices at the time of observation
+([User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)).
 
 ## Further Reading
 
 - [User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)
-- [Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)
+- [Understanding Subnets: Liquidity pools](https://docs.learnbittensor.org/subnets/understanding-subnets#liquidity-pools)
+- [Understanding Slippage](https://docs.learnbittensor.org/learn/slippage)
+- [Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)

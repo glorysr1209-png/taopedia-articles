@@ -8,6 +8,8 @@ infoboxCaption: TAO-denominated reserve quote for a subnet alpha token.
 infoboxRows:
   - label: Context
     value: Subnet liquidity
+  - label: Example
+    value: netuid 1
   - label: Asset priced
     value: Subnet alpha token
   - label: Denominated in
@@ -19,204 +21,121 @@ infoboxRows:
 # Alpha Price
 
 Alpha price is the TAO-denominated price of a subnet alpha token in Bittensor's Dynamic TAO pool
-model. It comes from the relationship between a subnet's TAO reserve and alpha reserve: TAO reserve
-divided by alpha reserve gives the ideal alpha price for that subnet
+model. It comes from TAO reserve divided by alpha reserve in that subnet's paired pool
 ([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
 [Emission](https://docs.learnbittensor.org/learn/emissions)).
 
-The term is useful because it names a reserve-derived quote rather than a general market label. It
-answers what one unit of subnet alpha represents in TAO terms inside the subnet pool.
+## What It Represents
 
-## Pool Price Context
-
-Alpha price belongs to a subnet liquidity pool. Each subnet has a TAO side and a subnet-specific
-alpha side, and alpha price is read from the ratio between those two reserves
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
-
-That makes alpha price different from an exchange ticker or a fixed protocol constant. The stable
-concept is the pool ratio; concrete values belong to the reserve state being observed
-([Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection)).
-
-The formula is plain: alpha price is TAO reserve divided by alpha reserve, so it is quoted as TAO
-per alpha. Alpha reserve supplies the alpha side of that ratio, while TAO reserve supplies the TAO
-side.
-
-## Reserve Boundary
-
-Alpha outstanding sits outside this reserve ratio. It can matter for stake or supply context, but
-the alpha-price calculation described in the subnet overview uses alpha in reserve, not every unit
-of subnet alpha associated with the subnet
+On netuid 1, documentation describes alpha price as TAO reserve divided by alpha reserve in that
+subnet's pool. The quote uses alpha in reserve, not every unit of subnet alpha outstanding, and
+names a reserve-derived TAO-per-alpha reading rather than a market-cap-style supply measure
 ([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
 [Emission](https://docs.learnbittensor.org/learn/emissions)).
 
-That boundary keeps reserve vocabulary precise. Alpha price is a pool-reserve quote, not a
-market-cap-style supply measure and not a statement about every alpha token outside the pool.
-
-Alpha reserve is therefore central to the term. Without the reserve pair, alpha price loses the
-pool-specific context that makes it meaningful.
-
-## Subnet Scope
-
-Alpha tokens are subnet-specific, so alpha price is subnet-specific too. Two subnets can have
-different TAO and alpha reserves, which means they can have different alpha prices even when they
-share the same broader Dynamic TAO design
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
-[Emission](https://docs.learnbittensor.org/learn/emissions)).
-
-This boundary matters when comparing subnets. A price statement about one subnet does not
-automatically transfer to another subnet's pool, because each subnet has its own reserve pair and
-reserve history.
-
-Bittensor separates localnet, testnet, and mainnet environments. An alpha-price figure from one
-environment is not evidence for another environment's reserve state
+Examples tied to netuid 1 illustrate one subnet's reserve quote path. They should not be read as
+representing production pool state on another network
 ([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
 
-## Reserve Ratio and Slippage
-
-Alpha price and reserve ratio are closely related, but they are not the same phrase. The reserve
-ratio compares the TAO and alpha sides of the pool; alpha price reads that comparison as TAO per
-unit of alpha
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
-
-That distinction keeps tokenomics statements precise. A reserve statement says something about the
-pool's inputs. An alpha-price statement says something about the TAO-denominated quote implied by
-those inputs.
-
-Alpha price is an ideal reserve-based price, not the exact result of a conversion. Staking and
-unstaking interact with subnet reserves, and slippage accounts for the difference between a static
-pool quote and the amount received after a pool interaction
+Alpha price is an ideal reserve-based quote. Staking and unstaking can differ from the static ratio
+because slippage accounts for reserve changes during a pool interaction
 ([Understanding Slippage](https://docs.learnbittensor.org/learn/slippage)).
 
-Before a pool interaction, alpha price gives the reserve quote. Slippage explains the realized
-effect of an interaction that changes the reserves, which is why the received amount can differ from
-the static quote.
+## Distinction from Alpha Reserve
 
-## Emissions and Deregistration
+Alpha price is the TAO-per-alpha quote read from a subnet pool's reserves. Alpha reserve is the
+pool-held alpha-side amount that pairs with the TAO reserve to set that quote
+([Glossary: Alpha Price](https://docs.learnbittensor.org/resources/glossary#alpha-price),
+[Glossary: Alpha Reserve](https://docs.learnbittensor.org/resources/glossary#alpha-reserve)).
 
-Alpha price also appears in emission mechanics. When TAO is injected into a subnet reserve, alpha is
-injected into the alpha reserve in proportion to the price so the pool can grow without the
-injection itself changing that price
+- **Alpha price** — TAO-per-alpha quote from the reserve ratio.
+- **Alpha reserve** — alpha-side pool inventory in that ratio.
+
+Alpha reserve injection adds alpha in proportion to the subnet's current price so the pool can grow
+without the injection itself shifting that reserve quote
 ([Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection)).
+Cross-subnet TAO reserve injection is now flow-based, determined by net TAO inflows rather than
+token prices
+([Emission: Distribution across subnets](https://docs.learnbittensor.org/learn/emissions#distribution-across-subnets)).
 
-This connects alpha price to reserve growth without making it identical to rewards or allocations.
-Alpha price is the reserve-derived quote; emissions and reserve injections are mechanisms that can
-change the reserves around that quote ([Emission](https://docs.learnbittensor.org/learn/emissions)).
+## Distinction from Impermanent Loss
 
-Alpha price can also matter outside ordinary pool interpretation. Subnet deregistration uses a
-smoothed alpha-price signal when selecting among eligible subnets after the subnet limit is reached,
-so sustained low alpha price can become part of a removal-selection context
+Alpha price is the reserve quote; impermanent loss is the value drift a liquidity provider can bear
+as that quote moves away from where the provider entered
+([User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)).
+
+- **Alpha price** — TAO-per-alpha quote read from pool reserves.
+- **Impermanent loss** — drift cost as that quote moves.
+
+## Distinction from Price Discovery
+
+Price discovery is how trading and conversions settle a subnet's price through the pool. Alpha price
+is the resulting TAO-denominated quote at a given moment
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Slippage](https://docs.learnbittensor.org/learn/slippage)).
+
+- **Price discovery** — process that settles price through trading.
+- **Alpha price** — resulting TAO-denominated quote.
+
+## Distinction from Dynamic TAO
+
+Dynamic TAO is the tokenomics model with paired TAO and alpha reserves per subnet. Alpha price is
+the observed TAO-per-alpha quote from one subnet pool in that model
+([Glossary: Alpha Price](https://docs.learnbittensor.org/resources/glossary#alpha-price),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+- **Dynamic TAO** — subnet tokenomics model with paired reserves.
+- **Alpha price** — observed pool quote for alpha in context.
+
+## Distinction from Yuma Consensus
+
+Alpha price names a pool reserve quote. Yuma Consensus converts submitted validator weights into
+emission shares after evaluation completes
+([Glossary: Alpha Price](https://docs.learnbittensor.org/resources/glossary#alpha-price),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+- **Alpha price** — observed pool value for alpha in context.
+- **Yuma Consensus** — on-chain weight aggregation that settles emissions.
+
+## Distinction from Root Subnet
+
+Subnet zero, also called the root subnet, does not maintain its own alpha currency or paired
+TAO-and-alpha reserve pool like alpha subnets do
+([Glossary: Root Subnet](https://docs.learnbittensor.org/resources/glossary#root-subnetsubnet-zero),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+- **Alpha price** — TAO-per-alpha quote from an alpha subnet pool.
+- **Root subnet** — TAO stake context without an alpha reserve pair.
+
+Alpha price vocabulary applies to numbered alpha subnets, not to root staking comparisons.
+
+Subnet deregistration still uses a smoothed alpha-price signal when selecting among eligible subnets
+after the subnet limit is reached
 ([Subnet Deregistration](https://docs.learnbittensor.org/subnets/subnet-deregistration),
-[Exponential Moving Averages](https://docs.learnbittensor.org/learn/ema)).
-
-The important boundary is that this is not a general subnet ranking. In that mechanism, the
-selection signal uses an exponential moving average of alpha price and applies only within the
-eligibility rules for deregistration.
+[Emission: De-registration remains price-based](https://docs.learnbittensor.org/learn/emissions#note-de-registration-remains-price-based)).
 
 ## Reader Boundary
 
 Alpha price is a pool-derived tokenomics concept. It is not an operator instruction, an execution
-amount, or a universal comparison across all subnets. It explains how TAO reserve and alpha reserve
-combine into a subnet-specific TAO-denominated quote
+amount, or a universal comparison across all subnets. Specific values belong to the network, subnet,
+and reserve state being observed
 ([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
 
-Reserve-derived concepts explain how the system interprets pool state. Specific values belong to the
-network, subnet, and reserve state being observed, while the article explains the vocabulary used to
-interpret those values.
+## Distinction from TAO Reserve
 
-## Environment Boundary
+Alpha price and the TAO reserve relate as a derived ratio and one of its inputs. The TAO reserve is
+the TAO-side balance in a subnet's liquidity pool; alpha price is the pool price obtained from the
+ratio of the TAO reserve to the alpha reserve, so a change in the TAO reserve moves the alpha price
+rather than being the price itself
+([Emission: TAO reserve injection](https://docs.learnbittensor.org/learn/emissions#tao-reserve-injection),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
 
-Bittensor separates mainnet, testnet, and localnet environments. Alpha-price examples from one
-environment should not be treated as evidence for another because subnet reserves, pool history, and
-network conditions can differ
-([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
-[Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)).
-
-Localnet examples are isolated development examples. Testnet examples are shared non-production
-examples. Mainnet alpha-price interpretation concerns production Dynamic TAO behavior.
-
-## Related articles
-
-- [Dynamic TAO](https://docs.learnbittensor.org/learn/introduction#dynamic-tao)
-- [Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)
-
-## Network Sum Shapes Alpha Injection
-
-The official
-[Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection)
-documentation explains that alpha reserve injection keeps each subnet pool growing without shifting
-its reserve quote. After that price-proportional step is worked through, the alpha actually injected
-into one subnet divides by the sum of alpha prices across all subnets in the set.
-
-That network-wide sum is what makes one subnet's alpha price a cross-subnet input rather than a
-purely local reserve reading. A higher alpha price in one pool increases that pool's share of the
-denominator, while a lower price leaves more room for other subnets in the same injection step
-([Emission](https://docs.learnbittensor.org/learn/emissions)).
-
-This is separate from the per-subnet rule that matched TAO and alpha reserve growth at the current
-price. The local rule preserves the reserve ratio inside one pool; the summed-prices step decides
-how much alpha reserve injection each eligible subnet receives from the same network-wide injection
-context ([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
-
-References:
-[Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection),
-[Emission](https://docs.learnbittensor.org/learn/emissions)
-
-## Deregistration Keeps a Price Signal
-
-Bittensor now distributes TAO reserve injection across subnets using flow-based emissions, where net
-TAO staking activity helps determine each subnet's injection share
-([Emission: Distribution across subnets](https://docs.learnbittensor.org/learn/emissions#distribution-across-subnets)).
-Official emission documentation also states that subnet deregistration remains price-based even
-after that transition
-([Emission: De-registration remains price-based](https://docs.learnbittensor.org/learn/emissions#note-de-registration-remains-price-based)).
-
-Under the documented removal rule, the eligible subnet with the lowest exponential moving average of
-alpha price is the removal candidate when the subnet cap is full
-([Subnet Deregistration](https://docs.learnbittensor.org/subnets/subnet-deregistration),
-[Exponential Moving Averages](https://docs.learnbittensor.org/learn/ema)). The smoothed alpha-price
-signal therefore still matters for slot turnover even when cross-subnet injection no longer follows
-the earlier price-weighted allocation model.
-
-That split keeps two questions apart. Flow-based emissions compare subnets for reserve injection
-using staking movement, while deregistration still compares eligible subnets using a smoothed
-alpha-price history. A subnet's alpha price can influence removal selection without acting as the
-current cross-subnet injection allocator
-([Emission](https://docs.learnbittensor.org/learn/emissions)).
-
-References:
-[Emission: De-registration remains price-based](https://docs.learnbittensor.org/learn/emissions#note-de-registration-remains-price-based),
-[Subnet Deregistration](https://docs.learnbittensor.org/subnets/subnet-deregistration)
-
-## Root Subnet Has No Alpha Price
-
-The
-[Glossary: Root Subnet](https://docs.learnbittensor.org/resources/glossary#root-subnetsubnet-zero)
-and subnet overview describe subnet zero, also called the root subnet, as the only subnet without
-its own alpha currency. Root validators receive TAO stake rather than a paired TAO-and-alpha reserve
-pool like alpha subnets maintain
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
-
-Without that paired reserve structure, alpha price vocabulary does not apply to root staking
-context. Alpha price names a TAO-per-alpha quote derived from TAO reserve divided by alpha reserve
-inside an alpha subnet pool, and root does not run that pool pairing
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
-
-Root comparisons therefore belong with subnet-agnostic TAO stake language rather than with
-alpha-price examples drawn from numbered alpha subnets. When prose moves from root staking to
-alpha-subnet tokenomics, the reserve-quote term should be reattached to the specific subnet pool
-being discussed.
-
-References: [Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
-[Glossary: Root Subnet](https://docs.learnbittensor.org/resources/glossary#root-subnetsubnet-zero)
+- **TAO reserve** — the TAO-side pool balance that forms the numerator of the price ratio.
+- **Alpha price** — the pool price derived from the TAO-to-alpha reserve ratio.
 
 ## Further Reading
 
-- [Glossary: Alpha Price](https://docs.learnbittensor.org/resources/glossary#alpha-price)
-- [Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)
-- [Emission](https://docs.learnbittensor.org/learn/emissions)
+- [Understanding Subnets: Price/rate of alpha tokens](https://docs.learnbittensor.org/subnets/understanding-subnets#pricerate-of-alpha-tokens)
 - [Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection)
 - [Understanding Slippage](https://docs.learnbittensor.org/learn/slippage)
 - [Subnet Deregistration](https://docs.learnbittensor.org/subnets/subnet-deregistration)
-- [Exponential Moving Averages](https://docs.learnbittensor.org/learn/ema)
-- [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)
-- [Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)

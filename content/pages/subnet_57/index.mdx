@@ -18,22 +18,6 @@ subnet is live with 192 registered neurons.
 
 Live subnet data is available on [TaoStats](https://taostats.io/subnets/57).
 
-## Relationship to Yuma Consensus
-
-Subnet 57 is registered on Bittensor and would use
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert validator weight
-vectors into the emission shares distributed to miners and validators within the subnet each tempo.
-The [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) documentation describes
-how validator weight submissions are aggregated into consensus weights for each miner registered on
-the subnet.
-
-Because the `SubnetIdentitiesV3` record for Subnet 57 is null on Finney with no registered project
-name, repository, or description, no source-backed description of how validators score miners or
-what weight vectors represent is available. The
-[Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes how consensus
-weights determine each participant's share of the subnet's accumulated emission each tempo, and
-those mechanics apply to Subnet 57 once a source-backed incentive mechanism is established.
-
 ## Development Stage Context
 
 The
@@ -46,6 +30,35 @@ On mainnet, Subnet 57 is registered as the live production subnet at netuid 57. 
 [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. Participation examples or emission outcomes from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Miner and Validator Roles
+
+Subnet 57 operates under the standard Bittensor two-role structure. Miners supply the subnet's
+capability and validators evaluate those contributions and set weights. Reward distribution follows
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus), whose consensus weights then
+help determine per-tempo [emissions](https://docs.learnbittensor.org/learn/emissions).
+
+## Distinction from Yuma Consensus
+
+Subnet 57 is an active netuid with no registered identity metadata on Finney. Yuma Consensus is the
+separate mechanism that converts validator weight submissions into emission shares each tempo
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+- **Subnet 57** — netuid slot without registered project identity.
+- **Yuma Consensus** — mechanism that turns validator weights into emission shares.
+
+## Reader Boundary
+
+Subnet 57 should not be read as generic Bittensor subnet documentation, a description of a specific
+project, or an endorsement of any particular off-chain mechanism. Its on-chain identity metadata is
+null on Finney, so Taopedia cannot cite a registered name, repository, website, or description.
+
+Until a source-backed identity is registered, the only reliable reader-facing facts are that netuid
+57 exists on-chain, emits according to normal Bittensor rules, and uses Yuma Consensus to transform
+validator weights into emissions
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
 
 ## Further Reading
 

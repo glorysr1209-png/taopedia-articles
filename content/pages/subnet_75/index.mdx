@@ -32,7 +32,8 @@ compute resources, manage task execution, and report resource availability and p
 Validators verify network operations and collect performance data. The README also says validators
 monitor storage and compute usage and help manage replication and task assignment. At the Bittensor
 level, validator weights are processed through
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus).
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus), which helps determine
+per-tempo [emissions](https://docs.learnbittensor.org/learn/emissions).
 
 ## Storage Placement Context
 
@@ -64,21 +65,6 @@ Live SN75 subnet data is available on [TaoStats](https://taostats.io/subnets/75)
 storage, compute, and placement details in this article come from the Hippius website, README, and
 incentives guide rather than from live identity fields.
 
-## Relationship to Yuma Consensus
-
-Subnet 75 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert the
-storage-and-compute performance weight vectors that validators submit into the emission shares
-distributed to miners and validators within the subnet each tempo. The linked documentation
-describes how validator weight submissions are aggregated into consensus weights for each miner
-registered on the subnet.
-
-In Hippius's context, validators verify network operations, collect performance data, and score
-storage miners by family-wide pin success, storage share, and temporal smoothing, then translate
-those scores into weight vectors for the subnet. The
-[Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes how those
-consensus weights determine each participant's share of the subnet's accumulated emission each
-tempo.
-
 ## Development Stage Context
 
 The
@@ -91,6 +77,30 @@ On mainnet, Subnet 75 is registered as the live production subnet at netuid 75. 
 [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. Participation examples or emission outcomes from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Distinction from Yuma Consensus
+
+Hippius on netuid 75 runs a blockchain-backed cloud subnet for decentralized storage, virtual
+machines, and applications. That subnet scoring produces the validator weights Yuma Consensus later
+aggregates into emission shares each tempo; it does not replace Yuma's role in turning submitted
+weights into miner and validator emissions
+([Hippius README source](https://raw.githubusercontent.com/thenervelab/thebrain/main/README.md),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[emissions](https://docs.learnbittensor.org/learn/emissions),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+## Reader Boundary
+
+Subnet 75 Hippius should not be read as generic Bittensor subnet documentation, a centralized cloud
+provider, or a durability or uptime guarantee. It names one subnet's blockchain-backed decentralized
+cloud — IPFS-based storage and virtualized compute coordinated across storage miners and compute
+miners — on netuid 75 ([Hippius site — hippius.com](https://hippius.com/),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
+
+Miners report storage capacity, file health, and replication or compute performance that the subnet
+measures, so the article describes the coordinated resource model rather than a commitment that any
+file or task is permanently available.
 
 ## Further Reading
 

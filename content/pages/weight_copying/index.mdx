@@ -27,220 +27,167 @@ performance
 ([Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor),
 [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-The term is about the source of a weight signal. Agreement between validators is not the issue by
-itself; the concern is dependence on copied information rather than independent subnet evaluation.
+## What It Represents
 
-That makes weight copying an input-quality problem. The copied signal can enter the same
-validator-weight path as an independently produced signal, but it contributes less new information
-about miner performance
-([Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights),
-[Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor)).
+Weight copying names dependence on another validator's published scores rather than independent
+miner evaluation. Copied signals can enter the same validator-weight path as honest signals but
+contribute less new information; Commit Reveal and consensus-based weights are documented defenses
+that reduce the value of copied or stale weights
+([Glossary: Weight Vector](https://docs.learnbittensor.org/resources/glossary#weight-vector),
+[Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
+[Consensus-based Weights](https://docs.learnbittensor.org/concepts/consensus-based-weights)).
 
-## Independent Evaluation
-
-Independent validator evaluation gives a subnet multiple assessments of miner performance. When a
-validator copies another validator's weights, the copied signal can look like another assessment
-without adding new information about the miners
+Similar weight patterns do not automatically show copying. Provenance, not similarity, separates
+independent evaluation from reuse of visible scores
 ([Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor)).
 
-That weakens the evaluation layer that downstream consensus receives. The important distinction is
-evaluation independence, not whether two validators happen to produce similar rankings.
+Examples tied to netuid 1 illustrate one subnet's weight-visibility path. They should not be read as
+representing production consensus behavior on another network
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
 
-This is why weight copying belongs near validator-weight vocabulary. Validator weights are useful
-because they represent miner-work evaluation; copied weights weaken that input quality
-([Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights),
-[Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor)).
+## Distinction from Similar Validator Rankings
 
-Independent evaluation is still allowed to converge. Two validators can evaluate the same miner work
-and reach similar conclusions; weight copying is the failure mode where similarity comes from
-dependence on another validator's information.
-
-## Consensus Impact
-
-Weight copying matters because validator weights are inputs to consensus. Yuma Consensus aggregates
-validator rankings of miner performance into incentive and dividend outcomes, so copied weights can
-make the input set less independent than it appears
-([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
-[Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor)).
-
-This places weight copying in consensus vocabulary rather than only validator-behavior vocabulary.
-The risk is not only that a validator avoids work; it is that copied signals can reduce the quality
-of information available to consensus.
-
-Rank, trust, and validator trust are downstream terms. Weight copying affects the quality of the
-validator-weight inputs that are later filtered and aggregated into those consensus readings
-([Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank),
-[Glossary: Trust](https://docs.learnbittensor.org/resources/glossary#trust),
-[Glossary: Validator Trust](https://docs.learnbittensor.org/resources/glossary#validator-trust)).
-
-This keeps the problem upstream of final outcomes. A rank or trust result is not itself a
-weight-copying finding; it is a later consensus reading that depends on the submitted weight inputs.
-
-## Delayed Visibility
-
-Delayed visibility is one defense against copied weights. Commit Reveal separates commitment to
-weights from later visibility, which reduces the value of copying recently visible weight
-information ([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
-[Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor)).
-
-The useful idea is timing. If a validator cannot immediately see and reuse another validator's
-weight information, copied weights become less useful as a substitute for independent scoring.
-
-Delayed visibility does not change what validator weights are. It changes when weight information
-can be observed, which matters because copied weights depend on visibility
-([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
-[Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights)).
-
-Drand time-lock encryption sits next to this visibility defense. It helps keep committed weights
-unreadable until the relevant reveal timing, which supports Commit Reveal's copied-weight protection
-([Glossary: Drand/time-lock encryption](https://docs.learnbittensor.org/resources/glossary#drandtime-lock-encryption),
-[Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal)).
-
-## Consensus-Based Weights
-
-Consensus-based weights, also described through liquid alpha, are another related defense. They
-adjust bonds around consensus alignment, while the weight-copying reference places the mechanism
-beside delayed visibility as a response to copied or stale weights
-([Consensus-based Weights](https://docs.learnbittensor.org/concepts/consensus-based-weights),
-[Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor)).
-
-Delayed visibility and consensus-based weights address different parts of the same problem. One
-limits the usefulness of copying fresh weight information; the other changes how aligned or stale
-signals affect validator bond outcomes.
-
-The connection is consensus quality. Both ideas make copied or stale weights less attractive than
-independent, timely miner evaluation.
-
-## Evidence Limits
-
-Similar weight patterns do not automatically show copying. The weight-copying problem concerns
-dependence on copied or derived weights, while honest validators can still converge when they
-evaluate miner performance similarly
+Honest validators can evaluate the same miner work independently and still converge. Weight copying
+is dependence on another validator's published scores rather than independent evaluation
 ([Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor),
 [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-That keeps interpretation precise. Weight copying is about lack of independent evaluation, not a
-general label for every similar-looking validator score.
+- **Similar rankings** — independent validators reaching similar conclusions from miner work.
+- **Weight copying** — reusing another validator's visible scores without independent evaluation.
 
-A similar rank or trust outcome does not by itself identify weight copying. The term concerns how
-the validator-weight information was produced.
+## Distinction from Validator Trust
 
-## Weight Signal
-
-Weight copying stays separate from the weight signal itself. Validator weights are the signals used
-for consensus, while weight copying names a failure mode in how those signals may be produced
-([Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights),
+Validator trust measures how consistently a validator's clipped weights align with consensus over
+time. Weight copying reuses visible weight signals instead of independently evaluating miners
+([Glossary: Validator Trust](https://docs.learnbittensor.org/resources/glossary#validator-trust),
 [Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor)).
 
-This distinction separates a normal consensus input from a risk affecting the quality of that input.
-Validator-weight language covers the signal type; weight-copying language covers dependence on
-copied information.
+- **Validator trust** — consensus-alignment measure over time.
+- **Weight copying** — reusing published scores rather than independent evaluation.
+
+## Distinction from Collusion
+
+Weight copying is dependence on another validator's published scores. Collusion is validators
+coordinating inflated weights toward chosen targets
+([Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor),
+[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
+
+- **Weight copying** — dependence on another validator's published scores.
+- **Collusion** — coordinated inflation toward favored miners.
+
+## Distinction from Self-Weighting
+
+Self-weighting is one validator inflating weights for entities it controls. Weight copying reuses
+another validator's visible signals rather than favoring one's own miners directly
+([Yuma Consensus: Clipping excess weights](https://docs.learnbittensor.org/learn/yuma-consensus#clipping-excess-weights),
+[Glossary: Weight Copying](https://docs.learnbittensor.org/resources/glossary#weight-copying)).
+
+- **Self-weighting** — one validator inflating weights for entities it controls.
+- **Weight copying** — reusing another validator's visible scores without independent evaluation.
+
+## Distinction from Commit Reveal
+
+Commit reveal delays when fresh validator weights become readable. Weight copying is the problem
+where a validator reuses another validator's visible weight information instead of evaluating miners
+independently ([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
+[Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor)).
+
+- **Commit reveal** — mechanism that delays weight visibility to reduce copying.
+- **Weight copying** — dependence on copied signals once they are visible.
+
+## Distinction from Yuma Consensus
+
+Weight copying names whether a validator derived its submitted scores from independent miner
+evaluation or from another validator's visible signals. That evaluation-integrity question is
+separate from the tempo pass that aggregates submitted weights into emission shares
+([Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor),
+[Glossary: Weight Vector](https://docs.learnbittensor.org/resources/glossary#weight-vector)).
+
+Yuma Consensus combines many validator submissions into rank and credited outcomes when the epoch
+closes on the selected netuid
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Copied weights may still enter aggregation. Weight copying describes how those signals were
+produced; Yuma describes how included submissions settle into miner incentives and validator
+dividends
+([Consensus-based Weights](https://docs.learnbittensor.org/concepts/consensus-based-weights)).
+
+- **Weight copying** — reuse of visible scores instead of independent evaluation.
+- **Yuma Consensus** — tempo step that turns submitted weights into emission shares.
+
+## Distinction from Consensus Score
+
+Weight copying is when a validator submits another validator's weights instead of evaluating miners
+itself. Consensus score is the stake-weighted benchmark those submitted weights are measured against
+([Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+- **Weight copying** — dependence on another validator's signal.
+- **Consensus score** — stake-weighted alignment benchmark used in clipping.
+
+## Distinction from Consensus-Based Weights
+
+Consensus-based weights adjust validator bonds around consensus alignment as a copier deterrent.
+Weight copying names dependence on another validator's published scores
+([Consensus-based Weights](https://docs.learnbittensor.org/concepts/consensus-based-weights),
+[Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor)).
+
+- **Weight copying** — upstream provenance failure in how scores were formed.
+- **Consensus-based weights** — bond adjustment that reduces value of copied or stale signals.
+
+## Distinction from Weight Setting
+
+Weight setting is the validator action of assigning scores to miners. Weight copying is dependence
+on another validator's published scores instead of performing that evaluation
+([Glossary: Weight Vector](https://docs.learnbittensor.org/resources/glossary#weight-vector),
+[Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor)).
+
+- **Weight setting** — validator action of assigning miner scores.
+- **Weight copying** — reusing another validator's scores instead of independent evaluation.
+
+## Distinction from Commit Reveal Period
+
+Commit reveal period is the hyperparameter count of tempos before committed validator weights are
+revealed. Weight copying is the problem where validators reuse visible weight signals instead of
+evaluating miner work independently
+([Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters),
+[Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor)).
+
+- **Commit reveal period** — tempos before committed weights become visible.
+- **Weight copying** — reusing visible weights instead of independent evaluation.
+
+## Distinction from Drand Time-Lock Encryption
+
+Weight copying is the problem of reusing public weight signals instead of evaluating independently.
+Drand time-lock encryption conceals committed weights until a later round to reduce that copying
+window
+([The Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor),
+[Glossary: Drand/time-lock encryption](https://docs.learnbittensor.org/resources/glossary#drandtime-lock-encryption)).
+
+- **Weight copying** — the problem of reusing public weight signals.
+- **Drand time-lock encryption** — timing tool that conceals weights to reduce it.
 
 ## Reader Boundary
 
 Weight copying should not be read as a synonym for agreement, rank, trust, validator trust, or every
-repeated-looking score. It names a consensus-quality risk where one validator's submitted weights
-depend on another validator's weight information rather than on independent miner evaluation
+repeated-looking score. It names a consensus-quality risk where submitted weights depend on another
+validator's weight information rather than on independent miner evaluation
 ([Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor),
 [Glossary: Weight Copying](https://docs.learnbittensor.org/resources/glossary#weight-copying)).
 
-The useful boundary is evaluation independence. Similar-looking validator scores can still come from
-honest convergence; weight copying concerns dependence on copied or derived weight information
-([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+## Distinction from Trust
 
-## Independent Agreement Is Not Weight Copying
+Weight copying and trust sit on different sides of consensus quality. Weight copying is a
+freeloading strategy where a validator replicates other validators' published weights instead of
+evaluating miners, while trust is a legitimate consensus metric describing how broadly a miner's
+weight is supported across validators
+([Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor),
+[Glossary: Trust](https://docs.learnbittensor.org/resources/glossary#trust),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-Honest validators can evaluate the same miner work and reach similar rankings without copying one
-another's visible scores. Weight copying concerns lack of independent evaluation, not every case of
-validator agreement
-([Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor)).
-
-For readers, a similar rank or trust outcome does not by itself identify weight copying. The term
-concerns how the validator-weight information was produced.
-
-## Defenses Address Visibility and Bond Alignment
-
-Commit Reveal limits when committed weights become visible, while consensus-based weights adjust
-bonds around consensus alignment. Both reduce the value of copied or stale signals, but they address
-different parts of the same input-quality problem
-([Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
-[Consensus-based Weights](https://docs.learnbittensor.org/concepts/consensus-based-weights)).
-
-## Public Weights Create the Copying Risk
-
-Commit Reveal documentation explains that each validator's weight vector on a subnet joins others in
-a weight matrix. That matrix feeds
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus), which turns
-[validator weights](https://docs.learnbittensor.org/resources/glossary#validator-weights) into
-incentive and dividend outcomes for the subnet.
-
-The matrix must remain public information. Official documentation says this visibility is required
-so [emissions](https://docs.learnbittensor.org/resources/glossary#emissions) across the Bittensor
-platform can be transparently fair. Transparent reward accounting and open validator scores are
-linked design goals, not optional extras.
-
-That openness is also what makes weight copying possible. When recent validator scores are readable,
-one validator can substitute another validator's visible evaluation for independent miner
-assessment. Weight copying therefore arises from the same transparency property that lets
-participants audit how rewards were assigned.
-
-The documentation ties that behavior to unfair reward paths and weaker validation quality. A subnet
-that relies on visible consensus inputs must also manage the incentive to copy those inputs instead
-of performing fresh evaluation work that supports better
-[digital commodities](https://docs.learnbittensor.org/resources/glossary#digital-commodity).
-
-References: [Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
-[Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor)
-
-## Stake-Weighted Prediction Can Outperform Honest Scoring
-
-Weight-copying documentation describes a profitable copying pattern in which validators submit
-weights designed to maximize alignment with Yuma Consensus. One described approach uses the
-stake-weighted median of other validators' miner scores to predict the consensus that will form,
-using the [consensus score](https://docs.learnbittensor.org/resources/glossary#consensus-score)
-framing from official glossary language.
-
-Yuma Consensus rewards validators based on how closely their submitted weights align with emerging
-consensus. A copier who forecasts that consensus from stake-weighted aggregation can therefore
-appear better aligned than an honest validator who evaluates miners independently and disagrees with
-peers on some scores.
-
-Official documentation states that optimized copiers can achieve higher validator dividends per
-stake than honest validators. Weight copying can become more profitable than evaluation work when
-visible consensus is predictable from aggregated scores, not merely cheaper in operational effort.
-
-That profitability gap is part of why subnet owners are expected to configure defenses such as
-Commit Reveal. Independent validation must remain the stronger economic path if subnets are to keep
-producing quality digital commodities.
-
-References:
-[Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor),
-[Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score)
-
-## Concealed Weights Wait Outside Consensus
-
-Commit Reveal adds a waiting interval between when a validator commits weights and when those
-weights become public. During that interval, committed weights stay encrypted on chain and are
-therefore not included in Yuma Consensus.
-
-After the concealment interval elapses, the weights are revealed and then enter Yuma Consensus for
-the next epoch calculation, the same role they would have played if submitted without concealment.
-The validator-weight path therefore has a hidden commitment phase followed by a consensus-input
-phase.
-
-That timing boundary is different from merely hiding scores from human observers. Concealed weights
-are excluded from the aggregation step that turns validator signals into
-[rank](https://docs.learnbittensor.org/resources/glossary#rank),
-[trust](https://docs.learnbittensor.org/resources/glossary#trust), and emission outcomes until
-reveal completes.
-
-Copiers looking for a current consensus input cannot treat another validator's still-concealed
-commitment as live consensus material, because those weights have not yet entered the Yuma
-calculation window for the relevant
-[tempo](https://docs.learnbittensor.org/resources/glossary#tempo).
-
-References: [Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal),
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
+- **Weight copying** — a strategy that imitates others' weights instead of evaluating.
+- **Trust** — a consensus metric for how broadly a miner's weight is supported.
 
 ## Further Reading
 
@@ -248,9 +195,3 @@ References: [Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reve
 - [Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal)
 - [Consensus-based Weights](https://docs.learnbittensor.org/concepts/consensus-based-weights)
 - [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
-- [Glossary: Weight Copying](https://docs.learnbittensor.org/resources/glossary#weight-copying)
-- [Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights)
-- [Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank)
-- [Glossary: Trust](https://docs.learnbittensor.org/resources/glossary#trust)
-- [Glossary: Validator Trust](https://docs.learnbittensor.org/resources/glossary#validator-trust)
-- [Glossary: Drand/time-lock encryption](https://docs.learnbittensor.org/resources/glossary#drandtime-lock-encryption)

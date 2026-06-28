@@ -23,60 +23,135 @@ infoboxRows:
 Staking is the process of attaching TAO support to a validator in Bittensor
 ([Glossary: Staking](https://docs.learnbittensor.org/resources/glossary#staking),
 [Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
-It is process vocabulary. Stake is the related amount vocabulary after support is attached
+
+## What It Represents
+
+Staking is process vocabulary. Stake is the related amount vocabulary after support is attached
 ([Glossary: Stake](https://docs.learnbittensor.org/resources/glossary#stake)).
 
-The term should stay tied to validator support. It is not a validator recommendation, balance
-report, fee explanation, or full staking guide.
-
-## Validator Support
-
-Staking is read through the relationship between a TAO holder and a validator. Delegation describes
-staking TAO to a validator, while staking is the broader process name
-([Glossary: Delegation](https://docs.learnbittensor.org/resources/glossary#delegation),
+The term names validator support, not a validator recommendation, balance report, fee explanation,
+or full staking guide. Delegation describes staking TAO to a validator; staking is the broader
+process name ([Glossary: Delegation](https://docs.learnbittensor.org/resources/glossary#delegation),
 [Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
 
-This makes staking different from the validator role itself. The validator performs validation;
-staking attaches support to that validator's subnet position.
+Staking examples depend on which network you connect to. Delegation and stake-weight readings from
+one environment should not be read as production behavior on another
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
 
-That distinction also keeps staking separate from the resulting stake amount. The process attaches
-support; the amount records the support after the process has happened.
+## Distinction from Delegation
 
-## Stake and Stake Weight
+Staking names attaching TAO support to a validator hotkey. Delegation names the recorded support
+relationship behind that hotkey
+([Glossary: Staking](https://docs.learnbittensor.org/resources/glossary#staking),
+[Glossary: Delegation](https://docs.learnbittensor.org/resources/glossary#delegation)).
 
-Staking and stake are closely related but not identical. Staking names the process, while stake
-names the associated token amount after support is attached to a validator position
-([Glossary: Stake](https://docs.learnbittensor.org/resources/glossary#stake),
+- **Staking** — the action of attaching TAO support.
+- **Delegation** — the recorded support relationship behind a hotkey.
+
+## Distinction from Stake
+
+Stake names the amount of tokens delegated to a validator. Staking names the process of attaching
+that support ([Glossary: Stake](https://docs.learnbittensor.org/resources/glossary#stake),
 [Glossary: Staking](https://docs.learnbittensor.org/resources/glossary#staking)).
 
-Stake weight is another related term. It is the interpreted stake measure used for validator
-consensus power and emissions in a subnet
-([Glossary: Stake Weight](https://docs.learnbittensor.org/resources/glossary#stake-weight),
-[Understanding Subnets: Validator stake weight](https://docs.learnbittensor.org/subnets/understanding-subnets#validator-stake-weight)).
+- **Staking** — the process of attaching support.
+- **Stake** — the token amount after support is attached.
 
-The useful boundary is process, amount, and weighting: staking attaches support, stake names the
-attached amount, and stake weight is the downstream consensus measure.
+## Distinction from Effective Stake
 
-## Consensus Context
+Effective stake names the combined delegate-owned and delegated TAO behind a hotkey. Staking names
+the act of adding that support
+([Glossary: Effective Stake](https://docs.learnbittensor.org/resources/glossary#effective-stake)).
 
-Staking matters because validator stake contributes to consensus and emissions. Bittensor consensus
-uses validator signals and stake context when calculating subnet emissions
-([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
-[Emission](https://docs.learnbittensor.org/learn/emissions)).
+- **Staking** — the act of adding support behind a hotkey.
+- **Effective stake** — the combined TAO total behind that hotkey.
 
-That does not turn staking into an emissions calculation. Staking names the support process; reward
-outcomes still depend on validator behavior, subnet context, and the broader emission system.
+## Distinction from Stake Weight
 
-## Autostaking Context
+Stake weight is the interpreted stake measure used for validator consensus power and emissions in a
+subnet ([Glossary: Stake Weight](https://docs.learnbittensor.org/resources/glossary#stake-weight),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets#validator-stake-weight)).
 
-Staking and autostaking describe related paths for attaching support. Staking is the general process
-of attaching TAO support to a validator, while autostaking routes miner emissions into a staking
-position automatically
+- **Staking** — attaches support behind a validator.
+- **Stake weight** — the downstream consensus measure derived from stake.
+
+## Distinction from Delegate Stake
+
+Delegate stake names only the TAO a validator stakes from their own holdings. Staking names the
+broader act of attaching support behind a hotkey
+([Glossary: Delegate Stake](https://docs.learnbittensor.org/resources/glossary#delegate-stake)).
+
+- **Staking** — the broader act of attaching support behind a hotkey.
+- **Delegate stake** — validator-owned TAO staked from their own holdings.
+
+## Distinction from Liquidity Positions
+
+Liquidity positions commit range-based TAO and alpha depth inside a subnet pool. Staking converts
+TAO through the pool into a delegated validator position
+([User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions),
+[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
+
+- **Staking** — delegation action through pool conversion.
+- **Liquidity positions** — range-based pool depth commitment.
+
+## Distinction from Slippage
+
+Slippage names the conversion gap when TAO moves through a subnet pool. Staking names the delegation
+action that triggers that pool move
+([Understanding Slippage](https://docs.learnbittensor.org/learn/slippage)).
+
+- **Staking** — the delegation intent behind pool conversion.
+- **Slippage** — the received-amount difference on that conversion.
+
+## Distinction from Dividends
+
+Dividends name validator-side rewards from consensus outcomes. Staking names how TAO support is
+attached behind a validator hotkey
+([Glossary: Emission](https://docs.learnbittensor.org/resources/glossary#emission),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+- **Staking** — support attachment behind a validator hotkey.
+- **Dividends** — validator-side rewards from consensus outcomes.
+
+## Distinction from Moving Stake
+
+Staking adds new TAO to a validator's hotkey on a subnet. Moving stake rearranges stake already
+delegated to a different hotkey and/or subnet
+([Glossary: Staking](https://docs.learnbittensor.org/resources/glossary#staking),
+[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
+
+- **Staking** — brings new value into a delegated position.
+- **Moving stake** — re-points an existing attachment without adding fresh TAO.
+
+## Distinction from TAO Reserve
+
+Staking routes TAO into subnet alpha through paired reserves. The TAO reserve is the pool quantity
+that action shifts
+([Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+- **Staking** — the delegation action behind pool conversion.
+- **TAO reserve** — the pool quantity that action can move.
+
+## Distinction from Yuma Consensus
+
+Staking names where stake is assigned toward subnet participation. Yuma Consensus turns validator
+weights into credited emission shares when a tempo closes
+([Glossary: Staking](https://docs.learnbittensor.org/resources/glossary#staking),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+- **Staking** — committing TAO or alpha to support participation.
+- **Yuma Consensus** — on-chain settlement that turns validator weights into emission shares.
+
+## Distinction from Autostaking
+
+Autostaking routes miner emissions into a staking position automatically. Staking is the general
+process of attaching TAO support to a validator
 ([Auto Staking for Miners](https://docs.learnbittensor.org/miners/autostaking),
 [Glossary: Staking](https://docs.learnbittensor.org/resources/glossary#staking)).
 
-The distinction is trigger rather than destination. Autostaking routes proceeds into a staking
-position; it does not create a separate validator-support category.
+- **Staking** — the general support-attachment process.
+- **Autostaking** — automatic routing of miner proceeds into a staking position.
 
 ## Reader Boundary
 
@@ -85,76 +160,9 @@ balance report, fee explanation, or complete staking guide
 ([Glossary: Staking](https://docs.learnbittensor.org/resources/glossary#staking),
 [Glossary: Stake](https://docs.learnbittensor.org/resources/glossary#stake)).
 
-Staking attaches support; stake names the attached amount; stake weight is the downstream consensus
-measure. Autostaking routes miner emissions into a staking position but does not create a separate
-validator-support category
-([Auto Staking for Miners](https://docs.learnbittensor.org/miners/autostaking)).
-
-## Staking Converts TAO Through Subnet Pool Reserves
-
-[Understanding Slippage](https://docs.learnbittensor.org/learn/slippage) describes staking and
-unstaking as conversions that pass through subnet pool reserves. On a subnet such as netuid 1, TAO
-delegated to a validator moves through that subnet's TAO and
-[alpha](https://docs.learnbittensor.org/resources/glossary#alpha) reserves rather than as a fixed
-one-for-one exchange
-([Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
-
-That pool path keeps staking in tokenomics vocabulary alongside consensus support. Staking attaches
-support to a validator, while the pool conversion explains why received subnet-denominated stake can
-differ from a static pre-trade estimate
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
-
-References: [Understanding Slippage](https://docs.learnbittensor.org/learn/slippage),
-[Glossary: Staking](https://docs.learnbittensor.org/resources/glossary#staking)
-
-## Slippage Can Change the Received Staking Amount
-
-The [Glossary: Slippage](https://docs.learnbittensor.org/resources/glossary#slippage) names the gap
-between expected and received amounts when a conversion moves through subnet pool reserves. Staking
-documentation treats that gap as part of ordinary pool behavior rather than as a separate fee class.
-
-[Price protection](https://docs.learnbittensor.org/learn/price-protection) sits beside slippage as a
-response when measured movement exceeds a selected tolerance. Slippage explains the conversion
-outcome; price protection explains how the staking action proceeds once movement is measured
-([Understanding Slippage](https://docs.learnbittensor.org/learn/slippage)).
-
-References: [Understanding Slippage](https://docs.learnbittensor.org/learn/slippage),
-[Price Protection](https://docs.learnbittensor.org/learn/price-protection)
-
-## Stake Weight Scales Validator Influence in Consensus
-
-[Understanding Subnets: Validator stake weight](https://docs.learnbittensor.org/subnets/understanding-subnets#validator-stake-weight)
-documentation describes stake weight as the influence measure used when Yuma Consensus merges
-validator signals on a subnet such as netuid 1. Staking therefore feeds consensus power as well as
-delegation support
-([Glossary: Stake Weight](https://docs.learnbittensor.org/resources/glossary#stake-weight)).
-
-The distinction keeps process and influence separate. Staking names attaching TAO support; stake
-weight names how strongly that supported validator's signals count inside the aggregation step that
-follows weight submission ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
-
-References:
-[Understanding Subnets: Validator stake weight](https://docs.learnbittensor.org/subnets/understanding-subnets#validator-stake-weight),
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
-
-## Environment Scope
-
-Bittensor separates localnet, testnet, and mainnet environments. Staking examples from one
-environment should not be treated as evidence for another because validator sets, balances,
-emissions, and subnet state are environment-specific
-([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
-[Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)).
-
 ## Further Reading
 
 - [Glossary: Staking](https://docs.learnbittensor.org/resources/glossary#staking)
-- [Glossary: Stake](https://docs.learnbittensor.org/resources/glossary#stake)
-- [Glossary: Stake Weight](https://docs.learnbittensor.org/resources/glossary#stake-weight)
-- [Glossary: Delegation](https://docs.learnbittensor.org/resources/glossary#delegation)
-- [Glossary: Nominator](https://docs.learnbittensor.org/resources/glossary#nominator)
 - [Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)
 - [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
-- [Emission](https://docs.learnbittensor.org/learn/emissions)
-- [Auto Staking for Miners](https://docs.learnbittensor.org/miners/autostaking)
 - [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)
-- [Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)

@@ -21,249 +21,203 @@ infoboxRows:
 # Register
 
 Register is the subnet-entry process that gives a Bittensor participant a UID slot inside a subnet.
-The official [Glossary](https://docs.learnbittensor.org/resources/glossary#register) defines it as
+The [Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register) defines it as
 registering with a subnet and purchasing a UID slot by paying a dynamic registration burn in TAO.
 
-## UID Slot Context
+## What It Represents
 
-Registration matters because subnet participation is organized around UID slots. The
-[Glossary: UID Slot](https://docs.learnbittensor.org/resources/glossary#uid-slot) entry defines a
-UID slot as a position occupied by a subnet miner or subnet validator within a subnet. In practical
-reading, register is the step that connects a participant to that subnet position.
+Register names the on-chain admission step that binds a hotkey to a subnet UID slot after paying the
+dynamic registration burn
+([Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
+[Glossary: UID Slot](https://docs.learnbittensor.org/resources/glossary#uid-slot)).
 
-The official [Mining](https://docs.learnbittensor.org/miners#miner-registration) documentation uses
-miner registration as a concrete example: a miner must register with a subnet to receive a UID on
-that subnet. This article keeps the concept at that level rather than expanding into operational
-steps.
+Examples tied to netuid 1 illustrate one subnet's registration path. They should not be read as
+representing burn costs or slot availability on another network
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
 
-## Dynamic Registration Burn
+## Distinction from Registration Allowed
 
-Register has a cost context. The
-[Glossary](https://docs.learnbittensor.org/resources/glossary#register) describes the registration
-burn as dynamic, with bounds and adjustment behavior controlled by subnet parameters. The
-[Mining](https://docs.learnbittensor.org/miners#miner-registration) documentation also describes the
-cost as changing over time.
+Register is the subnet-entry process that purchases a UID slot through the dynamic burn.
+Registration allowed is the hyperparameter Boolean `NetworkRegistrationAllowed` that decides whether
+new neuron registration is open on a subnet before that burn path can execute
+([Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
+[Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)).
 
-For Taopedia readers, the important point is not a current number. It is that registration is a
-subnet-entry action with a dynamic TAO cost, so static articles should not quote a current
-registration price.
+- **Register** — the entry action and burn-priced UID assignment.
+- **Registration allowed** — whether the subnet currently accepts new registrations.
 
-## Burn Price Bounds and Decay
+## Distinction from Max Allowed UIDs
 
-The official [Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register)
-describes the neuron registration burn as dynamic with explicit parameter bounds. The burn price is
-bounded by `MinBurn` and `MaxBurn`, decays over time according to `BurnHalfLife`, and increases on
-each successful registration through `BurnIncreaseMult`.
+Register adds one participant to a subnet UID set. Max allowed UIDs is the hyperparameter ceiling on
+how many UID slots can coexist on that subnet at once
+([Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters#maxalloweduids),
+[Glossary: UID Slot](https://docs.learnbittensor.org/resources/glossary#uid-slot)).
 
-That parameter set explains why registration cost is neither fixed nor arbitrary. The price falls
-when registrations are quiet and rises when slots fill, while the bounds keep the burn inside subnet
-hyperparameter limits. Static articles should describe that adjustment behavior rather than quoting
-a live registration amount.
+When slots are below the ceiling, registration fills an open position. When all slots are occupied,
+documented deregistration rules can still allow a new registration to displace the lowest-standing
+incumbent
+([Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration)).
 
-References: [Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
-[Mining: Miner registration](https://docs.learnbittensor.org/miners#miner-registration)
+- **Register** — adds one participant through the burn path.
+- **Max allowed UIDs** — coexistence ceiling on the subnet slot set.
 
-## Alpha Pool Recycling From Registration Fees
+## Distinction from Deregistration
 
-Neuron registration fees are paid in TAO, but the fee also interacts with subnet pool accounting.
-Official glossary wording states that alpha tokens worth the current swap value of the registration
-fee are taken from the subnet's alpha liquidity pool and recycled when a hotkey registers on a
-subnet.
+Register adds a participant to a subnet UID slot through the dynamic registration burn.
+Deregistration removes an eligible low-performing participant when subnet capacity and replacement
+rules require it ([Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
+[Glossary: Deregistration](https://docs.learnbittensor.org/resources/glossary#deregistration)).
 
-For readers, register therefore connects subnet entry to Dynamic TAO pool mechanics, not only to a
-UID assignment. The burn is a TAO payment, while the recycling step moves equivalent alpha value out
-of the subnet pool context described in subnet liquidity documentation.
+- **Register** — entry that purchases admission to a UID slot.
+- **Deregistration** — removal that clears a slot under documented rules.
 
-References: [Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
-[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)
+## Distinction from Burn Cost
 
-## Register and Burned_Register Extrinsics
+Burn cost names the TAO charge for subnet entry through the dynamic registration burn. Register
+names the subnet-entry process that pays that charge to obtain a UID slot
+([Glossary: Burn Cost](https://docs.learnbittensor.org/resources/glossary#burn-cost),
+[Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register)).
 
-The glossary notes that the `register` and `burned_register` extrinsics share the same non-root burn
-path for subnet entry. Both routes purchase a UID slot through the dynamic registration burn rather
-than describing separate admission economics for ordinary subnets.
+- **Register** — the admission process that claims a slot.
+- **Burn cost** — the dynamic price mechanism for that admission.
 
-Root registration is treated separately in official documentation. When reading register at Taopedia
-level, the shared non-root burn path keeps miner and validator registration examples aligned on the
-same subnet-entry cost model unless the article explicitly discusses Subnet Zero.
+## Distinction from UID Slot
 
-References: [Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
-[Subtensor extrinsics](https://docs.learnbittensor.org/subtensor-api/extrinsics)
+A UID slot is the subnet position a participant occupies after successful entry. Register is the
+process that purchases that position through the dynamic burn
+([Glossary: UID Slot](https://docs.learnbittensor.org/resources/glossary#uid-slot),
+[Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register)).
 
-## Relationship to Deregistration
+- **Register** — how admission happens on a selected netuid.
+- **UID slot** — the subnet position admission grants.
 
-Registration and deregistration are opposite sides of subnet capacity. Registration adds a
-participant to a UID slot, while deregistration removes an eligible low-performing participant from
-a slot when subnet capacity and replacement rules require it. The official
-[Mining](https://docs.learnbittensor.org/miners#miner-deregistration) documentation places
-deregistration in the context of a new registration arriving when a subnet is full.
+## Distinction from Subnet Task
 
-This relationship does not mean every registration removes another participant. It means the term
-should be read in the context of finite subnet UID slots and the subnet's participation rules.
+Register is the subnet-entry process that grants a UID slot after the dynamic registration burn.
+Subnet task names the work miners are expected to perform after they hold that slot
+([Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
+[Glossary: Subnet Task](https://docs.learnbittensor.org/resources/glossary#subnet-task)).
 
-## Relationship to Miner Registration
+- **Register** — admission step that places a participant on a netuid.
+- **Subnet task** — work miners perform after holding a slot.
 
-Register and miner registration address related but different scopes in Bittensor subnet vocabulary.
-The [Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register) describes
-subnet entry as purchasing a UID slot through a dynamic registration burn in TAO, while
-[Mining: Miner registration](https://docs.learnbittensor.org/miners#miner-registration) describes
-that entry process applied to a subnet miner who will take part in mining work and evaluation.
+## Distinction from Existential Deposit
 
-For readers, register is the general subnet-entry term, while miner registration names the
-miner-specific case of that process.
+Register places a miner or validator into a subnet UID slot. Existential deposit is the minimum TAO
+balance threshold for retaining a Bittensor account record
+([Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
+[Glossary: Existential Deposit](https://docs.learnbittensor.org/resources/glossary#existential-deposit)).
 
-References: [Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
-[Mining: Miner registration](https://docs.learnbittensor.org/miners#miner-registration)
+- **Register** — subnet membership purchased through the burn.
+- **Existential deposit** — account-balance threshold for chain representation.
 
-## Relationship to Validator Registration
+## Distinction from Validator Permit
 
-Register and validator registration address related but different scopes in Bittensor subnet
-vocabulary. The [Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register)
-describes subnet entry as purchasing a UID slot through a dynamic registration burn in TAO, while
-[Validating: Validator registration](https://docs.learnbittensor.org/validators#validator-registration)
-describes that entry process applied to a subnet validator who will take part in evaluation and
-validation work.
+Register places a hotkey on a subnet UID slot. The validator permit is the separate rights flag,
+awarded to top neurons by stake weight, that records whether that registered UID may submit counting
+validator weights
+([Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
+[Glossary: Validator Permit](https://docs.learnbittensor.org/resources/glossary#validator-permit)).
 
-For readers, register is the general subnet-entry term, while validator registration names the
-validator-specific case of that process.
+- **Register** — slot acquisition on a subnet.
+- **Validator permit** — authorization to submit counting weights.
 
-References: [Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
-[Validating: Validator registration](https://docs.learnbittensor.org/validators#validator-registration)
+## Distinction from Sybil Attack
 
-## Relationship to Multiple Mechanisms
+Register is the subnet-entry process that assigns a UID slot after paying the registration burn.
+Sybil attack vocabulary names mass fake-identity creation; rising burn prices limit slot flooding
+through cost ([Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
+[Glossary: Sybil Attack](https://docs.learnbittensor.org/resources/glossary#sybil-attack)).
 
-Register gives a participant a UID slot inside a subnet. The
-[Glossary](https://docs.learnbittensor.org/resources/glossary#multiple-incentive-mechanisms) notes
-that validators must evaluate miners separately for each mechanism.
+- **Register** — legitimate subnet-entry process purchasing a UID slot.
+- **Sybil attack** — mass creation of fake participant identities.
 
-For readers, registration still names subnet entry into a UID slot. When that subnet runs more than
-one incentive mechanism, evaluation after registration happens under separate mechanism contexts.
+## Distinction from Yuma Consensus
 
-References:
-[Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets),
-[Glossary: Multiple Incentive Mechanisms](https://docs.learnbittensor.org/resources/glossary#multiple-incentive-mechanisms)
+Register names the subnet-entry process that places a miner or validator into a UID slot on a
+selected netuid. It describes how a participant joins the metagraph, not the epoch-boundary
+settlement that converts weight submissions into emission shares
+([Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
+[Glossary: UID slot](https://docs.learnbittensor.org/resources/glossary#uid-slot)).
 
-## Relationship to UID Slot
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary after participants hold
+active slots. It reads the weight matrix from eligible validators, applies clipping and bonding, and
+converts the result into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
 
-Register and a UID slot are related but different parts of Bittensor subnet registration vocabulary.
-The [Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register) describes the
-subnet-entry process that grants a participant a UID slot, while the
-[Glossary: UID Slot](https://docs.learnbittensor.org/resources/glossary#uid-slot) describes the
-participant position inside a subnet that entry provides.
+Earlier sections tie register to burn pricing and sybil resistance. Registration grants a slot; Yuma
+settles evaluation signals from validators and miners who already occupy slots on that netuid.
 
-For readers, register names the entry process, while a UID slot names the position a miner or
-validator occupies after that entry succeeds.
+Readers should treat register as a prerequisite entry action, and Yuma as the recurring settlement
+pass that allocates rewards from consensus on an active subnet.
 
-References: [Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
-[Glossary: UID Slot](https://docs.learnbittensor.org/resources/glossary#uid-slot)
+- **Register** — subnet-entry process that claims a UID slot on one netuid.
+- **Yuma Consensus** — epoch-boundary settlement from validator weights to emission shares.
 
-## Relationship to Netuid
+## Distinction from Adjustment Interval
 
-Register and a netuid are related but different parts of Bittensor subnet vocabulary. Register
-describes the subnet-entry process that grants a UID slot, while a netuid selects which subnet that
-entry targets. The [Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register)
-describes subnet entry, and the
-[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid) places netuid at the
-subnet-selection level.
+Register names the subnet entry process that places a miner or validator into a UID slot. Adjustment
+interval names how often the dynamic registration burn is recalibrated against demand
+([Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
+[Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)).
 
-For readers, register names how a participant enters a subnet, while a netuid names which subnet
-market that entry applies to. Registration language is incomplete without the netuid that selects
-the destination subnet context.
+- **Register** — the subnet entry action claiming a UID slot.
+- **Adjustment interval** — how often the dynamic burn is recalibrated against demand.
 
-References: [Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
-[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)
+## Distinction from Hotkey-Coldkey Pair
 
-## Relationship to Immunity Period
+A hotkey-coldkey pair names the authentication relationship between operational hotkey and owning
+coldkey. Register is the subnet entry process that assigns a UID slot to a hotkey on a netuid
+([Glossary: Hotkey-Coldkey Pair](https://docs.learnbittensor.org/resources/glossary#hotkey-coldkey-pair),
+[Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register)).
 
-Register and an immunity period are related but different parts of the subnet participation
-lifecycle. The [Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register)
-describes the subnet-entry process, while the
-[Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period)
-describes a temporary protection window that begins after a participant registers into a subnet.
+- **Hotkey-coldkey pair** — ownership and authentication relationship between the two keys.
+- **Register** — subnet entry that binds a hotkey to a UID slot.
 
-For readers, register names the entry event, while immunity period names the grace window that can
-follow that entry before ordinary low-performance removal rules apply.
+## Distinction from Miner Registration
 
-References: [Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
-[Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period)
+Register describes subnet entry as purchasing a UID slot through a dynamic registration burn in TAO.
+Miner registration names that entry process applied to a subnet miner who will take part in mining
+work and evaluation
+([Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
+[Mining: Miner registration](https://docs.learnbittensor.org/miners#miner-registration)).
 
-## Relationship to Active UID
-
-Register and an active UID are related but different parts of the subnet participation lifecycle.
-Register describes the subnet-entry process that grants a UID slot, while an active UID describes
-ongoing activity status after a participant already holds a slot. The
-[Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register) describes subnet
-entry, and the [Glossary: Active UID](https://docs.learnbittensor.org/resources/glossary#active-uid)
-describes a slot whose participant is considered active for subnet participation purposes.
-
-For readers, register names how a participant enters a subnet, while an active UID names whether
-that slot currently meets the activity conditions tracked on the metagraph after entry.
-
-References: [Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
-[Glossary: Active UID](https://docs.learnbittensor.org/resources/glossary#active-uid)
-
-## Relationship to Child Hotkeys
-
-Register and child hotkeys both relate to taking part in a subnet, but they describe different
-steps. Register is the subnet-entry process that gives a hotkey a UID slot by paying a dynamic
-registration burn in TAO, as the
-[Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register) defines it.
-Child-hotkey configuration, by the
-[Child Hotkeys](https://docs.learnbittensor.org/validators/child-hotkeys) documentation, lets a
-registered parent hotkey allocate a portion of its stake-weight to one or more child hotkeys for
-validation, where those child hotkeys must already be registered on the netuid on which they
-validate.
-
-For readers, register answers how a hotkey obtains a UID slot in a subnet, while child-hotkey
-configuration answers how a registered parent assigns stake-weight to other registered hotkeys to
-validate on its behalf. The two are not opposites: a child hotkey still needs its own registration
-on the netuid, and child-hotkey configuration is the separate step that re-delegates a parent's
-stake-weight to those already-registered child hotkeys. Register places a hotkey in the subnet with
-a UID slot; child-hotkey configuration arranges validation duties among registered hotkeys.
-
-References: [Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
-[Child Hotkeys](https://docs.learnbittensor.org/validators/child-hotkeys)
+- **Register** — the general on-chain action that purchases a UID slot on a subnet.
+- **Miner registration** — the miner-specific entry path into subnet participation.
 
 ## Reader Boundary
 
 Register should be read as a concept about entering subnet participation. It is not a current cost
 quote, a guarantee of future rewards, or a status report on any specific subnet's available
-capacity. Exact registration steps, prices, and subnet-specific details belong in the current
-official documentation.
+capacity. Exact registration steps, prices, and subnet-specific details belong in current
+documentation at the time of observation.
 
-## Relationship to Coinbase
+## Distinction from Immunity Period
 
-Register and coinbase are related through subnet participation, but they name different things.
-Register is the subnet-entry process that grants a UID slot, while coinbase is the per-block
-emission operation
+Registering and the immunity period are a step and the window it opens. Registration is the action
+of joining a subnet by acquiring a UID slot, typically by paying the recycle/burn cost, while the
+immunity period is the grace window granted immediately after registering during which the new UID
+cannot be pruned for a low score
 ([Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
-[Coinbase Implementation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase)).
-
-For readers, registration places a participant into the UID slot set that later epoch processing can
-consider. It does not by itself guarantee emissions; rewards still depend on activity, validator
-evaluations, stake, and runtime logic.
-
-## Development Stage Context
-
-Subnet development can move from localnet to testnet and then mainnet
-([Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction#subnet-development),
-[Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)). A registration
-example from one environment should not be read as representing UID state or burn costs in another.
-
-For readers, local and testnet registration examples are useful for context, but mainnet
-registration is the live Subtensor operation that purchases a UID slot through the dynamic burn
-([Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register)).
-
-## Subnet Entry Boundary
-
-Register should be read as subnet entry, not as a general account creation event. The glossary
-defines registration around purchasing a UID slot with a dynamic registration burn, and mining
-documentation uses miner registration as a concrete subnet-entry example
-([Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
+[Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period),
 [Mining: Miner registration](https://docs.learnbittensor.org/miners#miner-registration)).
 
-For readers, the claim should keep the selected subnet visible. Registering for one subnet grants a
-UID slot in that subnet context; it does not imply the same role or slot across every subnet.
+- **Register** — the action of acquiring a UID slot in a subnet.
+- **Immunity period** — the post-registration window that protects the new UID from pruning.
+
+## Distinction from Burning
+
+Register is the subnet-entry action that purchases a UID slot through the dynamic registration burn,
+while burning is the permanent supply outcome of that action. Register records slot assignment on
+the metagraph after the burn is paid; burning names what happens to the deducted TAO, which is that
+those tokens leave spendable circulation
+([Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
+[Glossary: Burning](https://docs.learnbittensor.org/resources/glossary#burning),
+[Subnet Stake Burn](https://docs.learnbittensor.org/concepts/stake-burn)).
+
+- **Register** — the subnet-entry action that pays the registration burn to claim a UID slot.
+- **Burning** — the permanent removal of TAO from spendable circulation after that burn is deducted.
 
 ## Further Reading
 
@@ -271,6 +225,3 @@ UID slot in that subnet context; it does not imply the same role or slot across 
 - [Glossary: UID Slot](https://docs.learnbittensor.org/resources/glossary#uid-slot)
 - [Mining: Miner registration](https://docs.learnbittensor.org/miners#miner-registration)
 - [Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration)
-- [Coinbase Implementation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase)
-- [Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)
-- [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)

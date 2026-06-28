@@ -23,76 +23,148 @@ Recycling describes token reuse or re-emission in Bittensor supply accounting. I
 flows that can return to future protocol distribution instead of being permanently removed from
 spendable circulation.
 
-References: [Glossary: Recycling](https://docs.learnbittensor.org/resources/glossary#recycling),
-[Glossary: Recycling and burning](https://docs.learnbittensor.org/resources/glossary#recycling-and-burning)
+## Distinction from Burning
 
-## Tokenomics Role
+Burning permanently removes tokens from spendable circulation. Recycling returns a deducted amount
+toward future protocol emission instead
+([Glossary: Burning](https://docs.learnbittensor.org/resources/glossary#burning),
+[Glossary: Recycling and burning](https://docs.learnbittensor.org/resources/glossary#recycling-and-burning)).
 
-Recycling is a supply-flow term, not ordinary payment language. It describes what happens after a
-token amount enters protocol accounting. The key question is whether that amount can remain
-available for later distribution.
+- **Burning** — no return path to spendable circulation.
+- **Recycling** — deducted amount can be emitted again later.
 
-That makes recycling different from spending, receiving, or transferring. A transfer changes the
-holder of tokens. Recycling describes the supply-accounting status of a deducted amount after it
-enters a protocol flow.
+The glossary pairs these two labels together because they are the contrasting outcomes for a
+deducted amount. Recycling vocabulary belongs when the mechanism treats that amount as re-emittable,
+such as transaction fees, while burning belongs when removal carries no return path
+([Transaction Fees in Bittensor](https://docs.learnbittensor.org/learn/fees),
+[Glossary: Recycling and burning](https://docs.learnbittensor.org/resources/glossary#recycling-and-burning)).
 
-References: [Glossary: Recycling](https://docs.learnbittensor.org/resources/glossary#recycling),
-[Glossary: Recycling and burning](https://docs.learnbittensor.org/resources/glossary#recycling-and-burning)
+## Distinction from Issuance
 
-## Issuance Record
+Issuance tracks cumulative TAO created over time. Recycling adjusts that ledger when a deducted
+amount is made available to be emitted again rather than treated as permanently gone
+([Glossary: Issuance](https://docs.learnbittensor.org/resources/glossary#issuance),
+[Glossary: Recycling and burning](https://docs.learnbittensor.org/resources/glossary#recycling-and-burning)).
 
-Recycled tokens are deducted from Bittensor's issuance record so the same quantity can be emitted
-again later. Issuance is the broader supply record, while recycling names a return path for a
-deducted amount.
+Issuance names the supply record. Recycling names the reuse path for one deducted flow
+([Emission](https://docs.learnbittensor.org/learn/emissions)).
 
-This keeps recycling from sounding like fresh issuance. The amount is accounted for in a way that
-allows later emission, rather than being treated as a separate new supply concept at the moment it
-is deducted.
+## Distinction from Transaction Fees
 
-References:
-[Glossary: Recycling and burning](https://docs.learnbittensor.org/resources/glossary#recycling-and-burning),
-[Glossary: Issuance](https://docs.learnbittensor.org/resources/glossary#issuance),
-[Emission](https://docs.learnbittensor.org/learn/emissions)
+A transaction fee is the cost of submitting an extrinsic. Recycling describes what happens to the
+collected fee amount in protocol supply accounting after deduction
+([Transaction Fees in Bittensor](https://docs.learnbittensor.org/learn/fees),
+[Glossary: Recycling](https://docs.learnbittensor.org/resources/glossary#recycling)).
 
-## Burning Contrast
+Fee prose answers why an amount was paid. Recycling prose answers whether that deducted amount can
+return toward future emission.
 
-Recycling and burning are paired because both describe token flows after a deduction. Recycling
-points to reuse or later re-emission. Burning points to removal from spendable circulation.
+## Distinction from Registration Allowed
 
-The contrast prevents every token sink from being read as permanent destruction. If the amount can
-return through protocol distribution, recycling is the better term. If it is removed from spendable
-circulation, burning is the better term.
+Registration allowed is the per-subnet switch that decides whether new neurons may register.
+Recycling describes the supply treatment of TAO deducted when a registration burn does occur
+([Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters),
+[Glossary: Recycling](https://docs.learnbittensor.org/resources/glossary#recycling)).
 
-References: [Glossary: Burning](https://docs.learnbittensor.org/resources/glossary#burning),
-[Glossary: Recycling](https://docs.learnbittensor.org/resources/glossary#recycling),
-[Glossary: Recycling and burning](https://docs.learnbittensor.org/resources/glossary#recycling-and-burning)
+When registration allowed is off for a subnet, no registration burn can occur on that subnet.
+Recycling vocabulary still belongs when explaining what happens to a burn that did occur while
+registration was open
+([Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register)).
 
-## Fee Flow
+## Distinction from Halving
 
-Transaction fees can sit near recycling language because fees are token flows attached to
-state-changing actions. The fee names the cost side of the action. Recycling describes how a
-deducted amount can remain available to future protocol accounting after collection.
+Halving cuts the per-block mint rate at documented supply thresholds. Recycling changes how quickly
+issuance reaches those thresholds by returning deducted TAO toward the emission pool
+([Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
 
-This separation keeps fee prose precise. A fee-bearing action explains why an amount was paid;
-recycling explains the supply-accounting treatment of the collected amount.
+More recycling can delay the next halving crossing. Halving vocabulary names the rate cut at the
+crossing itself, not the reuse path for one deducted amount
+([Glossary: Halving](https://docs.learnbittensor.org/resources/glossary#halving)).
 
-References: [Transaction Fees in Bittensor](https://docs.learnbittensor.org/learn/fees),
-[Glossary: Recycling and burning](https://docs.learnbittensor.org/resources/glossary#recycling-and-burning),
-[Glossary: Recycling](https://docs.learnbittensor.org/resources/glossary#recycling)
+## Distinction from Burn Cost
 
-## Emission Return
+Burn cost is the TAO a participant pays to register a neuron and claim a UID. Recycling is the
+supply treatment that can return that registration payment toward future emission rather than
+destroying it ([Glossary: Burn Cost](https://docs.learnbittensor.org/resources/glossary#burn-cost),
+[Glossary: Recycling](https://docs.learnbittensor.org/resources/glossary#recycling)).
 
-Emission is the creation and allocation side of Bittensor tokenomics. Recycling connects to emission
-because a deducted amount can be made available to the future emission process instead of
-disappearing from the emission picture.
+Burn-cost vocabulary names the payment size at registration time. Recycling vocabulary names what
+happens to that payment in protocol accounting after the burn is recorded
+([Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)).
 
-The term still has a narrow role. Recycling does not identify a future recipient or explain the
-reward calculation. It says that the amount remains available to protocol distribution instead of
-being treated as permanently removed.
+## Distinction from Miner Registration
 
-References: [Emission](https://docs.learnbittensor.org/learn/emissions),
-[Glossary: Recycling and burning](https://docs.learnbittensor.org/resources/glossary#recycling-and-burning),
-[Glossary: Recycling](https://docs.learnbittensor.org/resources/glossary#recycling)
+Recycling and miner registration describe the cost mechanism and the subnet-entry result. Recycling
+is the mechanism by which the TAO paid to register is burned out of circulation, while miner
+registration is the process that gives a miner a UID slot to take part in a subnet
+([Glossary: Recycling](https://docs.learnbittensor.org/resources/glossary#recycling),
+[Mining: Miner registration](https://docs.learnbittensor.org/miners#miner-registration)).
+
+## Distinction from Block Reward
+
+Recycling and block reward describe returned supply and new issuance. Recycling describes TAO
+returned to the protocol's supply path, while block reward is the amount of new TAO the network
+mints each block before any split across subnets
+([Glossary: Recycling and burning](https://docs.learnbittensor.org/resources/glossary#recycling-and-burning),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Recycled TAO re-entering issuance can change how quickly the network reaches the next halving
+threshold that steps the block reward down, so recycling names a return-to-supply movement while
+block reward names the per-block mint rate that adds new TAO toward cumulative issuance
+([Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving)).
+
+## Distinction from Maximum Supply
+
+Recycling names the protocol reuse of deducted TAO, such as registration cost returned toward the
+emission pool, while maximum supply names the protocol's 21 million TAO lifetime ceiling
+([Glossary: Recycling](https://docs.learnbittensor.org/resources/glossary#recycling),
+[Glossary: Maximum Supply](https://docs.learnbittensor.org/resources/glossary#maximum-supply),
+[Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving)).
+
+Reuse-path vocabulary and lifetime-cap vocabulary answer different questions. Recycling changes how
+quickly issuance approaches the ceiling without raising or lowering the cap itself
+([Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+- **Maximum supply** — the fixed lifetime TAO ceiling issuance moves toward.
+- **Recycling** — a supply-flow adjustment that changes how quickly issuance approaches that
+  ceiling.
+
+## Distinction from Bittensor Emissions
+
+Recycling adjusts the TAO supply path so deducted amounts can re-enter future emission. Bittensor
+emissions name the broader creation and routing of reward tokens into subnet pools
+([Glossary: Recycling](https://docs.learnbittensor.org/resources/glossary#recycling),
+[Bittensor Emissions](https://docs.learnbittensor.org/learn/emissions)).
+
+- **Recycling** — reuse of deducted TAO toward later protocol emission.
+- **Bittensor emissions** — creation and routing of reward tokens into subnet distribution.
+
+Supply-reuse vocabulary and reward-routing vocabulary sit at different layers of tokenomics
+([Glossary: Issuance](https://docs.learnbittensor.org/resources/glossary#issuance)).
+
+## Distinction from Yuma Consensus
+
+Recycling describes how deducted TAO can return toward future protocol emission instead of leaving
+spendable circulation permanently. That supply-accounting path is separate from the within-subnet
+pass that converts validator weights into role shares each tempo
+([Glossary: Recycling](https://docs.learnbittensor.org/resources/glossary#recycling),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Yuma Consensus aggregates submitted weights on a netuid and credits miner incentives and validator
+dividends when the epoch closes. Recycling vocabulary does not replace that settlement step
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+Burning and recycling sit on opposite sides of supply accounting after a deduction. Yuma sits on the
+subnet evaluation side, turning weight signals into credited outcomes for miners and validators
+([Glossary: Burning](https://docs.learnbittensor.org/resources/glossary#burning)).
+
+Readers should not treat recycled supply as a direct miner payout. Credited incentives still follow
+the documented weight-aggregation path on the relevant netuid
+([Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+- **Recycling** — supply reuse path for deducted TAO toward future emission.
+- **Yuma Consensus** — tempo aggregation turning weights into role outcomes on a netuid.
 
 ## Reader Boundary
 
@@ -106,40 +178,17 @@ That reading keeps recycling separate from broader supply statements. It can exp
 outcome, but it does not predict emissions, set valuation expectations, or report a live supply
 number.
 
-## Issuance Deduction Precedes Future Emission Return
+## Distinction from Fees
 
-Recycled tokens are deducted from Bittensor's issuance record so the same quantity can be emitted
-again later. Issuance names the broader supply record, while recycling names the return path for a
-deducted amount
-([Glossary: Recycling and burning](https://docs.learnbittensor.org/resources/glossary#recycling-and-burning),
-[Glossary: Issuance](https://docs.learnbittensor.org/resources/glossary#issuance),
-[Emission](https://docs.learnbittensor.org/learn/emissions)).
-
-For readers, recycling keeps deducted TAO inside protocol accounting rather than treating the amount
-as permanently removed from circulation.
-
-## Burning and Recycling Name Different Outcomes
-
-Recycling and burning are paired because both describe token flows after a deduction. Recycling
-points to reuse or later re-emission, while burning points to removal from spendable circulation
-([Glossary: Burning](https://docs.learnbittensor.org/resources/glossary#burning),
+Recycling and fees are different TAO outflows. Fees are the amounts paid to submit transactions
+(extrinsics) on the network, while recycling describes registration-cost TAO that is deducted from
+issuance and made available to future emission rather than charged per transaction
+([Glossary: Recycling](https://docs.learnbittensor.org/resources/glossary#recycling),
+[Transaction Fees in Bittensor](https://docs.learnbittensor.org/learn/fees),
 [Glossary: Recycling and burning](https://docs.learnbittensor.org/resources/glossary#recycling-and-burning)).
 
-If the amount can return through protocol distribution, recycling is the better term. If it is
-removed from spendable circulation, burning is the better term.
-
-## Network Examples
-
-Bittensor separates localnet, testnet, and mainnet environments. Recycling examples from one
-environment belong to that environment because supply state and testing conditions can differ.
-Localnet examples are isolated development examples; testnet examples are shared non-production
-examples; mainnet examples concern production tokenomics behavior.
-
-Specific totals need the network, source, and timing that produced them. The concept of recycling
-travels across environments; measured supply state belongs to one environment.
-
-References: [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
-[Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)
+- **Fees** — per-transaction amounts paid to submit extrinsics.
+- **Recycling** — registration-cost TAO returned to future emission.
 
 ## Further Reading
 

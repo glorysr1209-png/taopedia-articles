@@ -26,86 +26,84 @@ primary example in Bittensor's crowdloan documentation
 ([Crowdloans](https://docs.learnbittensor.org/subnets/crowdloans),
 [Crowdloan Lifecycle](https://docs.learnbittensor.org/subnets/crowdloans#crowdloan-lifecycle)).
 
-The concept is narrower than general fundraising. In Taopedia prose, crowdloan names the campaign
-structure that gathers contributions and applies them to the selected action; it does not by itself
-prove subnet launch, future emissions, or any particular contributor outcome
-([Create a Subnet: Burn cost](https://docs.learnbittensor.org/subnets/create-a-subnet#burn-cost),
-[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+## What It Represents
 
-## Funded Action Model
+Crowdloans collect TAO toward a campaign-defined target. Contributors fund a named action under
+crowdloan rules rather than placing TAO into a generic pool
+([Crowdloans](https://docs.learnbittensor.org/subnets/crowdloans)).
 
-Crowdloans collect TAO toward a campaign-defined target. The target gives the campaign its meaning:
-contributors are not simply placing TAO into a generic pool, they are funding a named action under
-the crowdloan rules ([Crowdloans](https://docs.learnbittensor.org/subnets/crowdloans),
-[Crowdloan Lifecycle](https://docs.learnbittensor.org/subnets/crowdloans#crowdloan-lifecycle)).
+Exactly one finalization action — a call or a target-address transfer — is specified at creation and
+cannot be changed mid-campaign
+([Crowdloan Lifecycle](https://docs.learnbittensor.org/subnets/crowdloans#crowdloan-lifecycle)).
 
-That makes the campaign goal part of the article context. A crowdloan for subnet creation should be
-read differently from a crowdloan whose funded action is a transfer, even though both use the same
-collective-funding vocabulary.
+If a campaign finalizes successfully, the funded action runs. If it does not, contributors follow a
+refund path instead of treating the attempt as a completed subnet or transfer. After the end block
+passes without finalization, anyone can trigger refunds; dissolving the campaign afterward is
+reserved for the creator and requires every contributor to be refunded first
+([Crowdloan Lifecycle](https://docs.learnbittensor.org/subnets/crowdloans#crowdloan-lifecycle)).
 
-The useful distinction is between funding structure and funded action. Crowdloan describes how TAO
-is gathered and conditionally applied; the selected action describes what the campaign is trying to
-fund.
+Crowdloan examples depend on which network you connect to. Campaign outcomes from one environment
+should not be read as production behavior on another
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
 
-## Subnet Creation Example
+## Distinction from Burn Cost
 
-Subnet creation is the main example in the Bittensor crowdloan documentation. That example connects
-collective funding to the burn-cost context for bringing a subnet into existence
-([Crowdloans](https://docs.learnbittensor.org/subnets/crowdloans),
-[Create a Subnet: Burn cost](https://docs.learnbittensor.org/subnets/create-a-subnet#burn-cost)).
-
-Burn cost and crowdloan are related but not interchangeable. Burn cost names the TAO cost attached
-to subnet creation; crowdloan names one way multiple contributors can fund an action that may
-include that creation cost
+Burn cost names the TAO amount required for subnet creation. A crowdloan names one collective
+funding path that can help contributors pool TAO toward that creation action
 ([Glossary: Burn Cost](https://docs.learnbittensor.org/resources/glossary#burn-cost),
 [Crowdloans](https://docs.learnbittensor.org/subnets/crowdloans)).
 
-This keeps the subnet example from turning into a universal definition. The crowdloan concept is
-collective funding, while subnet creation is the documented use case that explains why the funding
-structure matters in Bittensor.
+- **Burn cost** — the dynamic TAO amount required to create a new subnet market.
+- **Crowdloan** — collective funding toward a campaign-defined creation action.
 
-## Campaign Outcome
+## Distinction from Extrinsics
 
-A campaign can succeed or fail to finalize. If it succeeds, the funded action is performed. If it
-does not, the documentation describes a refund path instead of treating the attempted campaign as a
-completed subnet or transfer ([Crowdloans](https://docs.learnbittensor.org/subnets/crowdloans)).
-
-That outcome split is central to the term. A crowdloan is conditional while the campaign is open or
-unfinalized; only the finalized result tells the reader whether the funded action occurred or
-whether contributors remain in the refund path
-([Crowdloans](https://docs.learnbittensor.org/subnets/crowdloans)).
-
-## Emission Sharing Context
-
-When the documented subnet-creation crowdloan succeeds, resulting emissions are shared according to
-contribution share. That pro-rata relationship belongs to the subnet-creation case, where
-contributors funded the path that brought the subnet into existence
+A crowdloan is the pooled-funding campaign. On finalization it runs exactly one specified action — a
+call (an extrinsic) or a target-address transfer — chosen when the campaign is created
 ([Crowdloans](https://docs.learnbittensor.org/subnets/crowdloans),
-[Emissions](https://docs.learnbittensor.org/learn/emissions)).
+[Crowdloan Lifecycle](https://docs.learnbittensor.org/subnets/crowdloans#crowdloan-lifecycle)).
 
-This does not make a crowdloan an emission guarantee. Emissions still depend on subnet behavior,
-consensus results, and the broader reward-distribution context
-([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+- **Crowdloan** — the pooled-funding campaign that triggers one finalization action.
+- **Extrinsic** — the on-chain call a campaign can execute when it finalizes.
 
-For reference prose, the safe reading is contribution-linked sharing, not performance prediction. A
-crowdloan can explain why contributors may have a pro-rata claim in the documented example without
-claiming that the subnet will receive a particular emission amount.
+## Distinction from Subnet Creator
 
-## Lifecycle Boundaries
-
-Crowdloans sit near subnet creation because subnet creation is the primary documented example. They
-also remain distinct from later lifecycle events such as subnet removal or dissolution
+A crowdloan pools TAO toward a specified action such as subnet creation. A subnet creator is the
+entity that registers and owns the resulting subnet
 ([Crowdloans](https://docs.learnbittensor.org/subnets/crowdloans),
-[Subnet Deregistration](https://docs.learnbittensor.org/subnets/subnet-deregistration)).
+[Glossary: Subnet Creator](https://docs.learnbittensor.org/resources/glossary#subnet-creator)).
 
-That boundary keeps lifecycle vocabulary precise. Crowdloan describes funding for a selected action,
-often at the creation side of a subnet story. Deregistration describes a later subnet removal
-process governed by separate rules
-([Subnet Deregistration](https://docs.learnbittensor.org/subnets/subnet-deregistration)).
+- **Crowdloan** — collective funding structure for a campaign-defined action.
+- **Subnet creator** — the entity that registers and owns the resulting subnet.
 
-This distinction also helps with refund language. A failed crowdloan does not create the same
-lifecycle evidence as a launched subnet, and a launched subnet can later face lifecycle events that
-are no longer part of the original funding campaign.
+## Distinction from Transfer
+
+A crowdloan can finalize into a transfer rather than a call. The crowdloan is the funding campaign;
+a transfer is a balance movement between accounts and is one of the two finalization-action types
+the documentation allows ([Crowdloans](https://docs.learnbittensor.org/subnets/crowdloans),
+[Crowdloan Lifecycle](https://docs.learnbittensor.org/subnets/crowdloans#crowdloan-lifecycle)).
+
+- **Crowdloan** — the pooled-funding campaign that triggers one finalization action.
+- **Transfer** — a balance movement between accounts, used as a finalization action.
+
+## Distinction from Nominator
+
+A nominator stakes TAO on a validator's hotkey as an ongoing position. A crowdloan pools
+contributions toward one campaign-defined finalization action such as subnet creation
+([Glossary: Nominator](https://docs.learnbittensor.org/resources/glossary#nominator)).
+
+- **Crowdloans** — pool TAO toward a single campaign action that finalizes or refunds.
+- **Nominator** — an account that stakes TAO on a validator's hotkey.
+
+## Distinction from Yuma Consensus
+
+Crowdloans pool TAO toward a specified extrinsic or transfer. Yuma Consensus is the epoch-boundary
+mechanism that converts eligible validator weight submissions into emission shares on a subnet
+([Crowdloans](https://docs.learnbittensor.org/subnets/crowdloans),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+- **Crowdloans** — collective funding toward a specified on-chain action.
+- **Yuma Consensus** — epoch-boundary settlement from validator weights to emission shares.
 
 ## Reader Boundary
 
@@ -118,63 +116,9 @@ observed, not to every possible Bittensor crowdloan
 This article defines the concept, not a participation workflow. It should not be read as staking
 advice, a yield estimate, a campaign recommendation, or a step-by-step funding guide.
 
-## Unfinalized Campaigns Keep the Refund Path Open
-
-Crowdloan documentation describes campaigns that can succeed and execute the funded action or fail
-and follow a refund path instead. Until finalization, the outcome remains conditional rather than
-completed ([Crowdloans](https://docs.learnbittensor.org/subnets/crowdloans),
-[Crowdloan Lifecycle](https://docs.learnbittensor.org/subnets/crowdloans#crowdloan-lifecycle)).
-
-For readers, an open campaign is not the same lifecycle evidence as a launched subnet or completed
-transfer.
-
-## Burn Cost Names Creation Price, Not the Crowdloan Mechanism
-
-The [Glossary: Burn Cost](https://docs.learnbittensor.org/resources/glossary#burn-cost) and subnet
-creation documentation describe the TAO cost attached to bringing a subnet into existence. Crowdloan
-names one collective-funding structure that can help fund an action such as subnet creation
-([Create a Subnet: Burn cost](https://docs.learnbittensor.org/subnets/create-a-subnet#burn-cost),
-[Crowdloans](https://docs.learnbittensor.org/subnets/crowdloans)).
-
-Burn-cost and crowdloan vocabulary should stay separate. One names the creation price context; the
-other names how contributors pool TAO toward a campaign-defined action.
-
-## Development Stage Context
-
-The
-[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction#subnet-development)
-describes subnet development as moving from localnet to testnet and then mainnet. For crowdloans,
-that sequence gives readers a boundary for interpreting campaign examples, refund paths, and
-subnet-creation funding notes.
-
-Localnet examples are isolated and reflect local chain state, so they are useful for controlled
-experiments rather than evidence of live Bittensor behavior. Testnet examples add shared
-non-production conditions, which can reveal integration behavior without touching mainnet state.
-
-On mainnet, crowdloan examples should be read as live production funding campaigns on the production
-Bittensor network.
-
-The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
-separates mainnet, testnet, and localnet, so outcomes from one environment should not be treated as
-proof of behavior in another environment.
-
-## Crowdloans Fund Actions, Not Delegation Stakes
-
-Crowdloan vocabulary describes collective funding for a named extrinsic or transfer, commonly subnet
-creation. Staking and delegation vocabulary describes committing TAO to support validators inside
-subnet markets ([Crowdloans](https://docs.learnbittensor.org/subnets/crowdloans),
-[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
-
-A crowdloan can gather TAO for a burn-cost or transfer action without that action being a delegation
-stake. Readers should keep campaign funding separate from validator stake moves.
-
 ## Further Reading
 
 - [Crowdloans](https://docs.learnbittensor.org/subnets/crowdloans)
 - [Crowdloan Lifecycle](https://docs.learnbittensor.org/subnets/crowdloans#crowdloan-lifecycle)
 - [Create a Subnet: Burn cost](https://docs.learnbittensor.org/subnets/create-a-subnet#burn-cost)
-- [Glossary: Burn Cost](https://docs.learnbittensor.org/resources/glossary#burn-cost)
-- [Emissions](https://docs.learnbittensor.org/learn/emissions)
-- [Subnet Deregistration](https://docs.learnbittensor.org/subnets/subnet-deregistration)
 - [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)
-- [Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)

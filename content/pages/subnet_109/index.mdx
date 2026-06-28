@@ -37,27 +37,38 @@ for proposals alone.
 Validators run the evaluation. Academia describes an AI-agent evaluation system that handles intake,
 scoring, and ranking of submissions against published rubrics, so that candidates are compared on
 auditable, transparent criteria. The resulting scores determine how validators set weights on the
-network, which is how emissions flow through
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to the best-performing
-projects. At the article level the split is straightforward: builders supply research and
-prototypes, while validators score and rank them and weight the network accordingly.
+network, which is how validator weights feed into
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus), whose consensus weights then
+help determine the per-tempo [emissions](https://docs.learnbittensor.org/learn/emissions) directed
+to the best-performing projects. Builders supply research and prototypes, while validators score and
+rank them and weight the network accordingly.
 
-## Relationship to Yuma Consensus
+## Distinction from Yuma Consensus
 
-Subnet 109 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert
-validator weight submissions into consensus weights for the builders and project teams competing
-inside the Academia subnet. The Yuma Consensus documentation describes how validator weights are
-aggregated into miner-level consensus values for a subnet.
+Subnet 109 (Academia) is the netuid where builders submit research-and-design artifacts and
+prototype-and-arena implementations for AI-agent evaluation inside an incubator market. It names the
+subnet-idea development context, not the recurring settlement step that converts validator weight
+submissions into emission shares at the epoch boundary
+([Academia README](https://raw.githubusercontent.com/fx-integral/academia/main/README.md),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
 
-In Academia's context, those submitted weights are tied to the subnet's evaluated research,
-prototype, and arena outputs rather than to a single finished-product claim. The
-[Academia README](https://raw.githubusercontent.com/fx-integral/academia/main/README.md) describes
-research-and-design and prototype-and-arena tracks, while the
-[Academia roadmap](https://raw.githubusercontent.com/fx-integral/academia/main/ROADMAP.md) frames
-review, incubation, validation, and graduation as the pathway for candidate subnet ideas. Validators
-translate that evaluated progress into weights, and the
-[Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes how consensus
-weights determine each participant's share of subnet emission.
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on each subnet. It reads
+the weight matrix from eligible validators, applies clipping and bonding, and converts the result
+into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Incubator-market vocabulary and consensus-mechanism vocabulary answer different questions.
+Validators score research and prototype outputs into weights; Yuma settles the consensus outcome
+from eligible submissions on netuid 109—not the incubator track definition itself
+([Glossary: Weight Matrix](https://docs.learnbittensor.org/resources/glossary#weight-matrix),
+[Weight Copying](https://docs.learnbittensor.org/learn/yuma-consensus#weight-copying)).
+
+Readers should treat Subnet 109 as Academia's incubator subnet, and Yuma as the epoch-boundary
+mechanism that allocates rewards from consensus while validators remain active.
+
+- **Subnet 109 (Academia)** — incubator market that develops and graduates subnet ideas.
+- **Yuma Consensus** — epoch-boundary settlement from eligible validator weights to emission shares.
 
 ## Incubation Pathway Context
 
@@ -128,6 +139,31 @@ The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-netw
 separates mainnet, testnet, and localnet. A submission evaluation result or emission outcome from
 one environment should not be read as representing production subnet performance in another
 environment.
+
+## Reader Boundary
+
+Subnet 109 Academia should not be read as a generic subnet launch pad where untested proposals
+automatically earn weight or graduate into dedicated subnets. The
+[Academia README](https://raw.githubusercontent.com/fx-integral/academia/main/README.md) describes
+research-and-design and prototype-and-arena tracks running under one netuid, with rewards based on
+measured performance rather than promises alone.
+
+## Two Tracks, One Incubator Netuid
+
+The same README separates concept work such as theses, incentive designs, and exploit analysis from
+working implementations that compete in benchmark arenas. A research artifact and a mainnet-tested
+prototype should not be treated as the same kind of evidence when interpreting Academia outcomes.
+
+## Graduation Paths Require Evaluated Substance
+
+The [Academia roadmap](https://raw.githubusercontent.com/fx-integral/academia/main/ROADMAP.md)
+frames review, incubation, validation, and graduation as a pathway for candidate subnet ideas, with
+exit routes such as crowdloan, collaboration, or self-funding from incubator emissions. Graduation
+is tied to evaluated progress inside the incubator, not to marketing claims about a future subnet.
+
+Validator weights still flow through Yuma Consensus to determine emissions at the epoch boundary
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
 
 ## Further Reading
 

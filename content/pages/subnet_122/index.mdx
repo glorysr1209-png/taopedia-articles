@@ -20,7 +20,8 @@ specific subnet mechanism is not available through the on-chain identity alone.
 Subnet 122 operates under the standard Bittensor two-role structure. Miners supply a capability to
 the network, and validators evaluate those contributions and assign weights. Those weights feed into
 [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus), which converts validator
-assessments into emissions that reward the strongest performers.
+assessments into per-tempo [emissions](https://docs.learnbittensor.org/learn/emissions) that reward
+the strongest performers.
 
 The general miner-validator relationship is described in
 [Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets): miners
@@ -41,19 +42,6 @@ broad "Democratizing Bittensor Mining" description. No public CookingTAO-specifi
 validator prompt set, scoring rule, or reward criterion was found in the cited sources, so the
 available sources support an identity-level profile rather than a detailed mechanism description.
 
-## Relationship to Yuma Consensus
-
-Subnet 122 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert
-validator weight vectors into the emission shares distributed to miners and validators within the
-subnet each tempo. The [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
-documentation describes how validator weight submissions are aggregated into consensus weights for
-each miner registered on the subnet.
-
-CookingTAO's on-chain identity lists a website and GitHub organization but does not provide a
-source-verified description of the specific validator scoring mechanics for Subnet 122. The
-[Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes how consensus
-weights determine each participant's share of the subnet's accumulated emission each tempo.
-
 ## Development Stage Context
 
 The
@@ -67,6 +55,37 @@ On mainnet, CookingTAO (SN122) is registered as the live production subnet at ne
 [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. Participation examples or emission outcomes from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Netuid 122 Identifies the Subnet On-Chain
+
+Bittensor assigns every subnet a unique numeric identifier called a netuid, and Subnet 122 is the
+subnet registered at netuid 122
+([Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)). The
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets) reference
+explains that each subnet runs its own incentive mechanism while sharing the same underlying
+Subtensor chain, so the netuid is the stable handle that distinguishes CookingTAO from every other
+subnet.
+
+For a reader, this means "Subnet 122" and "netuid 122" refer to the same on-chain slot. A claim
+about CookingTAO should be tied to that netuid rather than to the registered name alone, because the
+name field can be changed on-chain while the netuid stays fixed.
+
+## Distinction from Yuma Consensus
+
+CookingTAO on netuid 122 is one Bittensor subnet market registered on Finney
+([cookingtao.com](https://cookingtao.com/)). Validators submit weights according to each subnet's
+incentive mechanism when one is documented; Yuma Consensus aggregates those submitted weights into
+emission shares each tempo ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+## Reader Boundary
+
+Subnet 122 CookingTAO should not be read as generic Bittensor subnet documentation,
+mining-profitability or investment advice, or a guarantee of mining returns. It names one subnet
+whose on-chain identity is registered with the description "Democratizing Bittensor Mining" on
+netuid 122 ([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
 
 ## Further Reading
 

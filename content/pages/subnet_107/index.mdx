@@ -65,9 +65,10 @@ Validators then reproduce the work trustlessly. They take each miner's submitted
 it themselves on the challenge data, and score the resulting calls against the known set of planted
 mutations using standard genomics benchmarking. From those scores they set weights on the network,
 which is how reward flows through
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus). At the article level the
-split is straightforward: miners supply the variant-calling configuration, while validators execute
-it, measure its accuracy, and weight each miner accordingly.
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus), whose consensus weights then
+help determine per-tempo [emissions](https://docs.learnbittensor.org/learn/emissions). Miners supply
+the variant-calling configuration, while validators execute it, measure its accuracy, and weight
+each miner accordingly.
 
 ## Source and Live Data
 
@@ -76,21 +77,6 @@ The public project site is [theminos.ai](https://theminos.ai), and the codebase 
 subnet data is available on [TaoStats](https://taostats.io/subnets/107). The mechanism context in
 this article is tied to the project site and public README rather than to live identity fields
 alone.
-
-## Relationship to Yuma Consensus
-
-Subnet 107 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert
-the genomic-benchmark score weight vectors that validators submit into the emission shares
-distributed to miners and validators within the subnet each tempo. The linked documentation
-describes how validator weight submissions are aggregated into consensus weights for each miner
-registered on the subnet.
-
-In Minos's context, validators take each miner's submitted variant-calling configuration, run it
-themselves on the challenge genome data, score the resulting calls against the known set of planted
-mutations using standard genomics benchmarking, and translate those accuracy scores into weight
-vectors for the subnet. The [Emission](https://docs.learnbittensor.org/learn/emissions)
-documentation describes how those consensus weights determine each participant's share of the
-subnet's accumulated emission each tempo.
 
 ## Development Stage Context
 
@@ -116,6 +102,57 @@ mechanism that applies on the production network.
 The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. A benchmark result or emission outcome from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Netuid 107 Identifies the Subnet On-Chain
+
+Bittensor assigns every subnet a unique numeric identifier called a netuid, and Subnet 107 is the
+subnet registered at netuid 107
+([Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)). The
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets) reference
+explains that each subnet runs its own incentive mechanism while sharing the same underlying
+Subtensor chain, so the netuid is the stable handle that distinguishes Minos from every other
+subnet.
+
+For a reader, this means "Subnet 107" and "netuid 107" refer to the same on-chain slot. A claim
+about Minos should be tied to that netuid rather than to the registered name alone, because the name
+field can be changed on-chain while the netuid stays fixed.
+
+## Distinction from Yuma Consensus
+
+Subnet 107 (Minos) is the netuid where miners tune variant-calling pipelines on synthetic genomes
+and validators score configuration accuracy against planted mutations. It names the genomics
+benchmark context, not the recurring settlement step that converts validator weight submissions into
+emission shares
+([Minos README source](https://raw.githubusercontent.com/minos-protocol/minos_subnet/main/README.md),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on each subnet. It reads
+the weight matrix from eligible validators, applies clipping and bonding, and converts the result
+into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Earlier sections separate Minos synthetic-genome benchmarks, development stage boundaries, and
+netuid registration from generic subnet slots. Validators score pipeline configurations into
+weights; Yuma settles the consensus outcome from eligible submissions on netuid 107—not the
+variant-calling payload itself
+([Glossary: Weight Matrix](https://docs.learnbittensor.org/resources/glossary#weight-matrix),
+[Weight Copying](https://docs.learnbittensor.org/learn/yuma-consensus#weight-copying)).
+
+Readers should treat Subnet 107 as Minos's genomics variant-calling subnet, and Yuma as the
+epoch-boundary mechanism that allocates rewards from consensus while validators remain active.
+
+- **Subnet 107 (Minos)** — synthetic-genome variant-calling benchmark subnet.
+- **Yuma Consensus** — epoch-boundary settlement from eligible validator weights to emission shares.
+
+## Reader Boundary
+
+Subnet 107 Minos should not be read as generic Bittensor subnet documentation, a clinical or
+diagnostic genomics service, or proof that any pipeline performs on real patient data. It names one
+genomics subnet where miners tune variant-calling pipelines on synthetic genomes and validators run
+their configs to score accuracy on netuid 107
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
 
 ## Further Reading
 

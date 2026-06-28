@@ -100,32 +100,6 @@ Zeus is registered at netuid 18 on Bittensor with 257 neurons, verifiable via
 [Orpheus-AI/Zeus](https://github.com/Orpheus-AI/Zeus) and the project site is
 [zeussubnet.com](https://www.zeussubnet.com/).
 
-## Relationship to Multiple Mechanisms
-
-Zeus has validators score miner weather forecasts against ERA5 ground truth. The
-[Glossary](https://docs.learnbittensor.org/resources/glossary#multiple-incentive-mechanisms) and
-[Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets)
-docs note that validators must evaluate miners separately for each mechanism.
-
-For readers, this article documents one subnet market. If that netuid runs more than one incentive
-mechanism, validator scores and weights should be read per mechanism rather than as one combined
-path.
-
-## Relationship to Yuma Consensus
-
-Subnet 18 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert the
-forecast-accuracy weight vectors that validators submit into the emission shares distributed to
-miners and validators within the subnet each tempo. The linked documentation describes how validator
-weight submissions are aggregated into consensus weights for each miner registered on the subnet.
-
-In Zeus's context, the [Zeus repository](https://github.com/Orpheus-AI/Zeus) describes validators
-scoring miner weather forecast submissions against ERA5 reanalysis ground truth using area-weighted
-error metrics, aggregating rankings over a rolling window of recent challenges, and translating
-those ranked scores into on-chain weight vectors. The
-[Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes how those
-consensus weights determine each participant's share of the subnet's accumulated emission each
-tempo.
-
 ## Development Stage Context
 
 The
@@ -151,6 +125,88 @@ The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-netw
 separates mainnet, testnet, and localnet. A weather forecast evaluation result or emission outcome
 from one environment should not be read as representing production subnet performance in another
 environment.
+
+## Miner and Validator Roles
+
+Subnet 18 operates under the standard Bittensor two-role structure. Miners supply the subnet's
+capability and validators evaluate those contributions and set weights. Reward distribution follows
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus).
+
+## ERA5 Reanalysis Supplies Delayed Ground Truth
+
+The Zeus repository scores miner forecasts only after ERA5 reanalysis data for the predicted window
+is published ([Zeus repository](https://github.com/Orpheus-AI/Zeus)).
+
+Short- and long-horizon challenges therefore settle on different publication timelines rather than
+immediate submission time.
+
+## Area-Weighted Errors Account for Grid Geometry
+
+Validators score forecasts with area-weighted error metrics so latitude differences across the
+global grid affect rankings appropriately ([Zeus repository](https://github.com/Orpheus-AI/Zeus)).
+
+That weighting keeps polar and equatorial grid cells comparable within one evaluation pass.
+
+## Validator Weights Still Flow Through Yuma Consensus
+
+Subnet 18 uses Yuma Consensus to convert validator weight submissions into emission shares each
+tempo ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+## Distinction from Multiple Incentive Mechanisms
+
+Zeus describes a single scoring path on netuid 18: validators score miner weather forecasts against
+ERA5 ground truth. Multiple incentive mechanisms names a different subnet design where the same
+netuid runs more than one independent mechanism and validators must score each mechanism separately
+([Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets),
+[Glossary: Multiple Incentive Mechanisms](https://docs.learnbittensor.org/resources/glossary#multiple-incentive-mechanisms)).
+
+- **Subnet 18 (Zeus)** — one subnet market with a single scoring path on its netuid.
+- **Multiple incentive mechanisms** — a subnet pattern with more than one independent scoring
+  mechanism.
+
+## Distinction from Yuma Consensus
+
+Zeus on netuid 18 is a decentralized environmental-forecasting subnet where miners predict global
+weather and climate variables on a 0.25-degree grid and validators score those forecasts against
+ERA5 reanalysis ground truth after the forecast window closes. That forecast-evaluation vocabulary
+names how Zeus measures predictive accuracy on netuid 18, not the on-chain step that turns validator
+weight submissions into emission shares at the epoch boundary
+([Zeus repository](https://github.com/Orpheus-AI/Zeus),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on each subnet. It reads
+the weight matrix from eligible validators, applies clipping and bonding, and converts the result
+into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Earlier sections separate short-term 48-hour and long-term 15-day horizons, area-weighted RMSE and
+MAE scoring, and rolling-window rankings from generic subnet registration. Validators issue
+challenges, wait for ERA5 ground truth, and score miner forecasts into weights; Yuma settles the
+consensus outcome from eligible submissions on netuid 18—not the forecast payload itself
+([Glossary: Weight Matrix](https://docs.learnbittensor.org/resources/glossary#weight-matrix),
+[Weight Copying](https://docs.learnbittensor.org/learn/yuma-consensus#weight-copying),
+[Zeus on GitHub](https://github.com/Orpheus-AI/Zeus)).
+
+The winner-take-most weight curve and commit-reveal scoring described earlier stay upstream of
+settlement; Yuma still credits emissions from included validator weights at the epoch boundary
+([Zeus repository](https://github.com/Orpheus-AI/Zeus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Readers should treat Subnet 18 as Zeus's global environmental forecasting competition, and Yuma as
+the epoch-boundary mechanism that allocates rewards from consensus while validators remain active.
+
+- **Subnet 18 (Zeus)** — ERA5-scored global weather and climate forecasting subnet.
+- **Yuma Consensus** — epoch-boundary settlement from eligible validator weights to emission shares.
+
+## Reader Boundary
+
+Subnet 18 Zeus should not be read as generic Bittensor subnet documentation, a live weather API with
+instant scores, or proof that one forecast defines long-term ranking. It names one subnet's global
+environmental forecasting competition on netuid 18
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
 
 ## Further Reading
 

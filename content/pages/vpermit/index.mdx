@@ -19,123 +19,113 @@ infoboxRows:
 # VPermit
 
 VPermit is a Bittensor validation term for the subnets where a delegate is authorized to validate.
-The [Glossary](https://docs.learnbittensor.org/resources/glossary#vpermit) defines VPermit as a list
-of subnet IDs that indicate which subnets a delegate is authorized to validate on.
+The [Glossary: VPermit](https://docs.learnbittensor.org/resources/glossary#vpermit) defines VPermit
+as a list of subnet IDs that indicate which subnets a delegate is authorized to validate on.
 
-## Delegate Context
+## Distinction from Validator Permit
 
-A delegate can validate in more than one subnet. VPermit is the delegate-level view of that
-authorization, while a
-[validator permit](https://docs.learnbittensor.org/resources/glossary#validator-permit) is the
-subnet-level permission flag for validation rights.
+A validator permit and a VPermit differ in scope. The glossary describes a validator permit as the
+per-subnet permission flag awarded to the top neurons by stake weight inside one subnet, while a
+VPermit is the delegate-level list of subnet IDs that aggregates those individual permits across
+subnets
+([Glossary: Validator Permit](https://docs.learnbittensor.org/resources/glossary#validator-permit),
+[Glossary: VPermit](https://docs.learnbittensor.org/resources/glossary#vpermit)).
 
-## Relationship to Validator Permits
+- **Validator permit** — the validation-rights flag inside one subnet.
+- **VPermit** — the delegate-level list of subnets where those permits apply.
 
-The glossary describes VPermits as aggregating individual validator permits across multiple subnets.
-At Taopedia level, the useful distinction is scope: a validator permit answers whether validation
-rights apply inside one subnet, while VPermit summarizes the subnets where those rights apply for a
-delegate.
+## Distinction from Delegate
 
-## Stake Weight Context
+A delegate and a VPermit name an entity and one of its attributes. The glossary describes a delegate
+as a validator that can receive nominated stake, while a VPermit is the list of subnet IDs that
+delegate is authorized to validate on
+([Glossary: Delegate](https://docs.learnbittensor.org/resources/glossary#delegate),
+[Glossary: VPermit](https://docs.learnbittensor.org/resources/glossary#vpermit)).
 
-Individual validator permits are tied to stake-weight position inside each subnet. The
-[Glossary: Validator Permit](https://docs.learnbittensor.org/resources/glossary#validator-permit)
-describes those permits as awarded to the top neurons by stake weight within a subnet. VPermit is
-the delegate-level summary of which subnets carry that authorization, so a delegate's VPermit
-reflects where those stake-weight-based subnet permits apply across the subnets they validate on.
+- **Delegate** — the validator entity that can receive nominated stake.
+- **VPermit** — the per-delegate list of subnets it is authorized to validate on.
 
-References: [Glossary: VPermit](https://docs.learnbittensor.org/resources/glossary#vpermit),
-[Glossary: Validator Permit](https://docs.learnbittensor.org/resources/glossary#validator-permit),
-[Glossary: Stake Weight](https://docs.learnbittensor.org/resources/glossary#stake-weight)
+## Distinction from Stake Weight
 
-## Relationship to Multiple Mechanisms
+Individual validator permits follow stake-weight ranking inside each subnet. VPermit summarizes
+which subnets carry validation authorization for a delegate
+([Glossary: VPermit](https://docs.learnbittensor.org/resources/glossary#vpermit),
+[Glossary: Stake Weight](https://docs.learnbittensor.org/resources/glossary#stake-weight)).
 
-VPermit summarizes the subnets where a delegate is authorized to validate. The
-[Glossary](https://docs.learnbittensor.org/resources/glossary#multiple-incentive-mechanisms) notes
-that validators must evaluate miners separately for each mechanism.
+- **VPermit** — delegate-level list of authorized subnet IDs.
+- **Stake weight** — influence ranking inside one subnet that can affect permit eligibility.
 
-For readers, VPermit still names delegate-level subnet authorization. Validation rights on a subnet
-that runs more than one incentive mechanism still span separate evaluation contexts inside that
-netuid.
+Cross-subnet summary vocabulary and per-subnet influence vocabulary answer different scope questions
+([Glossary: Validator Permit](https://docs.learnbittensor.org/resources/glossary#validator-permit)).
 
-References:
-[Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets),
-[Glossary: Multiple Incentive Mechanisms](https://docs.learnbittensor.org/resources/glossary#multiple-incentive-mechanisms)
+## Distinction from Yuma Consensus
 
-## Relationship to Child Hotkeys
+VPermit is the delegate-level list of subnet IDs where a hotkey is authorized to validate. It names
+cross-subnet authorization scope in wallet-facing views, not the settlement step that turns weight
+submissions into emissions on any one netuid
+([Glossary: VPermit](https://docs.learnbittensor.org/resources/glossary#vpermit),
+[Glossary: Validator Permit](https://docs.learnbittensor.org/resources/glossary#validator-permit)).
 
-VPermit and child hotkeys both concern which keys may validate, but they describe different things.
-VPermit is the list of subnet IDs a delegate is authorized to validate on, as the
-[Glossary](https://docs.learnbittensor.org/resources/glossary#vpermit) defines it. A child hotkey,
-by the [Child Hotkeys](https://docs.learnbittensor.org/validators/child-hotkeys) documentation, is a
-separate key that a parent hotkey authorizes to validate on its behalf by re-delegating a portion of
-the parent's stake to it, without transferring ownership of that stake.
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary inside each active subnet.
+It reads the weight matrix from eligible validators, applies clipping and bonding, and converts the
+result into incentive and dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
 
-For readers, VPermit answers which subnets a delegate is permitted to validate on, while a child
-hotkey answers which key carries out that validation for a parent. The two are not interchangeable:
-VPermit is a per-delegate summary of authorized subnets, whereas a child hotkey is a delegated key
-that performs validation using the parent's re-delegated stake-weight. VPermit describes where a
-delegate may validate; a child hotkey is one way the validation itself can be carried out on a
-parent's behalf.
+Earlier sections separate VPermit from delegate identity and from per-subnet stake weight. A subnet
+appearing on a VPermit list means validation may occur there; Yuma still settles only the weights
+that pass eligibility and consensus rules on that netuid.
 
-References: [Glossary: VPermit](https://docs.learnbittensor.org/resources/glossary#vpermit),
-[Child Hotkeys](https://docs.learnbittensor.org/validators/child-hotkeys)
+Readers should treat VPermit as a scope summary across subnets, and Yuma as the per-subnet mechanism
+that allocates rewards from accumulated pools
+([Yuma Consensus: Validator emissions](https://docs.learnbittensor.org/learn/yuma-consensus#validator-emissions)).
+
+- **VPermit** — delegate-level list of subnet IDs authorized for validation.
+- **Yuma Consensus** — epoch-boundary settlement from eligible validator weights to emission shares.
+
+## Distinction from Coinbase
+
+VPermit records where a delegate is authorized to validate across subnets. Coinbase is the per-block
+emission mechanism that drives TAO injection and triggers Yuma epochs
+([Glossary: VPermit](https://docs.learnbittensor.org/resources/glossary#vpermit),
+[Coinbase documentation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase)).
+
+- **VPermit** — delegate-level authorization across subnet IDs.
+- **Coinbase** — per-block emission mechanism on active subnets.
+
+Authorization vocabulary names validation scope; coinbase vocabulary names emission cadence
+([Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+## Distinction from Child Hotkeys
+
+VPermit is the delegate-level list of subnet IDs a delegate is authorized to validate on. A child
+hotkey is a separate authorized key that validates on a parent's behalf using routed stake
+([Glossary: VPermit](https://docs.learnbittensor.org/resources/glossary#vpermit),
+[Child Hotkeys](https://docs.learnbittensor.org/validators/child-hotkeys)).
+
+- **VPermit** — which netuids a delegate may validate on.
+- **Child hotkey** — key that carries out validation using routed stake.
+
+Authorization vocabulary names permitted subnets; child-hotkey vocabulary names delegated execution
+([Glossary: Delegate](https://docs.learnbittensor.org/resources/glossary#delegate)).
+
+## Distinction from UID Slot
+
+VPermit and a UID slot identify validation context at different levels: the glossary describes
+VPermit as the list of subnet IDs a delegate is authorized to validate on, while a UID slot is the
+registration position a neuron occupies inside a single subnet
+([Glossary: VPermit](https://docs.learnbittensor.org/resources/glossary#vpermit),
+[Glossary: UID slot](https://docs.learnbittensor.org/resources/glossary#uid-slot)).
+
+- **VPermit** — the set of subnets where a delegate may validate.
+- **UID slot** — the registration position a neuron holds within one subnet.
 
 ## Reader Boundary
 
 This article defines the term at a high level. It does not list live permissions, rank validators,
-describe staking or registration steps, or restate validator requirements. Readers should use
-official validator references for those details.
-
-## Relationship to Coinbase
-
-VPermit and coinbase are related but different concepts that sit on different layers of Bittensor.
-VPermit is the delegate-level summary of which subnets a delegate is authorized to validate on. The
-[Coinbase Implementation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase)
-documentation describes coinbase as the per-block protocol mechanism that drives TAO emission,
-accumulates pending emissions, and triggers Yuma Consensus rounds at epoch boundaries, while the
-[Glossary: VPermit](https://docs.learnbittensor.org/resources/glossary#vpermit) describes the
-delegate-level permission summary.
-
-The two answer different questions. VPermit is a permission-scope concept: it records, across
-subnets, where a delegate is authorized to validate. Coinbase is an emission concept: it is the
-recurring per-subnet process that produces and distributes emissions each epoch on the subnets where
-validation takes place. VPermit does not itself perform or allocate any emission, and coinbase is
-not a permission record; one summarizes authorization across subnets, while the other names the
-mechanism that generates each subnet's emissions.
-
-## Development Stage Context
-
-The
-[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction#subnet-development)
-describes subnet development as moving from localnet to testnet and then mainnet. For VPermit, that
-sequence changes how readers should interpret evidence about delegate validation authorization.
-
-In localnet, VPermit assignments can be tested in an isolated environment. Localnet validation
-authorization reflects local chain configuration and does not represent production delegate state.
-
-On testnet, VPermit activity can be observed in a shared, non-production network. Testnet
-authorization lists are separate from mainnet delegate validation state.
-
-On mainnet, VPermit is the live delegate-level summary of which subnets a delegate is authorized to
-validate on. The [Glossary: VPermit](https://docs.learnbittensor.org/resources/glossary#vpermit)
-describes the authorization scope that applies on the production network.
-
-The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
-separates mainnet, testnet, and localnet. A VPermit example from one environment should not be read
-as representing delegate authorization or validation rights in another environment.
-
-## VPermit Lists Authorized netuid Values for a Delegate
-
-The [Glossary: VPermit](https://docs.learnbittensor.org/resources/glossary#vpermit) defines VPermit
-as a list of subnet IDs showing which subnets a delegate is authorized to validate on. VPermit
-vocabulary therefore summarizes delegate-level authorization across netuids, not a single-subnet
-validator score or emission outcome.
-
-Readers should name the delegate and attach the listed netuid context when citing VPermit. A subnet
-such as netuid 1 may appear in the list, but the term itself remains a permission summary rather
-than proof of validator performance on that subnet
-([Glossary: Validator Permit](https://docs.learnbittensor.org/resources/glossary#validator-permit)).
+describe staking or registration steps, or restate validator requirements. Current permission lists
+belong to the relevant delegate, network, and tooling at the time of observation
+([Glossary: VPermit](https://docs.learnbittensor.org/resources/glossary#vpermit)).
 
 ## Further Reading
 

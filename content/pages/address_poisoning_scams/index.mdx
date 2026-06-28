@@ -37,17 +37,6 @@ at the visible edges
 That makes address display part of the risk. The visible prefix or suffix may look familiar while
 the full address points somewhere else.
 
-## Wallet Context
-
-Bittensor wallets are used for actions involving TAO and subnet participation. Wallet documentation
-places wallets around signing, access, and stake management, while the address-poisoning guide
-focuses on the destination chosen for a value-bearing action
-([Wallets](https://docs.learnbittensor.org/keys/wallets),
-[Address Poisoning Scams](https://docs.learnbittensor.org/keys/address-poisoning-scams)).
-
-This makes destination review a wallet-safety concern, not a cosmetic interface detail. The wallet
-may be functioning normally even when the chosen destination is wrong.
-
 ## Recent-History Trap
 
 Address poisoning often abuses convenience. A lookalike address may appear near legitimate wallet
@@ -99,15 +88,125 @@ organizations may not be able to recover tokens lost through theft, scams, or ac
 That makes the topic different from a recovery workflow. The safety value comes from confirming the
 destination before the action is signed.
 
-## Network Scope
+## Development Stage Context
 
-Bittensor documentation separates mainnet, testnet, and localnet environments
-([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)). Address
-poisoning is still a wallet-safety concept across environments because the risky step is choosing a
-destination address.
+The
+[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction#subnet-development)
+describes subnet development as moving from localnet to testnet and then mainnet. Bittensor
+documentation also separates mainnet, testnet, and localnet environments
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
 
-The consequence, however, depends on the environment and action. A mainnet loss, a testnet example,
-and a local demonstration do not carry the same value exposure.
+Address poisoning is still a wallet-safety concept across environments because the risky step is
+choosing a destination address. The consequence, however, depends on the environment and action. A
+mainnet loss, a testnet example, and a local demonstration do not carry the same value exposure.
+
+## Distinction from Coldkey
+
+Address poisoning and the coldkey are related but different wallet-safety terms. Address poisoning
+names a destination-selection deception that plants a lookalike wallet address for a value-bearing
+action, while a coldkey names the key that owns a wallet and authorizes its funds
+([Address Poisoning Scams](https://docs.learnbittensor.org/keys/address-poisoning-scams),
+[Glossary: Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey)).
+
+For readers, address poisoning targets which destination is chosen, not the security of the key that
+signs. The scam address is an independently generated wallet address, so it does not depend on any
+defect in the victim's coldkey or wallet software
+([Glossary: Wallet Address](https://docs.learnbittensor.org/resources/glossary#wallet-address)).
+
+These terms sit on different layers. A coldkey is the authority that approves an action, while
+address poisoning can work even when that authority is intact, because it relies on the user
+directing a legitimately signed action to the wrong recipient
+([Address Poisoning Scams](https://docs.learnbittensor.org/keys/address-poisoning-scams)).
+
+Readers should not treat an uncompromised coldkey as protection against address poisoning, or read
+an address-poisoning loss as evidence that the coldkey itself was breached.
+
+## Distinction from Transfer
+
+Address poisoning and a transfer describe a deception and the action it targets. Address poisoning
+names a destination-selection scam that plants a lookalike wallet address for a value-bearing
+action, while a transfer is the wallet action that moves TAO to a chosen destination address
+([Address Poisoning Scams](https://docs.learnbittensor.org/keys/address-poisoning-scams),
+[Glossary: Transfer](https://docs.learnbittensor.org/resources/glossary#transfer)).
+
+The two terms answer different questions. Transfer names the legitimate action of sending funds to
+an address, while address poisoning corrupts which address that action targets rather than breaking
+the transfer itself, so a correctly signed transfer can still reach the wrong recipient when the
+destination was poisoned
+([Glossary: Wallet Address](https://docs.learnbittensor.org/resources/glossary#wallet-address),
+[Address Poisoning Scams](https://docs.learnbittensor.org/keys/address-poisoning-scams)).
+
+## Distinction from Phishing
+
+Phishing and address poisoning are both wallet-safety scams, but they exploit different steps.
+Phishing is social deception that tries to get a user to reveal a secret such as the seed phrase,
+while address poisoning plants a lookalike destination address so a value-bearing action is sent to
+the wrong recipient
+([Phishing and seed-phrase guidance](https://docs.learnbittensor.org/keys/handle-seed-phrase),
+[Address Poisoning Scams](https://docs.learnbittensor.org/keys/address-poisoning-scams)).
+
+Phishing targets secret disclosure so the attacker can rebuild the wallet, while address poisoning
+targets destination selection so a correctly signed action reaches the attacker's address. Defending
+against one does not by itself defend against the other.
+
+## Distinction from Hotkey
+
+Address poisoning and the hotkey name a deception and a signing key. Address poisoning is a
+destination-selection scam that plants a lookalike wallet address for a value-bearing action, while
+a hotkey is the component of a Bittensor wallet responsible for less secure operations such as
+signing messages into the network
+([Glossary: Hotkey](https://docs.learnbittensor.org/resources/glossary#hotkey)). A correctly
+functioning hotkey can still sign an action that reaches the wrong recipient when the destination
+was poisoned.
+
+- **Address poisoning** — corrupts which destination an action is sent to, independent of how it is
+  signed.
+- **Hotkey** — the key that signs network operations, which can faithfully sign an action aimed at a
+  poisoned destination.
+
+## Distinction from Mnemonic
+
+Address poisoning and the mnemonic name a prevention concern and a recovery mechanism. Address
+poisoning is a destination-selection deception that sends a value-bearing action to a lookalike
+address, while a mnemonic is a sequence of words used to regenerate keys, in case of loss, and
+restore coldkeys and hotkeys in the Bittensor wallet
+([Glossary: Mnemonic](https://docs.learnbittensor.org/resources/glossary#mnemonic)). A mnemonic
+restores key access after loss, but it does not reverse a value-bearing action already directed to a
+poisoned destination.
+
+- **Address poisoning** — a prevention-first risk where safety comes from confirming the destination
+  before signing.
+- **Mnemonic** — a key-restoration tool, which does not undo a send to the wrong recipient.
+
+## Distinction from Wallet
+
+Bittensor wallets are used for actions involving TAO and subnet participation. Wallet documentation
+places wallets around signing, access, and stake management, while the address-poisoning guide
+focuses on the destination chosen for a value-bearing action
+([Wallets](https://docs.learnbittensor.org/keys/wallets),
+[Address Poisoning Scams](https://docs.learnbittensor.org/keys/address-poisoning-scams)).
+
+This makes destination review a wallet-safety concern, not a cosmetic interface detail. The wallet
+may be functioning normally even when the chosen destination is wrong.
+
+## Distinction from Yuma Consensus
+
+Address poisoning scams name destination-verification risk when copying wallet addresses. That
+transfer-safety vocabulary is separate from the tempo pass that converts validator weight
+submissions into emission shares on a subnet
+([Address Poisoning Scams](https://docs.learnbittensor.org/keys/address-poisoning-scams),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+Poisoning tricks users into sending funds to a look-alike address during ordinary transfers. Yuma
+still credits miner incentives and validator dividends from aggregated weights recorded on chain
+([Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Readers should keep wallet-transfer review and subnet-settlement separate. Verifying a destination
+address prevents loss on a transfer; it does not change how validator weights settle each tempo
+([Glossary: Transfer](https://docs.learnbittensor.org/resources/glossary#transfer)).
+
+- **Address poisoning scam** — tricking a user into sending funds to a look-alike address.
+- **Yuma Consensus** — on-chain mechanism that turns validator weights into emission shares.
 
 ## Reader Boundary
 
@@ -156,7 +255,7 @@ context rather than on breaking address validity rules.
 Recognizing dust as a probable poisoning signal therefore belongs to attack recognition, not only to
 the final send step. A surprise small credit can be the moment the trap address enters the wallet
 surface a user later trusts when moving
-[TAO](https://docs.learnbittensor.org/resources/glossary#tao).
+[TAO](https://docs.learnbittensor.org/resources/glossary#tao-tau).
 
 References: [Address Poisoning Scams](https://docs.learnbittensor.org/keys/address-poisoning-scams),
 [Glossary: Transfer](https://docs.learnbittensor.org/resources/glossary#transfer)
@@ -187,5 +286,5 @@ References: [Address Poisoning Scams](https://docs.learnbittensor.org/keys/addre
 - [Glossary: Wallet Address](https://docs.learnbittensor.org/resources/glossary#wallet-address)
 - [Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key)
 - [Glossary: Transfer](https://docs.learnbittensor.org/resources/glossary#transfer)
-- [Glossary: TAO](https://docs.learnbittensor.org/resources/glossary#tao)
+- [Glossary: TAO](https://docs.learnbittensor.org/resources/glossary#tao-tau)
 - [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)

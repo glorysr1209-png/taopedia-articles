@@ -26,68 +26,119 @@ The term is useful because it separates timing from scoring. An epoch names the 
 consensus processing occurs; the subnet's incentive mechanism and validator weights explain what is
 being evaluated inside that period.
 
-## Consensus Period
+## Distinction from Tempo
 
-Epoch is timing vocabulary for subnet consensus. It does not name the subnet task, miner output, or
-a single validator's evaluation. It names the period in which the subnet's consensus mechanism
-processes the relevant validator signals
+Epoch and tempo are related timing terms on a subnet. Tempo is the hyperparameter that counts how
+many blocks make up one consensus cycle, while epoch names the recurring consensus period anchored
+to that tempo boundary ([Glossary: Tempo](https://docs.learnbittensor.org/resources/glossary#tempo),
+[Glossary: Epoch](https://docs.learnbittensor.org/resources/glossary#epoch)).
+
+- **Tempo** — block count for one consensus cycle.
+- **Epoch** — the consensus period spanning submission and settlement within that cycle.
+
+Validator weights can be updated across the tempo, but Yuma outcomes tied to that pass finalize at
+the epoch boundary when the tempo completes
+([Implementation of the Yuma Consensus Epoch](https://docs.learnbittensor.org/navigating-subtensor/epoch)).
+
+## Distinction from Coinbase
+
+Coinbase is the per-block emission operation that accumulates pending emissions and triggers Yuma
+Consensus at epoch boundaries. Epoch names the recurring consensus period; coinbase names the
+operational step that processes pending emissions when that boundary arrives
+([Coinbase Implementation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase),
+[Glossary: Epoch](https://docs.learnbittensor.org/resources/glossary#epoch)). Coinbase therefore
+concerns emission processing at the boundary, while epoch frames the full period during which
+validator weights can enter the pass ([Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+- **Epoch** — concept vocabulary for this article's topic.
+- **Coinbase** — related term at a different layer of the same flow.
+
+The two labels answer different reader questions on the same path
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+## Distinction from Yuma Consensus
+
+An epoch names the consensus window on a subnet from weight submission through settlement at the
+tempo boundary. It answers when that pass runs, not how Yuma turns submitted weights into emission
+shares ([Glossary: Epoch](https://docs.learnbittensor.org/resources/glossary#epoch),
+[Implementation of the Yuma Consensus Epoch](https://docs.learnbittensor.org/navigating-subtensor/epoch)).
+
+Yuma Consensus is the on-chain tempo step that reads the weight matrix, applies clipping and
+bonding, and then credits miner incentives and validator dividends when that window closes
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Glossary: Weight Matrix](https://docs.learnbittensor.org/resources/glossary#weight-matrix),
+[Emission: Distribution](https://docs.learnbittensor.org/learn/emissions#distribution)).
+
+The tempo and coinbase sections above already separate epoch timing from emission processing at the
+boundary. Epoch vocabulary names the period; Yuma vocabulary names the settlement logic inside it
+([Glossary: Tempo](https://docs.learnbittensor.org/resources/glossary#tempo),
+[Coinbase Implementation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase)).
+
+Readers should not read an epoch label as a payout amount or as proof that one validator's latest
+submission has settled. Outcomes still depend on the weight matrix recorded for that pass on the
+relevant netuid ([Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+- **Epoch** — consensus period from submission through settlement.
+- **Yuma Consensus** — tempo step that turns submitted weights into emission shares.
+
+## Distinction from Block
+
+A block is one chain record. An epoch spans the block count set by tempo, so block height locates
+one moment inside the wider consensus pass
+([Glossary: Block](https://docs.learnbittensor.org/resources/glossary#block),
+[Glossary: Epoch](https://docs.learnbittensor.org/resources/glossary#epoch)).
+
+Use block for one inclusion point in chain history. Use epoch for the full submission-to-settlement
+window on the selected subnet.
+
+## Distinction from Emission
+
+Emission names injection and distribution together. Epoch names the consensus window in which
+validator signals are gathered before distribution is credited
+([Emission](https://docs.learnbittensor.org/learn/emissions),
+[Glossary: Epoch](https://docs.learnbittensor.org/resources/glossary#epoch)).
+
+- **Epoch** — consensus window for gathering validator signals.
+- **Emission** — broader injection-and-distribution flow across the protocol.
+
+Period vocabulary names when signals arrive; emission vocabulary names the wider reward flow
+([Emission: Distribution](https://docs.learnbittensor.org/learn/emissions#distribution)).
+
+## Distinction from Kappa
+
+Kappa sets the stake threshold used during an epoch's Yuma pass. Epoch names the period in which
+that pass runs
+([Subnet Hyperparameters: Kappa](https://docs.learnbittensor.org/subnets/subnet-hyperparameters#kappa),
+[Glossary: Epoch](https://docs.learnbittensor.org/resources/glossary#epoch),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)). Kappa vocabulary belongs to
+clipping support inside the pass; epoch vocabulary names the pass itself.
+
+- **Epoch** — concept vocabulary for this article's topic.
+- **Kappa** — related term at a different layer of the same flow.
+
+The two labels answer different reader questions on the same path
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+## Distinction from Consensus Score
+
+Consensus score names the stake-weighted benchmark used when clipping validator weights during an
+epoch. Epoch names the timing window for that consensus pass
+([Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score),
+[Glossary: Epoch](https://docs.learnbittensor.org/resources/glossary#epoch),
+[Yuma Consensus: Clipping](https://docs.learnbittensor.org/learn/yuma-consensus#clipping)).
+
+## Distinction from Non-fast Blocks
+
+Non-fast blocks name the local twelve-second block cadence. Epoch is measured as a block count set
+by tempo, independent of that cadence mode
+([Glossary: Non-fast blocks](https://docs.learnbittensor.org/resources/glossary#non-fast-blocks),
+[Glossary: Epoch](https://docs.learnbittensor.org/resources/glossary#epoch)).
+
+- **Non-fast blocks** — local cadence at which blocks are produced.
+- **Epoch** — block-counted consensus interval set by tempo.
+
+Cadence vocabulary names block production speed; epoch vocabulary names the consensus window
 ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
-
-Epoch is a boundary term for timing: it tells the reader when consensus work is grouped, not what
-useful work the subnet is designed to evaluate.
-
-That distinction keeps epoch prose from becoming a reward explanation. Consensus can produce
-outcomes during an epoch, but the epoch itself is the period, not the scoring rule.
-
-## Tempo Relationship
-
-Epoch and tempo are related but distinct timing terms. Tempo is the cadence that determines how
-frequently epochs occur; epoch is the consensus period produced by that cadence
-([Glossary: Tempo](https://docs.learnbittensor.org/resources/glossary#tempo)).
-
-This distinction keeps interval language clear. Tempo names the cadence setting; epoch names the
-resulting period in which consensus runs.
-
-A tempo statement therefore answers "how often." An epoch statement answers "which consensus
-period." The two terms belong together, but they should not be used as synonyms.
-
-## Validator Signal Role
-
-Epochs matter because Bittensor consensus aggregates validator weight signals into subnet outcomes.
-In [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus), those weights are
-processed over validator stake during the epoch window.
-
-An epoch is not a standalone quality score. It is the timing period for processing consensus inputs,
-and its outcomes depend on the validator weight set submitted within it.
-
-Validator weights give the epoch its consensus content. Without the weight signals and stake
-context, the epoch is only a timing container
-([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
-
-## Subnet Mechanism Scope
-
-Each subnet defines useful work and evaluation standards through its incentive mechanism. The
-[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)
-documentation places task design, protocol, and scoring inside subnet design. Epoch belongs to that
-setting as the timing context for a subnet's consensus period.
-
-Epoch claims should therefore stay scoped to the subnet mechanism being discussed. The period has
-meaning because it belongs to a specific subnet's consensus path, not as a universal timing unit.
-
-This matters when comparing subnet examples. A shared word like epoch can appear across subnets,
-while the mechanism and validator signal context determine what is being processed in that period.
-
-## Multiple Mechanisms
-
-When a subnet uses multiple incentive mechanisms, epoch language still needs mechanism context. The
-[Multiple Incentive Mechanisms](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets)
-documentation explains that each mechanism can carry independent consensus calculations.
-
-Epoch remains a consensus-period term, but the relevant mechanism determines which evaluation path
-applies during that period.
-
-This keeps multiple-mechanism prose precise. The epoch is the timing frame; the mechanism identifies
-which work-and-evaluation track is being discussed.
 
 ## Reader Boundary
 
@@ -100,75 +151,23 @@ precise. If the focus is evaluation signals themselves, validator weights are mo
 These boundaries keep epoch focused on consensus timing, not a subnet task description or a complete
 account of reward outcomes.
 
-## Timing Boundary
+## Distinction from Subnet Task
 
-Epoch language should keep timing and mechanism context attached. Bittensor references use epochs
-around recurring chain processes, and network documentation distinguishes observations by selected
-chain environment ([Glossary: Epoch](https://docs.learnbittensor.org/resources/glossary#epoch),
-[Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
+An epoch and a subnet task separate timing from the work being timed. A subnet task is the problem
+miners are asked to solve and validators score, while an epoch is the recurring block interval over
+which weights are tallied and Yuma Consensus runs to distribute emissions for that work
+([Glossary: Epoch](https://docs.learnbittensor.org/resources/glossary#epoch),
+[Glossary: Subnet Task](https://docs.learnbittensor.org/resources/glossary#subnet-task),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-An epoch is not a universal wall-clock promise. Its practical meaning depends on the network,
-subnet, and mechanism being discussed.
-
-That makes epoch a useful cross-reference term: it links tempo, validator weights, and Yuma
-Consensus without replacing any of them.
-
-## Emission and Consensus Timing
-
-Epoch timing connects directly to how emissions are produced and allocated. The Yuma Consensus
-process runs at epoch boundaries, producing miner and validator emission shares from that consensus
-period ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
-[Emission](https://docs.learnbittensor.org/learn/emissions)).
-
-The coinbase operation also relates to epoch structure. Coinbase events inject TAO into subnet
-reserves and produce alpha for distribution; these injections are part of the per-epoch reward cycle
-rather than a continuous streaming process
-([Coinbase Implementation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase),
-[Emission](https://docs.learnbittensor.org/learn/emissions)).
-
-For readers, epoch is the timing unit that groups work, consensus, and emission events into a single
-recurring cycle. The precise interval depends on tempo and network configuration, but the pattern —
-consensus runs, emissions are calculated, rewards are allocated — is what epoch describes.
-Understanding epoch timing helps distinguish per-tempo emission events from balance changes that
-happen independently of epoch boundaries
-([Glossary: Tempo](https://docs.learnbittensor.org/resources/glossary#tempo),
-[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
-
-## Activity Cutoff Applies Inside Each Epoch
-
-Subnet [hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters) include
-activity cutoff measured in blocks within each epoch. Official documentation states that a validator
-must submit
-[validator weights](https://docs.learnbittensor.org/resources/glossary#validator-weights) within the
-first activity-cutoff blocks of an epoch or wait until the next epoch to participate
-([Glossary: Activity Cutoff](https://docs.learnbittensor.org/resources/glossary#activity-cutoff)).
-
-That rule situates epoch as more than a payout label. It is the consensus period whose early blocks
-set whether validator signals can enter the current pass.
-
-## Weights Arrive Before Epoch Results Finalize
-
-[Implementation of the Yuma Consensus Epoch](https://docs.learnbittensor.org/navigating-subtensor/epoch)
-documentation states that validator weights are submitted during the preceding
-[tempo](https://docs.learnbittensor.org/resources/glossary#tempo), while emissions from the
-consensus pass are finalized at the end of each tempo period.
-
-Epoch reading therefore spans submission and settlement. Validators can update scores across the
-tempo, but miner and validator emission outcomes tied to those signals are credited when epoch
-processing completes at the tempo boundary
-([Emission](https://docs.learnbittensor.org/learn/emissions)).
-
-## Network Context
-
-An epoch example should keep the selected network attached because localnet, testnet, and mainnet
-examples do not carry the same evidentiary weight
-([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
+- **Subnet task** — the problem miners solve and validators score.
+- **Epoch** — the recurring interval over which consensus runs and emits.
 
 ## Further Reading
 
 - [Glossary: Epoch](https://docs.learnbittensor.org/resources/glossary#epoch)
 - [Glossary: Tempo](https://docs.learnbittensor.org/resources/glossary#tempo)
-- [Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights)
+- [Glossary: Weight Vector](https://docs.learnbittensor.org/resources/glossary#weight-vector)
 - [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
 - [Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)
 - [Multiple Incentive Mechanisms](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets)

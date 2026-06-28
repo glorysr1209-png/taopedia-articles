@@ -28,102 +28,90 @@ The term is useful when a reader needs to distinguish root-routed TAO stake from
 alpha-token context. It belongs to subnet dividend interpretation, not to a general account balance,
 staking recommendation, or whole-network ranking.
 
-## Core Idea
+## Distinction from TAO Weight
 
-Root proportion describes how much of a subnet's dividend context is attributed to TAO staked
-through Root. A higher value points toward a larger root-staker portion, while a lower value points
-toward the subnet's alpha-token side
-([Glossary: Root Proportion](https://docs.learnbittensor.org/resources/glossary#root-proportion),
-[Emission](https://docs.learnbittensor.org/learn/emissions)).
-
-The measure is subnet-specific. It does not describe the whole Bittensor network at once, and it
-does not rank validators, miners, or subnet quality.
-
-In plain English, root proportion tells a reader which staking side is heavier in that subnet's
-dividend split: TAO routed through Root or alpha staked on the subnet. It is a reading aid for the
-split, not instructions for moving stake.
-
-That is the practical value of the term. A reader can see whether a subnet's dividend discussion is
-leaning toward root-routed TAO or toward subnet alpha without treating the value as a wallet balance
-or validator recommendation.
-
-A tokenomics reader can use the term to understand the dividend mix for a subnet. A staking reader
-can use it to separate TAO support routed through Root from alpha support inside the subnet. That
-makes the value a comparison tool, not a broad subnet-health label
-([Glossary: Root Proportion](https://docs.learnbittensor.org/resources/glossary#root-proportion),
-[Emission](https://docs.learnbittensor.org/learn/emissions)).
-
-## Root Subnet Link
-
-The [Root Subnet](https://docs.learnbittensor.org/resources/glossary#root-subnetsubnet-zero), also
-called Subnet Zero, is the staking environment where TAO holders can stake in a subnet-agnostic way.
-Root proportion connects that root staking side back to a particular subnet's dividend split
-([Glossary: Root Subnet/Subnet Zero](https://docs.learnbittensor.org/resources/glossary#root-subnetsubnet-zero),
-[Glossary: Root Proportion](https://docs.learnbittensor.org/resources/glossary#root-proportion)).
-
-Root Subnet names the staking environment, while root proportion names the subnet-level dividend
-measure.
-
-That distinction keeps the phrase from being read as a synonym for Root Subnet itself. The Root
-Subnet is where the TAO stake is routed; root proportion is the per-subnet measure that describes
-how much of the dividend split is attributed to that routed TAO.
-
-## Dividend Reading
-
-Root proportion sits on a range from 0 to 1 and represents the proportion of dividends going to root
-stakers. In the broader [Emission](https://docs.learnbittensor.org/learn/emissions) model, Bittensor
-emissions can involve both TAO stakers on Root and alpha stakers on mining subnets.
-
-In that setting, root proportion is a reading of the split between those staking paths. It is not a
-price quote, a staking instruction, or a total-emission amount.
-
-The useful reading is proportional rather than absolute. A root-proportion statement tells readers
-how Root-routed TAO participates in the subnet's dividend split; it does not by itself report how
-much TAO is staked, how much alpha exists, or what action follows
-([Glossary: Root Proportion](https://docs.learnbittensor.org/resources/glossary#root-proportion),
-[Emission](https://docs.learnbittensor.org/learn/emissions)).
-
-## Not the Same as TAO Weight
-
-Root proportion is related to TAO weight, but the terms answer different questions. TAO weight is
-the parameter for how TAO stake contributes relative to alpha stake
-([Glossary: TAO Weight](https://docs.learnbittensor.org/resources/glossary#tao-weight)). Root
-proportion instead describes how much of one subnet's dividend context is attributed to root-staked
-TAO.
-
-The same caveat applies to nearby staking terms: root proportion is not validator stake weight,
-alpha-token issuance by itself, or a general reward label. It is the root side of a subnet's
-dividend proportion.
-
-This boundary matters because both terms involve TAO and alpha context. TAO weight helps describe
-how TAO stake is counted relative to alpha stake; root proportion describes the observed root-staker
-portion in the subnet dividend context
+Root proportion measures how much of a subnet's dividend context is attributed to TAO staked through
+the root path. TAO weight scales how TAO-side stake counts inside stake-weight calculations
 ([Glossary: Root Proportion](https://docs.learnbittensor.org/resources/glossary#root-proportion),
 [Glossary: TAO Weight](https://docs.learnbittensor.org/resources/glossary#tao-weight)).
 
-A practical reading is therefore simple: TAO weight helps explain how TAO stake is counted in stake
-weight, while root proportion helps explain how much of one subnet's dividend split is attributed to
-TAO routed through Root.
+- **Root proportion** — subnet-level share of dividend context from root-routed TAO.
+- **TAO weight** — scaling factor for TAO-side stake in weight calculations.
 
-## Subnet Scope
+Dividend-attribution vocabulary and stake-counting vocabulary answer different scope questions
+([Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
 
-Root proportion should be read with the selected subnet attached. The glossary definition is
-subnet-level, and the emissions documentation describes reward flow through subnet contexts rather
-than one undifferentiated dividend pool for every subnet
+## Distinction from Dividends
+
+Root proportion names the share of a subnet's dividend context attributed to root-routed TAO.
+Dividends name validator-side emission returns after Yuma settlement
 ([Glossary: Root Proportion](https://docs.learnbittensor.org/resources/glossary#root-proportion),
+[Glossary: Dividends](https://docs.learnbittensor.org/resources/glossary#emission)).
+
+- **Root proportion** — attribution share for root-routed TAO on a subnet.
+- **Dividends** — validator-side emission returns after consensus settlement.
+
+Attribution vocabulary names how root stake weighs on a subnet; dividend vocabulary names payout
+flow ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+## Distinction from Alpha Staker
+
+Alpha staker and root proportion describe different parts of a subnet's dividend context. Alpha
+staker names the role on the subnet-alpha side, while root proportion measures how much of a
+subnet's dividend context is attributed to TAO staked through the root path
+([Glossary: Root Proportion](https://docs.learnbittensor.org/resources/glossary#root-proportion),
+[Staking into Subnets](https://docs.learnbittensor.org/staking-and-delegation/delegation#staking-into-subnets)).
+
+- **Alpha staker** — who holds subnet alpha through staking on a mining subnet.
+- **Root proportion** — how much of a subnet's dividend context is attributed to root-routed TAO.
+
+## Distinction from Root Claims
+
+Root claims and root proportion both concern root-subnet staking but measure different things. Root
+proportion is the relative weight a validator's stake carries through the root subnet rather than
+through a subnet's alpha side, while root claims handle the alpha dividends that root staking earns
+— whether they stay as alpha or convert to TAO and restake on root. One measures root-routed stake
+weight; the other handles the dividends it produces
+([Glossary: Root Proportion](https://docs.learnbittensor.org/resources/glossary#root-proportion),
+[Root Claims](https://docs.learnbittensor.org/staking-and-delegation/root-claims)).
+
+## Distinction from Root Subnet
+
+Root proportion and the root subnet are a measure and the path it measures. Root proportion is the
+relative weight of TAO staked to validators through the root subnet, while the root subnet, also
+called Subnet Zero, is the special Bittensor subnet that provides that subnet-agnostic staking path
+([Glossary: Root Proportion](https://docs.learnbittensor.org/resources/glossary#root-proportion),
+[Glossary: Root Subnet/Subnet Zero](https://docs.learnbittensor.org/resources/glossary#root-subnetsubnet-zero)).
+
+- **Root proportion** — the relative weight of TAO staked through the root subnet.
+- **Root subnet** — Subnet Zero, the subnet-agnostic staking path itself.
+
+## Distinction from Yuma Consensus
+
+Root proportion names the relative weight of TAO staked through the root subnet when reading
+dividend and emission context for a selected netuid. It describes root-routed stake mix in
+cross-subnet staking views, not the within-subnet settlement that allocates miner and validator
+shares
+([Glossary: Root Proportion](https://docs.learnbittensor.org/resources/glossary#root-proportion),
+[Root Claims](https://docs.learnbittensor.org/staking-and-delegation/root-claims)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary inside one subnet. It reads
+the weight matrix from eligible validators, applies clipping and bonding, and converts the result
+into incentive and dividend shares from that subnet's accumulated pool
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
 [Emission](https://docs.learnbittensor.org/learn/emissions)).
 
-That scope prevents overgeneralization. A statement about one subnet's root proportion should not be
-treated as a statement about another subnet's alpha side, validator set, miner performance, or
-liquidity context.
+Earlier sections tie root proportion to TAO weight and root subnet vocabulary. Root-routed stake
+influences how root TAO counts in stake-weight calculations; Yuma still settles validator
+submissions on the active netuid after injection and accumulation.
 
-This is why the subnet name matters in citations. Without the subnet context, the number loses the
-main thing it is meant to explain: the balance between Root-routed TAO and subnet alpha inside one
-subnet's dividend split.
+Readers should treat root proportion as a root-staking reading aid, and Yuma as the per-subnet
+mechanism that turns weights into payouts
+([Yuma Consensus: Validator emissions](https://docs.learnbittensor.org/learn/yuma-consensus#validator-emissions)).
 
-The same numeric value on another subnet can describe a different staking mix because each subnet
-has its own validators, alpha side, and emission context. Root proportion therefore travels with the
-subnet being discussed.
+- **Root proportion** — relative weight of root-routed TAO in subnet dividend context.
+- **Yuma Consensus** — epoch-boundary settlement from validator weights to emission shares on one
+  netuid.
 
 ## Reader Boundary
 
@@ -142,39 +130,17 @@ For a casual reader, the safest interpretation is narrow: root proportion says w
 dividend split leans, not whether the subnet is good, whether a validator is trustworthy, or whether
 an account should take action.
 
-## Root Subnet Routes TAO Without Miner Registration
+## Distinction from Root Staker
 
-The
-[Glossary: Root Subnet/Subnet Zero](https://docs.learnbittensor.org/resources/glossary#root-subnetsubnet-zero)
-describes Root as a special subnet where miners cannot register and no validation work on miner
-output is performed. TAO holders can still stake there in a subnet-agnostic way while ordinary
-mining subnets run task-and-evaluation markets separately
-([Understanding Subnets: Root subnet](https://docs.learnbittensor.org/subnets/understanding-subnets#root-subnet)).
+Root proportion and a root staker relate as a metric and a participant. A root staker is a
+participant who stakes on the root subnet, while root proportion is the share of a stake or emission
+that derives from root (TAO-denominated) stake rather than subnet alpha
+([Glossary: Root Proportion](https://docs.learnbittensor.org/resources/glossary#root-proportion),
+[Glossary: Root Subnet/Subnet Zero](https://docs.learnbittensor.org/resources/glossary#root-subnetsubnet-zero),
+[Glossary: TAO Weight](https://docs.learnbittensor.org/resources/glossary#tao-weight)).
 
-Root proportion therefore reads the root-staked side of a mining subnet's dividend context, not
-miner work inside that subnet.
-
-## Emissions Compare Root TAO With Subnet Alpha Stakers
-
-[Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes reward flow
-through subnet contexts where both TAO stakers on Root and alpha stakers on mining subnets can
-participate. Root proportion names how much of one subnet's dividend split is attributed to the
-root-staked TAO side versus the subnet's alpha side
-([Glossary: Root Proportion](https://docs.learnbittensor.org/resources/glossary#root-proportion)).
-
-That makes the term a split-reading aid. It compares staking paths inside one subnet's dividend
-context rather than reporting total network emissions.
-
-## TAO Weight Shapes Stake Counting, Not the Observed Split
-
-The [Glossary: TAO Weight](https://docs.learnbittensor.org/resources/glossary#tao-weight) parameter
-describes how TAO stake counts relative to alpha stake when stake weight is formed. Root proportion
-instead describes the observed root-staker share in a subnet's dividend context after those staking
-paths are in place
-([Glossary: Stake Weight](https://docs.learnbittensor.org/resources/glossary#stake-weight)).
-
-Readers should not treat the parameter and the proportion as interchangeable. TAO weight belongs to
-stake-weight formation; root proportion belongs to dividend interpretation for one subnet.
+- **Root staker** — a participant who stakes on the root subnet.
+- **Root proportion** — the share of stake or emission deriving from root stake.
 
 ## Further Reading
 
@@ -182,3 +148,7 @@ stake-weight formation; root proportion belongs to dividend interpretation for o
 - [Glossary: Root Subnet/Subnet Zero](https://docs.learnbittensor.org/resources/glossary#root-subnetsubnet-zero)
 - [Glossary: TAO Weight](https://docs.learnbittensor.org/resources/glossary#tao-weight)
 - [Emission](https://docs.learnbittensor.org/learn/emissions)
+- [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
+- [Understanding Subnets: Root subnet](https://docs.learnbittensor.org/subnets/understanding-subnets#root-subnet)
+- [Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)
+- [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)

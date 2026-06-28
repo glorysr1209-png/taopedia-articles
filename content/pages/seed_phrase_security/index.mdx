@@ -20,24 +20,17 @@ infoboxRows:
 # Seed Phrase Security
 
 Seed phrase security is the practice of treating a Bittensor wallet recovery phrase as sensitive
-wallet access material. The official wallet docs describe a seed phrase as a human-usable recovery
-phrase generated with a wallet, while the wallet overview explains that wallets are used to sign
+wallet access material. The wallet docs describe a seed phrase as a human-usable recovery phrase
+generated with a wallet, while the wallet overview explains that wallets are used to sign
 transactions, access TAO, and manage stake.
-
-References:
-[Handle your Seed Phrase/Mnemonic Securely](https://docs.learnbittensor.org/keys/handle-seed-phrase),
-[Wallets](https://docs.learnbittensor.org/keys/wallets)
 
 ## Why seed phrases matter
 
 A seed phrase matters because control of it can become control of the wallet it recovers. The
-[official seed-phrase page](https://docs.learnbittensor.org/keys/handle-seed-phrase) frames the two
-main failure modes as losing the phrase or disclosing it to someone else. For Taopedia readers, the
+[seed-phrase page](https://docs.learnbittensor.org/keys/handle-seed-phrase) frames the two main
+failure modes as losing the phrase or disclosing it to someone else. For Taopedia readers, the
 important distinction is simple: loss can remove access, while disclosure can give another party
 access.
-
-Reference:
-[Handle your Seed Phrase/Mnemonic Securely](https://docs.learnbittensor.org/keys/handle-seed-phrase)
 
 ## Wallet access context
 
@@ -46,28 +39,19 @@ TAO, and managing stake in subnets. That makes recovery material different from 
 public identifier. It is connected to the ability to regain wallet access, so readers should treat
 seed-phrase claims as wallet-safety claims rather than generic account advice.
 
-References: [Wallets](https://docs.learnbittensor.org/keys/wallets),
-[Handle your Seed Phrase/Mnemonic Securely](https://docs.learnbittensor.org/keys/handle-seed-phrase)
-
 ## Loss and disclosure
 
 Loss and disclosure are different risks. Loss means the recovery phrase is no longer available when
 the wallet needs to be restored. Disclosure means someone else may be able to use the phrase. The
-official source also warns that outside intervention may not be available after theft, scam, or
-accidental key loss, so an article about seed phrases should avoid treating recovery as guaranteed.
-
-Reference:
-[Handle your Seed Phrase/Mnemonic Securely](https://docs.learnbittensor.org/keys/handle-seed-phrase)
+source also warns that outside intervention may not be available after theft, scam, or accidental
+key loss, so an article about seed phrases should avoid treating recovery as guaranteed.
 
 ## What this article does not publish
 
 This article does not publish examples, recovery walkthroughs, storage recipes, screenshots, or
-wallet material. That boundary matters because the official seed-phrase page is about sensitive
-wallet access material, and Taopedia should explain the concept without asking readers to expose
-anything that controls a wallet.
-
-Reference:
-[Handle your Seed Phrase/Mnemonic Securely](https://docs.learnbittensor.org/keys/handle-seed-phrase)
+wallet material. That boundary matters because the seed-phrase page is about sensitive wallet access
+material, and Taopedia should explain the concept without asking readers to expose anything that
+controls a wallet.
 
 ## Reading seed-phrase claims
 
@@ -75,10 +59,6 @@ Seed-phrase claims should be read as claims about wallet access and wallet safet
 whether it is talking about recovery, loss, disclosure, or daily wallet use. A claim that asks for,
 shows, or casually handles recovery material is not just a documentation detail; it changes the
 security context of the wallet.
-
-References:
-[Handle your Seed Phrase/Mnemonic Securely](https://docs.learnbittensor.org/keys/handle-seed-phrase),
-[Wallets](https://docs.learnbittensor.org/keys/wallets)
 
 ## Each Key Gets Its Own Recovery Words
 
@@ -92,15 +72,17 @@ different secrets tied to different signing roles in the
 [Wallets](https://docs.learnbittensor.org/keys/wallets) model.
 
 For readers, wallet backup review should name which key each stored phrase belongs to before
-treating one copy as complete protection for the whole wallet identity.
-
-References: [Working with Keys](https://docs.learnbittensor.org/keys/working-with-keys),
-[Wallets](https://docs.learnbittensor.org/keys/wallets)
+treating one copy as complete protection for the whole wallet identity. Regenerating-a-key
+vocabulary describes recovering the specific key tied to a given recovery phrase rather than every
+key in a wallet at once, so each phrase restores only the key it was created for and coldkey phrase
+exposure must be compared separately from hotkey phrase exposure
+([Glossary: Regenerating a Key](https://docs.learnbittensor.org/resources/glossary#regenerating-a-key),
+[Wallets, Coldkeys and Hotkeys](https://docs.learnbittensor.org/keys/wallets)).
 
 ## Phrase Recovery Rebuilds Key Access
 
-Official wallet guidance treats the seed phrase as the offline path back to protected key material
-when local wallet files or devices are lost. The
+Wallet guidance treats the seed phrase as the offline path back to protected key material when local
+wallet files or devices are lost. The
 [Glossary: Seed Phrase](https://docs.learnbittensor.org/resources/glossary#seed-phrase) describes
 those words as generated with the wallet key pair so access can be saved and later imported into
 wallet software or hardware.
@@ -113,104 +95,109 @@ That recovery role sits behind routine signing rather than replacing it. Miners,
 holders still operate through coldkeys and hotkeys day to day; the phrase matters when access must
 be rebuilt from backup material rather than during ordinary subnet actions.
 
-References: [Glossary: Seed Phrase](https://docs.learnbittensor.org/resources/glossary#seed-phrase),
-[Wallets](https://docs.learnbittensor.org/keys/wallets)
-
 ## Rotation Paths Differ by Key Type
 
-The official seed-phrase page ties leaked coldkey recovery material to coldkey rotation through a
-coldkey swap
+The seed-phrase page ties leaked coldkey recovery material to coldkey rotation through a coldkey
+swap
 ([Handle your Seed Phrase/Mnemonic Securely](https://docs.learnbittensor.org/keys/handle-seed-phrase)).
 
-Hotkey exposure follows a different workstation-security path. Official guidance describes rotating
-the hotkey when operational key material is suspected while the coldkey remains protected
+Hotkey exposure follows a different workstation-security path. Guidance describes rotating the
+hotkey when operational key material is suspected while the coldkey remains protected
 ([Coldkey and hotkey workstation security](https://docs.learnbittensor.org/keys/coldkey-hotkey-security)).
 
 Seed phrase security therefore includes knowing which key a phrase restores, not only whether the
 words are stored safely. The appropriate response after suspected disclosure depends on whether the
 affected material came from coldkey or hotkey creation output.
 
-References:
-[Handle your Seed Phrase/Mnemonic Securely](https://docs.learnbittensor.org/keys/handle-seed-phrase),
-[Coldkey and hotkey workstation security](https://docs.learnbittensor.org/keys/coldkey-hotkey-security)
+## Recovery Phrases Should Stay Offline
 
-## Relationship to Coldkeys
+Seed-phrase guidance treats recovery material as sensitive wallet access information that should be
+stored offline and protected from disclosure. The documented failure modes are loss and disclosure,
+not merely forgetting a display label
+([Handle your Seed Phrase/Mnemonic Securely](https://docs.learnbittensor.org/keys/handle-seed-phrase)).
 
-Seed phrase security and coldkeys are closely related because a coldkey seed phrase is the recovery
-material for the highest-privilege key in a Bittensor wallet. The
-[Wallets](https://docs.learnbittensor.org/keys/wallets) documentation describes coldkeys as the keys
-that control TAO, stake, and subnet ownership, while
-[Handle your Seed Phrase/Mnemonic Securely](https://docs.learnbittensor.org/keys/handle-seed-phrase)
-frames recovery phrases as sensitive wallet access material whose loss or disclosure are the two
-main failure modes.
+For readers, seed phrase security is about custody of recovery words rather than about routine
+subnet operation or public address sharing.
 
-A coldkey seed phrase held by anyone other than its intended owner gives that person the ability to
-regenerate the coldkey and exercise its signing authority — including transfers, stake changes, and
-subnet ownership actions. This is why the security practices described for seed phrases apply most
-critically to coldkey recovery material: the consequences of exposure or loss affect the wallet's
-most durable and highest-consequence functions.
+## Development Stage Context
 
-## Relationship to Hotkeys
+The
+[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction#subnet-development)
+describes subnet development as moving from localnet to testnet and then mainnet. Seed-phrase
+security examples should be read against that network boundary rather than as proof of live mainnet
+behavior.
 
-Seed phrase security applies to hotkey recovery phrases as well as coldkey phrases, though the scope
-of exposure risk differs. The [Wallets](https://docs.learnbittensor.org/keys/wallets) page describes
-hotkeys as keys used for day-to-day subnet operations — serving as a miner or validator,
-participating in subnets, and signing routine transactions — while coldkeys hold the long-term
-custody functions. A hotkey seed phrase exposed or lost affects those operational capabilities.
+The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
+separates mainnet, testnet, and localnet. Recovery-handling vocabulary is the same across
+environments, but exposure consequences differ by network.
 
-The same
-[Handle your Seed Phrase/Mnemonic Securely](https://docs.learnbittensor.org/keys/handle-seed-phrase)
-guidance applies to hotkey recovery material: loss means the hotkey cannot be regenerated, and
-disclosure means another party may be able to exercise those operational capabilities. The
-distinction between coldkey and hotkey seed phrases matters because each phrase regenerates only its
-specific key. Holding both phrases separately is part of the full wallet-key security model.
+## Distinction from Mnemonic
 
-## Relationship to Key Regeneration
+Mnemonic names the recovery phrase itself. Seed phrase security names the handling practice that
+protects that material from loss and disclosure
+([Glossary: Mnemonic](https://docs.learnbittensor.org/resources/glossary#mnemonic),
+[Handle your Seed Phrase/Mnemonic Securely](https://docs.learnbittensor.org/keys/handle-seed-phrase)).
 
-A recovery phrase matters because it can regenerate the key material for the coldkey or hotkey it
-was created for. Official documentation describes regenerating a key as recovering wallet key
-material from recovery information, so holding the phrase for a given key is close to holding that
-key itself. Coldkeys and hotkeys are distinct, so a recovery phrase regenerates the specific key it
-belongs to rather than every key in a wallet.
+## Distinction from Coldkeys
 
-Reference:
-[Glossary: Regenerating a Key](https://docs.learnbittensor.org/resources/glossary#regenerating-a-key)
+Coldkey names the custody key whose recovery words carry the highest-consequence authority. Seed
+phrase security names how those words are stored and protected
+([Glossary: Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey),
+[Handle your Seed Phrase/Mnemonic Securely](https://docs.learnbittensor.org/keys/handle-seed-phrase)).
 
-## Relationship to Mnemonic
+## Distinction from Regenerating a Key
 
-Seed phrase security and mnemonic are related but different parts of Bittensor wallet-recovery
-vocabulary. A mnemonic is the recovery phrase itself—the sequence of words that can regenerate
-wallet key material—while seed phrase security describes the practice of treating that recovery
-phrase as sensitive wallet access material. The
-[Glossary: Mnemonic](https://docs.learnbittensor.org/resources/glossary#mnemonic) describes the
-mnemonic as the human-readable representation of the wallet seed, and
-[Handle your Seed Phrase/Mnemonic Securely](https://docs.learnbittensor.org/keys/handle-seed-phrase)
-frames seed phrase security around the two main failure modes: losing the phrase or disclosing it to
-someone else.
+Regenerating a key names the restore action recovery words enable. Seed phrase security names the
+prevention discipline that keeps only the owner able to perform that restore
+([Glossary: Regenerating a Key](https://docs.learnbittensor.org/resources/glossary#regenerating-a-key),
+[Handle your Seed Phrase/Mnemonic Securely](https://docs.learnbittensor.org/keys/handle-seed-phrase)).
 
-For readers, the mnemonic names the recovery material itself, while seed phrase security names the
-handling practice that protects that material from loss and disclosure.
+## Distinction from Public Key
 
-References: [Glossary: Mnemonic](https://docs.learnbittensor.org/resources/glossary#mnemonic),
-[Handle your Seed Phrase/Mnemonic Securely](https://docs.learnbittensor.org/keys/handle-seed-phrase)
+Seed phrase security and the public key name opposite sides of the same wallet's cryptography. Seed
+phrase security is the handling discipline around the secret recovery words that can rebuild private
+key material, while the public key is the publicly available, shareable component of the key pair
+used to verify signatures and identify accounts so others can interact with the wallet
+([Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key)).
 
-## Relationship to Wallets
+- **Seed phrase security** — protects secret recovery material that must never be disclosed.
+- **Public key** — the openly shareable identifier that is meant to be seen by others.
 
-Seed phrase security and wallets are related but different scopes in Bittensor wallet vocabulary. A
-wallet is the cryptographic identity formed by coldkey and hotkey pairs used to access TAO and sign
-transactions, while seed phrase security describes the practice of protecting the recovery phrase
-that can regenerate that wallet's key material. The
-[Wallets](https://docs.learnbittensor.org/keys/wallets) documentation describes wallets as used for
-signing transactions, accessing TAO, and managing stake, and
-[Handle your Seed Phrase/Mnemonic Securely](https://docs.learnbittensor.org/keys/handle-seed-phrase)
-frames seed phrase handling as wallet-safety practice because control of the recovery phrase can
-become control of the wallet.
+## Distinction from Private Key
 
-For readers, the wallet names the identity and operational structure, while seed phrase security
-names the handling discipline that protects access to that identity through its recovery material.
+Seed phrase security and the private key both concern secret wallet material, but they sit at
+different layers. Seed phrase security is the practice of safeguarding the human-readable recovery
+words from loss and disclosure, while the private key is the underlying private component of the
+cryptographic key pair that secures and authorizes transactions and operations in the network
+([Glossary: Private Key](https://docs.learnbittensor.org/resources/glossary#private-key)).
 
-References: [Wallets](https://docs.learnbittensor.org/keys/wallets),
-[Handle your Seed Phrase/Mnemonic Securely](https://docs.learnbittensor.org/keys/handle-seed-phrase)
+- **Seed phrase security** — guards the recovery words that can regenerate the underlying secret
+  key.
+- **Private key** — the secret key-pair component that actually authorizes transactions once
+  derived.
+
+## Distinction from Yuma Consensus
+
+Seed phrase security is the practice of protecting recovery words from theft, loss, and exposure. It
+names wallet safety vocabulary, not the on-chain step that turns validator weight submissions into
+emission shares
+([Glossary: Seed Phrase](https://docs.learnbittensor.org/resources/glossary#seed-phrase),
+[Wallets](https://docs.learnbittensor.org/keys/wallets)).
+
+Yuma Consensus is the on-chain process that converts submitted validator weights into emission
+shares after evaluation completes. Protecting seed phrases guards custody offline; Yuma Consensus
+settles scoring outcomes on a subnet
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Readers should keep recovery-security vocabulary separate from the settlement step. Seed phrase
+security answers how recovery words are protected; Yuma Consensus answers how validator weights
+become emission shares in a subnet
+([Glossary: Seed Phrase](https://docs.learnbittensor.org/resources/glossary#seed-phrase),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+- **Seed phrase security** — protecting recovery words from theft and loss.
+- **Yuma Consensus** — on-chain weight aggregation that settles emissions.
 
 ## Reader Boundary
 
@@ -219,42 +206,6 @@ stored correctly. It names the handling discipline around recovery material that
 wallet keys
 ([Handle your Seed Phrase/Mnemonic Securely](https://docs.learnbittensor.org/keys/handle-seed-phrase),
 [Glossary: Mnemonic](https://docs.learnbittensor.org/resources/glossary#mnemonic)).
-
-## Recovery Phrases Should Stay Offline
-
-Official seed-phrase guidance treats recovery material as sensitive wallet access information that
-should be stored offline and protected from disclosure. The documented failure modes are loss and
-disclosure, not merely forgetting a display label
-([Handle your Seed Phrase/Mnemonic Securely](https://docs.learnbittensor.org/keys/handle-seed-phrase)).
-
-For readers, seed phrase security is about custody of recovery words rather than about routine
-subnet operation or public address sharing.
-
-## Each Phrase Regenerates One Key, Not the Whole Wallet
-
-Wallet documentation separates coldkeys and hotkeys, and regenerating-a-key vocabulary describes
-recovering the specific key tied to a given recovery phrase rather than every key in a wallet at
-once
-([Glossary: Regenerating a Key](https://docs.learnbittensor.org/resources/glossary#regenerating-a-key),
-[Wallets, Coldkeys and Hotkeys](https://docs.learnbittensor.org/keys/wallets)).
-
-That distinction matters when comparing coldkey phrase exposure to hotkey phrase exposure. Each
-phrase restores only the key it was created for.
-
-## Development Stage Context
-
-The
-[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction#subnet-development)
-describes subnet development as moving from localnet to testnet and then mainnet. The seed phrase
-security concept applies across the Bittensor lifecycle: recovery phrase handling can be tested in
-localnet for isolated wallet testing, verified in testnet for shared non-production conditions, and
-applies on mainnet for live operation with real funds and real emissions. Mainnet seed phrase
-exposure has irreversible consequences.
-
-The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
-separates mainnet, testnet, and localnet. Seed phrase security examples or wallet-recovery outcomes
-from one environment should not be read as representing production wallet security in another
-environment.
 
 ## Further Reading
 

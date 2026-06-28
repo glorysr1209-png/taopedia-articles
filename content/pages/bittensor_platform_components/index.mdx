@@ -28,6 +28,28 @@ Those pieces include subnets, blockchain state, tokens, roles, tools, and networ
 answers a different question. The page is a map, not a replacement for the detailed mechanism
 articles.
 
+## Development Stage Context
+
+The
+[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction#subnet-development)
+describes subnet development as moving from localnet to testnet and then mainnet. For Bittensor
+platform components, that sequence changes how readers should interpret subnets, roles, tools, and
+chain-state examples.
+
+In localnet, platform pieces can be developed and tested in an isolated environment. Localnet
+subnet, node, and token examples do not represent production system behavior.
+
+On testnet, subnets, validators, miners, and tooling can be exercised in a shared non-production
+network. Testnet component interactions are separate from mainnet state.
+
+On mainnet, platform components describe the live production system readers observe on the public
+network. Which subnet, role, tool, or chain surface applies depends on the production context being
+discussed ([Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction)).
+
+The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
+separates mainnet, testnet, and localnet. A platform-component example from one environment should
+not be read as representing production system behavior in another environment.
+
 ## Component Map
 
 The platform map is useful because Bittensor combines market design, chain state, tokenomics, role
@@ -48,15 +70,12 @@ and networks answer where an example or observation belongs
 [Bittensor Tools](https://docs.learnbittensor.org/concepts/tools),
 [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
 
-## Subnets
-
-Subnets are specialized work markets inside Bittensor. They connect miners, validators, and
-incentive mechanisms around useful work
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
-[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
-
-This makes subnets the place where broad Bittensor incentives become specific evaluation problems.
-The subnet article family is the better source for task design, work scoring, and incentive rules.
+Read together, those pieces describe one flow: a subnet defines work, miners produce it, validators
+evaluate it, consensus and emissions shape outcomes, the blockchain records state, and tools provide
+interfaces. This article stays intentionally broad, so detailed claims about consensus, staking,
+emissions, subnet design, or tool behavior belong to those specific mechanism articles
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
 
 ## Blockchain and Tokens
 
@@ -78,19 +97,6 @@ outputs, subnet creators shape incentive rules, and stakers support validation c
 Keeping the role families separate prevents a platform overview from collapsing into one generic
 actor model. Each role belongs to a different part of production, evaluation, design, or support.
 
-## Tools and Interfaces
-
-Tools and interfaces sit around the protocol pieces. They expose ways to interact with Bittensor
-features without changing what those features mean
-([Bittensor Tools](https://docs.learnbittensor.org/concepts/tools)).
-
-That interface boundary matters. A tool can make a feature reachable, but the subnet, chain, token,
-and role articles explain the underlying concept.
-
-This is especially important for broad tools that can show many kinds of information. A tool view
-can point at subnet state, wallet-facing information, or network context, but the displayed item
-still belongs to its own component.
-
 ## Network Environments
 
 Network labels tell readers where a claim belongs. Mainnet, testnet, and localnet are different
@@ -100,18 +106,6 @@ contexts for interpreting examples, observations, and development material
 
 The same component name can appear in each environment, but an observation from one environment does
 not carry the same meaning in another. The network label is part of the context.
-
-## How the Pieces Fit Together
-
-A subnet defines work; miners produce it; validators evaluate it; consensus and emissions shape
-outcomes; the blockchain records state; tools provide interfaces; and network labels identify the
-environment being discussed
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
-[Emission](https://docs.learnbittensor.org/learn/emissions)).
-
-This article stays intentionally broad. Detailed claims about consensus, staking, emissions, subnet
-design, or tool behavior should be sourced to those specific mechanism articles.
 
 ## Metagraph Summarizes One Subnet at a Block
 
@@ -126,15 +120,60 @@ what stake and weight values attach to those participants, and how those reading
 calculations. A platform claim about subnet standing therefore often passes through metagraph
 vocabulary even when the underlying idea belongs to roles or tokens.
 
-Official neuron documentation also notes that a subnet metagraph can be inspected without
-participating in the subnet
-([Understanding Neurons](https://docs.learnbittensor.org/learn/neurons)). Observation through a
-metagraph read is different from mining or validating inside the subnet market itself.
+Neuron documentation also notes that a subnet metagraph can be inspected without participating in
+the subnet ([Understanding Neurons](https://docs.learnbittensor.org/learn/neurons)). Observation
+through a metagraph read is different from mining or validating inside the subnet market itself.
 
-References: [Glossary: Metagraph](https://docs.learnbittensor.org/resources/glossary#metagraph),
-[The Subnet Metagraph](https://docs.learnbittensor.org/subnets/metagraph)
+## Practical Limits
 
-## UID Slots Give Subnets a Participant Address
+Bittensor Platform Components should be read as a high-level component map. It does not provide
+operator procedures, market interpretation, or network results.
+
+The stable point is separation of concerns: subnets, chain state, tokenomics, roles, tools, and
+network context each explain different parts of the Bittensor system
+([Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction),
+[Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
+
+When a reader needs detail about one component, the next step is the focused article for that
+component rather than stretching the platform map into a procedure or mechanism guide.
+
+## Distinction from Subtensor
+
+Bittensor platform components and Subtensor name an overview map and one chain layer within it.
+Platform components keeps subnets, chain state, tokens, roles, tools, and network environments in
+one orientation frame, while Subtensor names Bittensor's layer 1 blockchain and system of record for
+transactions and rankings
+([Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction),
+[Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor),
+[Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
+
+- **Bittensor platform components** — the high-level map across subnets, chain, tokens, roles,
+  tools, and networks.
+- **Subtensor** — the layer 1 chain that records state and runs consensus.
+
+The platform's blockchain component is named Subtensor in documentation. The
+[Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor) defines it as
+Bittensor's layer 1 blockchain that serves as the system of record for transactions and rankings,
+operates Yuma Consensus, and emits liquidity to participants.
+
+That wording separates three jobs that plain "blockchain" language can blur together. Subtensor
+records state, runs the consensus mechanism that turns subnet weight signals into outcomes, and
+channels incentive liquidity toward network activity. Token and subnet articles still explain TAO,
+alpha, and market detail; Subtensor names the shared chain layer those pieces write through.
+
+When prose says "the chain" in a Bittensor platform map, the precise component is Subtensor rather
+than a generic external ledger label.
+
+## Distinction from Subnets
+
+Platform components and subnets sit at different levels of scope. This article orients readers
+across the major Bittensor pieces, while subnets name the competitive markets where miners and
+validators interact under a subnet protocol
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction)).
+
+- **Bittensor platform components** — orientation across chain, tooling, subnet, and role layers.
+- **Subnets** — specialized work markets with miners, validators, and incentive mechanisms.
 
 Subnets are composed of a discrete number of UID slots. The
 [Glossary: UID Slot](https://docs.learnbittensor.org/resources/glossary#uid-slot) describes each
@@ -151,39 +190,78 @@ UID slots therefore name where a registered miner or validator sits inside one s
 participant claim should include both the netuid that selected the subnet and the UID that selected
 the slot within it.
 
-References: [Glossary: UID Slot](https://docs.learnbittensor.org/resources/glossary#uid-slot),
-[Working with Subnets](https://docs.learnbittensor.org/subnets/working-with-subnets)
+Subnets are specialized work markets inside Bittensor. They connect miners, validators, and
+incentive mechanisms around useful work
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
 
-## Subtensor Names the Chain and Consensus Layer
+This makes subnets the place where broad Bittensor incentives become specific evaluation problems.
+The subnet article family is the better source for task design, work scoring, and incentive rules.
 
-The platform's blockchain component is named Subtensor in official documentation. The
-[Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor) defines it as
-Bittensor's layer 1 blockchain that serves as the system of record for transactions and rankings,
-operates Yuma Consensus, and emits liquidity to participants.
+## Distinction from Yuma Consensus
 
-That wording separates three jobs that plain "blockchain" language can blur together. Subtensor
-records state, runs the consensus mechanism that turns subnet weight signals into outcomes, and
-channels incentive liquidity toward network activity. Token and subnet articles still explain TAO,
-alpha, and market detail; Subtensor names the shared chain layer those pieces write through.
+Bittensor platform components is the high-level orientation map across subnets, chain state, tokens,
+roles, tools, and network environments. It names how major system pieces fit together, not the
+recurring settlement step that converts validator weight submissions into emission shares on one
+netuid ([Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
 
-When prose says "the chain" in a Bittensor platform map, the precise component is Subtensor rather
-than a generic external ledger label.
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on each subnet. It reads
+the weight matrix from eligible validators, applies clipping and bonding, and converts the result
+into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
 
-References: [Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor),
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
+Earlier sections separate platform components from individual subnets and from Bittensor tools. The
+component map orients readers across the stack; Yuma settles evaluation signals from eligible
+validators on a selected netuid—not the orientation overview itself
+([Glossary: Subnet](https://docs.learnbittensor.org/resources/glossary#subnet)).
 
-## Practical Limits
+Readers should treat platform components as system-orientation vocabulary, and Yuma as the
+epoch-boundary mechanism that allocates subnet rewards from consensus while validators remain
+active.
 
-Bittensor Platform Components should be read as a high-level component map. It does not provide
-operator procedures, market interpretation, or network results.
+- **Bittensor platform components** — orientation map across major system pieces.
+- **Yuma Consensus** — epoch-boundary settlement from eligible validator weights to emission shares.
 
-The stable point is separation of concerns: subnets, chain state, tokenomics, roles, tools, and
-network context each explain different parts of the Bittensor system
+## Distinction from Bittensor Tools
+
+Bittensor platform components is the high-level map across subnets, chain, tokens, roles, tools, and
+networks. Bittensor tools names the interface layer — SDK, terminal, wallet, and user-facing
+surfaces ([Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction),
+[Bittensor Tools](https://docs.learnbittensor.org/concepts/tools)).
+
+- **Bittensor platform components** — orientation map across major system pieces.
+- **Bittensor tools** — SDK, terminal, wallet, and user-facing interface layer.
+
+Map vocabulary orients readers across layers; tools vocabulary names the interface surfaces they use
+([Bittensor Tools: SDK](https://docs.learnbittensor.org/concepts/tools#bittensor-sdk)).
+
+Tools and interfaces sit around the protocol pieces. They expose ways to interact with Bittensor
+features without changing what those features mean
+([Bittensor Tools](https://docs.learnbittensor.org/concepts/tools)).
+
+That interface boundary matters. A tool can make a feature reachable, but the subnet, chain, token,
+and role articles explain the underlying concept.
+
+This is especially important for broad tools that can show many kinds of information. A tool view
+can point at subnet state, wallet-facing information, or network context, but the displayed item
+still belongs to its own component.
+
+## Reader Boundary
+
+Bittensor platform components should not be read as a single application, product tier, or
+installable "platform." The phrase names the separate pieces a reader keeps distinct — subnets, the
+Subtensor chain, TAO and subnet alpha tokens, role families, tools, and network environments — when
+deciding which part of the system a statement is about
 ([Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction),
 [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
 
-When a reader needs detail about one component, the next step is the focused article for that
-component rather than stretching the platform map into a procedure or mechanism guide.
+The stable point is that "components" is orientation vocabulary, not a component itself: a claim
+about consensus, emissions, staking, or subnet design belongs to that component's focused article
+rather than to this map
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
 ## Further Reading
 

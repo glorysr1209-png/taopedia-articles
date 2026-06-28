@@ -100,7 +100,86 @@ This is especially important for governance and validation topics. A senator-rel
 Senate eligibility, and a validator-weight action depends on validation requirements. BTCLI can
 expose the workflow, but the chain still enforces the relevant role boundary.
 
-## Workstation Context
+## Distinction from Coldkeys
+
+A coldkey is the security-sensitive key that controls TAO and stake, while BTCLI permissions name
+which command-line actions require coldkey authority versus hotkey authority or permissionless reads
+([Glossary: Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey),
+[Bittensor CLI: Permissions Guide](https://docs.learnbittensor.org/btcli/btcli-permissions)).
+
+Custody-key vocabulary and CLI-authority vocabulary answer different questions. Coldkey names the
+protected ownership key; BTCLI permissions name when that key must authorize a CLI action.
+
+- **Coldkey** — security-sensitive key that controls TAO and stake.
+- **BTCLI permissions** — which CLI actions require coldkey authority.
+
+## Distinction from Hotkeys
+
+A hotkey is the operational key used for routine on-chain actions, while BTCLI permissions name
+which command-line actions require hotkey authority for miner and validator activity
+([Glossary: Hotkey](https://docs.learnbittensor.org/resources/glossary#hotkey),
+[Bittensor CLI: Permissions Guide](https://docs.learnbittensor.org/btcli/btcli-permissions)).
+
+Operational-key vocabulary and CLI-authority vocabulary answer different questions. Hotkey names the
+operational key role; BTCLI permissions name when that key must be present for CLI actions.
+
+- **Hotkey** — operational key used for routine on-chain actions.
+- **BTCLI permissions** — which CLI actions require hotkey authority.
+
+## Distinction from Chain Reads
+
+Chain reads name observation of public chain state without submitting a new action, while BTCLI
+permissions place permissionless reads in the lowest-risk category of the CLI permission model
+([Transaction Fees in Bittensor](https://docs.learnbittensor.org/learn/fees),
+[Bittensor CLI: Permissions Guide](https://docs.learnbittensor.org/btcli/btcli-permissions)).
+
+Observation vocabulary and CLI-permission vocabulary answer different questions. Chain reads name
+the observation concept; BTCLI permissions name which CLI tasks stay permissionless.
+
+- **Chain reads** — observation of public chain state without submitting an action.
+- **BTCLI permissions** — which CLI tasks require no private key.
+
+Keeping that boundary clear helps avoid over-granting keys to a workstation: an action that only
+observes public chain state should not carry the same authority expectations as staking, transfers,
+hotkey management, or validator operations
+([Transaction Fees in Bittensor](https://docs.learnbittensor.org/learn/fees),
+[Bittensor CLI: Permissions Guide](https://docs.learnbittensor.org/btcli/btcli-permissions)).
+
+## Distinction from Subtensor
+
+Subtensor names Bittensor's layer 1 blockchain and system of record, while BTCLI permissions name
+which forms of wallet authority are required before CLI actions can interact with that chain layer
+([Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor),
+[Bittensor CLI: Permissions Guide](https://docs.learnbittensor.org/btcli/btcli-permissions)).
+
+Chain-layer vocabulary and authority-layer vocabulary answer different questions. Subtensor names
+the blockchain layer; BTCLI permissions name the authority required before CLI actions reach it.
+
+- **Subtensor** — Bittensor's layer 1 blockchain and system of record.
+- **BTCLI permissions** — wallet authority required before CLI actions interact with chain.
+
+## Distinction from Yuma Consensus
+
+BTCLI permissions describe which wallet roles and scopes the Bittensor CLI may use when signing
+actions. They name local authorization vocabulary, not the on-chain step that turns validator weight
+submissions into emission shares ([Bittensor CLI](https://docs.learnbittensor.org/btcli),
+[Wallets](https://docs.learnbittensor.org/keys/wallets)).
+
+Yuma Consensus is the on-chain process that converts submitted validator weights into emission
+shares after evaluation completes. CLI permission prompts gate local signing; Yuma Consensus settles
+scoring outcomes on a subnet
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Readers should keep CLI permission vocabulary separate from the settlement step. BTCLI permissions
+answer what a local session may sign; Yuma Consensus answers how validator weights become emission
+shares in a subnet ([Bittensor CLI](https://docs.learnbittensor.org/btcli),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+- **BTCLI permissions** — local scopes the CLI may use when signing.
+- **Yuma Consensus** — on-chain weight aggregation that settles emissions.
+
+## Distinction from Coldkey and Hotkey Workstation Security
 
 The permissions model connects directly to workstation security. A permissionless workstation can
 inspect public data. A hotkey workstation supports miner or validator operation. A coldkey
@@ -189,71 +268,6 @@ marks a moving economic gate tied to recent subnet creation activity, not a stat
 References: [Create a Subnet](https://docs.learnbittensor.org/subnets/create-a-subnet),
 [Glossary: Burn cost](https://docs.learnbittensor.org/resources/glossary#burn-cost)
 
-## Relationship to Coldkeys
-
-BTCLI permissions and a coldkey are related but different scopes in Bittensor wallet authority
-vocabulary. A coldkey is the security-sensitive key that controls TAO and stake, while BTCLI
-permissions name which command-line actions require coldkey authority versus hotkey authority or
-permissionless reads. The
-[Glossary: Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey) describes the
-coldkey as the key that controls TAO and stake, and the
-[Bittensor CLI: Permissions Guide](https://docs.learnbittensor.org/btcli/btcli-permissions)
-describes coldkey-required actions as the highest-risk part of the permission model.
-
-For readers, coldkey names the protected ownership key, while BTCLI permissions name when that key
-must be present to authorize a CLI action.
-
-References: [Glossary: Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey),
-[Bittensor CLI: Permissions Guide](https://docs.learnbittensor.org/btcli/btcli-permissions)
-
-## Relationship to Hotkeys
-
-BTCLI permissions and a hotkey are related but different scopes in Bittensor wallet authority
-vocabulary. A hotkey is the operational key used for routine on-chain actions, while BTCLI
-permissions name which command-line actions require hotkey authority for miner and validator
-activity. The [Glossary: Hotkey](https://docs.learnbittensor.org/resources/glossary#hotkey)
-describes the hotkey as the operational key used by miners, validators, and subnet actors, and the
-[Bittensor CLI: Permissions Guide](https://docs.learnbittensor.org/btcli/btcli-permissions)
-associates hotkeys with operational activity such as setting weights.
-
-For readers, hotkey names the operational key role, while BTCLI permissions name when that key must
-be present for CLI operational actions.
-
-References: [Glossary: Hotkey](https://docs.learnbittensor.org/resources/glossary#hotkey),
-[Bittensor CLI: Permissions Guide](https://docs.learnbittensor.org/btcli/btcli-permissions)
-
-## Relationship to Chain Reads
-
-BTCLI permissions and chain reads are related but different parts of Bittensor information-access
-vocabulary. Chain reads name observation of public chain state without submitting a new action,
-while BTCLI permissions place permissionless reads in the lowest-risk category of the CLI permission
-model. The [Transaction Fees in Bittensor](https://docs.learnbittensor.org/learn/fees) documentation
-states that reading chain state is free, and the
-[Bittensor CLI: Permissions Guide](https://docs.learnbittensor.org/btcli/btcli-permissions) says
-some actions require no private key at all.
-
-For readers, chain reads name the observation concept, while BTCLI permissions name which CLI tasks
-can stay in that permissionless read category.
-
-References: [Transaction Fees in Bittensor](https://docs.learnbittensor.org/learn/fees),
-[Bittensor CLI: Permissions Guide](https://docs.learnbittensor.org/btcli/btcli-permissions)
-
-## Relationship to Subtensor
-
-BTCLI permissions and Subtensor are related but different parts of Bittensor chain vocabulary.
-Subtensor names Bittensor's layer 1 blockchain and system of record, while BTCLI permissions name
-which forms of wallet authority are required before CLI actions can interact with that chain layer.
-The [Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor) describes
-the blockchain layer, and the
-[Bittensor CLI: Permissions Guide](https://docs.learnbittensor.org/btcli/btcli-permissions) explains
-why different BTCLI actions require different forms of authority on chain.
-
-For readers, Subtensor names the chain layer, while BTCLI permissions name the authority layers
-needed before CLI actions reach that layer.
-
-References: [Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor),
-[Bittensor CLI: Permissions Guide](https://docs.learnbittensor.org/btcli/btcli-permissions)
-
 ## Development Stage Context
 
 The
@@ -282,19 +296,6 @@ be read as identical evidence about CLI signing requirements in another environm
 For readers, this keeps btcli permission examples from being treated as carrying more weight than
 their environment supports. Localnet, testnet, and mainnet contexts can all involve CLI commands,
 but permission requirements and consequences differ across environments.
-
-## Read Versus Sign Boundary
-
-BTCLI permission claims should separate read-only inspection from signed state changes. The
-permissions guide distinguishes actions that require no private key from actions requiring hotkey or
-coldkey authority, while transaction-fee documentation places state-changing submissions in the
-transaction context
-([Bittensor CLI: Permissions Guide](https://docs.learnbittensor.org/btcli/btcli-permissions),
-[Transaction Fees in Bittensor](https://docs.learnbittensor.org/learn/fees)).
-
-This boundary helps readers avoid over-granting keys to a workstation. If an action only observes
-public chain state, it should not be described with the same authority expectations as staking,
-transfers, hotkey management, or validator operations.
 
 ## Public Identifier Scope
 

@@ -24,113 +24,134 @@ aggregate miner-side result produced by Yuma Consensus from validator weight sig
 [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
 The term belongs to the miner-evaluation side of consensus. It is not one validator's raw view and
-not a general reputation label for every Bittensor activity.
-
-In plain language, rank answers: after all validators have submitted weights and consensus has run,
-where does each miner stand in the subnet's evaluation result? A higher rank means the miner
-received stronger consensus-adjusted support from validators
+not a general reputation label for every Bittensor activity
 ([Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank)).
 
-For a reader, rank differs from a single validator's raw score. Raw validator weights are inputs;
-rank is the aggregated output after Yuma Consensus has compared, filtered, and normalized those
-inputs across the validator set
-([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+## What It Represents
 
-## Consensus Result
+Rank answers: after all validators have submitted weights and consensus has run, where does each
+miner stand in the subnet's evaluation result? Raw validator weights are inputs; rank is the
+aggregated output after Yuma Consensus has compared, filtered, and normalized those inputs across
+the validator set ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-Rank appears after validator weight signals have been compared, filtered, and aggregated. It answers
-where a miner lands in the subnet's consensus-adjusted evaluation result
-([Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank),
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+Examples tied to netuid 1 illustrate one subnet's miner-side consensus result. They should not be
+read as representing production evaluation on another network
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
 
-This makes rank a result term. Validator weights are inputs; rank is the miner-side result built
-after those inputs pass through consensus.
+## Distinction from Weight Matrix
 
-The result is still subnet-scoped. A rank value belongs to the subnet task, validators, and miner
-set that produced it rather than to a universal miner leaderboard across Bittensor
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
-
-That scope keeps rank tied to the work being evaluated. The same consensus term can appear across
-subnets, but the underlying miner outputs and validator standards come from the selected subnet
-([Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
-
-## From Weights to Rank
-
-Validator weights express evaluations of miner work, while rank summarizes the consensus-adjusted
-result of those evaluations. A single validator weight signal can influence the process, but rank is
-not a single validator's opinion
-([Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights),
-[Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank)).
-
-That distinction keeps input terminology separate from result terminology. Weights describe
-evaluation signals; rank describes the aggregate miner-side result.
-
-Weight matrix vocabulary sits one layer earlier. The matrix groups validator weight vectors as
-structured input, while rank is interpreted after the Yuma process filters and aggregates those
-signals
+The weight matrix collects validator weight vectors as structured input for Yuma Consensus. Rank is
+the miner-side standing read after that grouped input is processed, not from one isolated vector
+inside the matrix
 ([Glossary: Weight Matrix](https://docs.learnbittensor.org/resources/glossary#weight-matrix),
+[Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank),
 [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-The sequence is therefore input, filtering, and miner-side result. Validator weights and matrices
-sit before rank, while rank appears after consensus has processed those inputs
-([Consensus-Based Weights](https://docs.learnbittensor.org/concepts/consensus-based-weights)).
+- **Weight matrix** — grouped set of validator weight vectors entering consensus.
+- **Rank** — miner-side standing after consensus processes that input.
 
-## Consensus Score
+## Distinction from Trust
 
-Consensus score and rank describe different parts of Yuma Consensus. Consensus score is the
-stake-weighted benchmark used for clipping outlier validator weights, while rank is the miner-side
-result after filtering and aggregation
+Rank is the miner-side aggregate standing after Yuma Consensus filters and combines validator
+weights. Trust is the ratio of final rank to pre-rank that shows how much support survived clipping
+([Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank),
+[Glossary: Trust](https://docs.learnbittensor.org/resources/glossary#trust),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+- **Rank** — miner-side standing after aggregation.
+- **Trust** — ratio showing how much pre-rank signal survived filtering.
+
+## Distinction from Consensus Score
+
+Consensus score is the stake-weighted benchmark used to clip outlier validator weights. Rank is read
+after that benchmark has shaped miner-side support on the selected subnet
 ([Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score),
+[Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank),
+[Yuma Consensus: Clipping](https://docs.learnbittensor.org/learn/yuma-consensus#clipping)).
+
+- **Consensus score** — stake-weighted agreement benchmark for clipping.
+- **Rank** — miner-side standing after aggregation.
+
+## Distinction from Incentives
+
+Incentives name miner-side emission outcomes credited after rank is normalized. Rank is the standing
+input that precedes that credited result on the selected subnet
+([Glossary: Incentives](https://docs.learnbittensor.org/resources/glossary#incentives),
+[Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank),
+[Yuma Consensus: Miner emissions](https://docs.learnbittensor.org/learn/yuma-consensus#miner-emissions)).
+
+- **Rank** — consensus standing before credited miner emissions.
+- **Incentives** — miner-side emission outcomes credited after normalization.
+
+## Distinction from Weight Vector
+
+A weight vector is one validator's submitted evaluation signals. Rank is interpreted after the full
+validator set is filtered and aggregated into miner-side outcomes
+([Glossary: Weight Vector](https://docs.learnbittensor.org/resources/glossary#weight-vector),
 [Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank)).
 
-Consensus score helps shape rank, but rank is the processed miner-side result rather than the
-benchmark itself.
+- **Weight vector** — one validator's input signal before aggregation.
+- **Rank** — miner-side standing after those signals are processed.
 
-The distinction also keeps input, filtering, and result vocabulary separate: validator weights enter
-the process, consensus score helps filter them, and rank names the adjusted miner-side outcome.
+## Distinction from Validator Trust
 
-## Rank and Trust Terms
-
-Rank, trust, and validator trust are related consensus terms. Rank names the miner-side aggregate
-result. Trust describes how much miner-side support remains after clipping, while validator trust
-describes validator-side influence after filtering
-([Glossary: Trust](https://docs.learnbittensor.org/resources/glossary#trust),
-[Glossary: Validator Trust](https://docs.learnbittensor.org/resources/glossary#validator-trust),
+Validator trust measures validator-side clipped influence across neurons. Rank measures miner-side
+standing after the same Yuma pass on the selected subnet
+([Glossary: Validator Trust](https://docs.learnbittensor.org/resources/glossary#validator-trust),
 [Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank)).
 
-They are complementary views of one consensus process. Rank explains the miner-side result, while
-trust and validator trust describe how much signal remains after clipping or filtering
-([Glossary: Trust](https://docs.learnbittensor.org/resources/glossary#trust),
-[Glossary: Validator Trust](https://docs.learnbittensor.org/resources/glossary#validator-trust)).
+- **Validator trust** — validator-side clipped influence measure.
+- **Rank** — miner-side standing from the same Yuma pass.
 
-## Emission Role
+## Distinction from Dividends
 
-Rank matters because Yuma Consensus uses miner evaluation when distributing subnet incentives. It
-belongs near emissions terminology, but it is not a reward promise by itself
-([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
-[Emission](https://docs.learnbittensor.org/learn/emissions)).
+Rank measures miner-side standing after Yuma aggregates clipped weights on the selected subnet.
+Dividends are validator-side emission outcomes credited from bonded support and those miner results
+in the same pass ([Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank),
+[Glossary: Dividends](https://docs.learnbittensor.org/resources/glossary#dividends),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-The useful reading is that rank contributes to how miner-side outcomes are shaped in consensus.
-Emissions provide the broader reward-flow setting.
+- **Rank** — miner-side consensus standing.
+- **Dividends** — validator-side credited share from the parallel branch.
 
-Rank helps explain miner-side ordering inside the consensus process; emissions explain how reward
-flow is handled at the tokenomics layer
-([Emission](https://docs.learnbittensor.org/learn/emissions)).
+## Distinction from Multiple Incentive Mechanisms
 
-## Subnet Scope
+Rank and multiple incentive mechanisms connect a consensus standing to a subnet's split evaluation.
+Rank is the consensus standing that orders miners, while multiple incentive mechanisms is the case
+where one subnet runs more than one evaluation mechanism, each with its own bond pool
+([Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank),
+[Glossary: Multiple Incentive Mechanisms](https://docs.learnbittensor.org/resources/glossary#multiple-incentive-mechanisms)).
 
-Rank is meaningful inside the subnet that produced it. Subnets define work markets where miners
-produce outputs and validators evaluate them according to subnet-specific standards
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
-[Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank)).
+- **Rank** — standing computed separately within each mechanism track.
+- **Multiple incentive mechanisms** — split evaluation with separate bond pools per mechanism.
 
-Rank belongs with the relevant subnet task and evaluation setting. It is a consensus result for that
-setting, not a universal quality label across unrelated work.
+## Distinction from Incentive Compatibility
 
-Subnet scope also guards against comparing unlike work. A rank result from one subnet reflects that
-subnet's task and incentive mechanism, not an all-purpose score for miners in unrelated subnet
-settings
-([Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
+Rank is the miner-side consensus result after weights merge. Incentive compatibility names design
+goals about keeping evaluation signals aligned across validators
+([Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank),
+[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
+
+- **Rank** — miner-side standing after Yuma aggregation.
+- **Incentive compatibility** — design goal for aligned validator evaluation.
+
+## Distinction from Yuma Consensus
+
+Rank is the miner-side standing credited after Yuma clips and aggregates submitted validator
+weights. Yuma Consensus is the on-chain tempo process that produces that standing from the weight
+matrix ([Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission: Distribution](https://docs.learnbittensor.org/learn/emissions#distribution)).
+
+- **Rank** — miner-side standing after Yuma clipping and aggregation.
+- **Yuma Consensus** — tempo step that turns submitted weights into emission shares.
+
+- **Outcome vs process** — rank names miner-side standing; Yuma names the settlement pass that
+  produces it
+  ([Yuma Consensus: Miner emissions](https://docs.learnbittensor.org/learn/yuma-consensus#miner-emissions)).
+- **Multi-mechanism scope** — on split subnets, rank belongs to one mechanism track rather than one
+  combined ordering
+  ([Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets)).
 
 ## Reader Boundary
 
@@ -139,59 +160,21 @@ label, reward guarantee, or one validator's raw score
 ([Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank),
 [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-Specific rank examples belong to the subnet, network, validator set, and source that produced them.
+## Distinction from Pruning Score
 
-## Rank Names the Miner Result After Weights Merge
+Rank and pruning score serve different roles for a miner. Rank is the consensus-weighted measure of
+a miner's performance derived from validator weights, feeding incentive and emission, while pruning
+score is the value the chain uses to decide which UID is dropped when a full subnet must make room
+for a new registration ([Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank),
+[Glossary: Pruning Score](https://docs.learnbittensor.org/resources/glossary#pruning-score),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-The [Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank) describes rank as the
-final aggregate judgment Yuma Consensus computes from validator miner-ratings. It is the miner-side
-result after many validator signals are compared, not one validator's raw score on its own
-([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
-
-That keeps rank in result vocabulary. Validator weights name the inputs; rank names where each miner
-lands after those inputs pass through consensus processing
-([Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights)).
-
-## The Weight Matrix Holds the Validator Inputs
-
-The [Glossary: Weight Matrix](https://docs.learnbittensor.org/resources/glossary#weight-matrix)
-collects validator weight vectors as structured input for Yuma Consensus. Rank is read after that
-matrix is processed, not from one isolated vector inside it
-([Glossary: Weight Vector](https://docs.learnbittensor.org/resources/glossary#weight-vector)).
-
-Readers comparing terms should keep scale separate. A weight vector belongs to one validator; the
-matrix is the grouped set; rank is the miner-side outcome after consensus uses that grouped input
-([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
-
-## Late Weight Submissions Can Miss the Current Epoch
-
-Subnet [hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters) include an
-activity cutoff measured in blocks within each epoch. Official documentation states that a validator
-that does not submit weights within the first activity-cutoff blocks of an epoch cannot participate
-until the next epoch.
-
-That timing rule affects which validator signals can enter the consensus pass that later produces
-rank. Validators who miss the early window sit out the current epoch rather than joining that round
-of aggregation
-([Glossary: Activity Cutoff](https://docs.learnbittensor.org/resources/glossary#activity-cutoff)).
-
-## Network Examples
-
-A concrete rank value belongs to the environment, subnet task, validator set, and miner set that
-produced it ([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
+- **Rank** — the performance measure that feeds incentive and emission.
+- **Pruning score** — the value that decides which UID is deregistered when a subnet is full.
 
 ## Further Reading
 
 - [Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank)
 - [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
-- [Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score)
-- [Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights)
 - [Glossary: Weight Matrix](https://docs.learnbittensor.org/resources/glossary#weight-matrix)
-- [Glossary: Trust](https://docs.learnbittensor.org/resources/glossary#trust)
-- [Glossary: Validator Trust](https://docs.learnbittensor.org/resources/glossary#validator-trust)
-- [Consensus-Based Weights](https://docs.learnbittensor.org/concepts/consensus-based-weights)
-- [Emission](https://docs.learnbittensor.org/learn/emissions)
-- [Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)
 - [Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)
-- [Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)
-- [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)

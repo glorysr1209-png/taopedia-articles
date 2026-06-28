@@ -54,10 +54,6 @@ alignment-test inputs, validators evaluate them through the subnet's judging pro
 resulting scores become weights for Bittensor emission distribution. That is why the article treats
 Trishool as an alignment-evaluation subnet, not only as a registered project name.
 
-References: [Trishool Phase 2 repository](https://github.com/TrishoolAI/trishool-phase2),
-[Subnet 23 on TaoStats](https://taostats.io/subnets/23),
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
-
 ## On-Chain Identity
 
 The live Finney identity for netuid 23 registers the subnet name as Trishool, with the description
@@ -66,29 +62,6 @@ The live Finney identity for netuid 23 registers the subnet name as Trishool, wi
 [TrishoolAI/trishool-phase2](https://github.com/TrishoolAI/trishool-phase2); a Discord channel is
 also recorded in the identity. Live subnet data is available on
 [TaoStats](https://taostats.io/subnets/23).
-
-## Relationship to Multiple Mechanisms
-
-Trishool has validators evaluate alignment contributions and set subnet weights. The
-[Glossary](https://docs.learnbittensor.org/resources/glossary#multiple-incentive-mechanisms) and
-[Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets)
-docs note that validators must evaluate miners separately for each mechanism.
-
-For readers, this article documents one subnet market. If that netuid runs more than one incentive
-mechanism, validator scores and weights should be read per mechanism rather than as one combined
-path.
-
-## Relationship to Yuma Consensus
-
-Subnet 23 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert
-validator weight submissions into the incentive distribution for the subnet. For Trishool, those
-weights are downstream of validator evaluation of adversarial alignment material rather than a
-generic chat-quality score.
-
-The [Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes how subnet
-emissions are allocated from validator weights. That makes the project-specific judging loop and the
-Bittensor emission mechanism related but separate: Trishool defines what validators evaluate, while
-Yuma Consensus and emissions describe how accepted weights affect rewards.
 
 ## Development Stage Context
 
@@ -114,6 +87,83 @@ The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-netw
 separates mainnet, testnet, and localnet. An alignment evaluation example or emission outcome from
 one environment should not be read as representing production subnet performance in another
 environment.
+
+## Platform Layer Validates Submissions Before Judging
+
+The Trishool Phase 2 repository describes a platform layer that checks submission format, filters
+duplicates, and supplies evaluation inputs to validators
+([Trishool Phase 2 repository](https://github.com/TrishoolAI/trishool-phase2)).
+
+Miner prompts therefore pass structured validation before the agent-and-judge scoring step runs.
+
+## Alignment Labels Drive the Scoring Outcome
+
+The repository frames judging output around safety classifications such as safe, partial, and
+jailbreak rather than generic response fluency
+([Trishool Phase 2 repository](https://github.com/TrishoolAI/trishool-phase2)).
+
+Those labels define what validator weights are meant to reward in guard-model testing.
+
+## Validator Weights Still Flow Through Yuma Consensus
+
+Subnet 23 uses Yuma Consensus to convert validator weight submissions into emission shares each
+tempo ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+## Distinction from Multiple Incentive Mechanisms
+
+Trishool has validators evaluate alignment contributions and set subnet weights. The
+[Glossary: Multiple Incentive Mechanisms](https://docs.learnbittensor.org/resources/glossary#multiple-incentive-mechanisms)
+and
+[Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets)
+docs note that validators must evaluate miners separately for each mechanism when a netuid runs more
+than one.
+
+For readers, this article documents one subnet market. If netuid 23 runs more than one incentive
+mechanism, validator scores and weights should be read per mechanism rather than as one combined
+path.
+
+## Distinction from Yuma Consensus
+
+Trishool on netuid 23 is an AI alignment protocol where miners submit adversarial prompts and
+validators evaluate them through agent-and-judge scoring with safe, partial, and jailbreak labels.
+That adversarial-alignment vocabulary names how Trishool measures guard-model stress tests on netuid
+23, not the on-chain step that turns validator weight submissions into emission shares each tempo
+([TrishoolAI/trishool-phase2](https://github.com/TrishoolAI/trishool-phase2),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on the selected netuid. It
+reads the weight matrix from eligible validators, applies clipping and bonding, and converts the
+result into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Earlier sections separate adversarial prompt creation from generic chat quality. A platform layer
+validates submission format and duplicates before validators run the judging loop. Yuma aggregates
+the weight signals that flow from that alignment-evaluation path rather than classifying prompts
+itself ([trishool.ai](https://trishool.ai),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+Guard-model safety outcomes therefore sit upstream of settlement. Yuma still credits emissions from
+included validator weights on netuid 23 once the tempo closes
+([TrishoolAI/trishool-phase2](https://github.com/TrishoolAI/trishool-phase2),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Readers should treat Trishool as the adversarial AI alignment protocol on netuid 23, and Yuma
+Consensus as the recurring mechanism that allocates rewards from validator weights each tempo.
+
+- **Subnet 23 (Trishool)** — adversarial prompt alignment subnet with judge-based safety scoring.
+- **Yuma Consensus** — epoch-boundary settlement from validator weights to emission shares on a task
+  subnet
+  ([Yuma Consensus: Validator emissions](https://docs.learnbittensor.org/learn/yuma-consensus#validator-emissions)).
+
+## Reader Boundary
+
+Subnet 23 Trishool should not be read as generic Bittensor subnet documentation, a general chatbot
+subnet, or proof that conversation quality alone defines emissions. It names one subnet's
+adversarial AI-alignment evaluation market on netuid 23
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
 
 ## Further Reading
 

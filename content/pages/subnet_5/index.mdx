@@ -57,29 +57,39 @@ Those details show what the subnet is trying to reward. Hone is tuned toward cor
 the held-out task, not toward broad participation for its own sake. The cache and submission limits
 also keep repeated identical solver material from being treated as new progress.
 
-## Relationship to Yuma Consensus
+## On-Chain Identity
 
-Subnet 5 still uses the ordinary Bittensor weight path. Validators turn Hone evaluation results into
-weights, and those weights feed into Yuma Consensus. Yuma aggregates validator weight submissions,
-and the emission system uses the resulting consensus weights to distribute subnet emissions
-([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
-[Emission](https://docs.learnbittensor.org/learn/emissions)).
+Live data for Subnet 5 is available on [TaoStats](https://taostats.io/subnets/5). Readers can also
+reproduce the registered chain identity fields with the Bittensor CLI command documented in the
+[btcli reference](https://docs.learnbittensor.org/btcli/#btcli-subnets-get-identity):
+`btcli subnets get-identity --netuid 5 --network finney`.
 
-For Hone, this connects ARC-AGI-2 reasoning scores to Bittensor incentives. The subnet-specific work
-is solver evaluation in the sandbox; the protocol relationship to rewards still runs through
-validator weights and Yuma Consensus.
+That Finney identity reports the subnet name as Hone, and the GitHub repository is
+[manifold-inc/hone](https://github.com/manifold-inc/hone), which documents the ARC-AGI-2 evaluation
+behavior described above.
 
-## Environment Context
+## Development Stage Context
 
-Hone examples can belong to localnet, testnet, or mainnet contexts, and those environments should
-not be mixed. A local example can help explain the sandbox concept, while testnet and mainnet are
-separate Bittensor network environments with separate histories
-([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
-[Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)).
+The
+[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction#subnet-development)
+describes subnet development as moving from localnet to testnet and then mainnet. For Subnet 5 Hone
+on netuid 5, that sequence changes how readers should interpret ARC-AGI-2 sandbox scores, validator
+weights, and emission outcomes.
 
-Keeping the environment attached prevents overreading examples. A solver score, validator
-assessment, or emission result from one environment should not be treated as proof of performance in
-another.
+In localnet, Hone examples can help explain sandbox evaluation in an isolated environment. Localnet
+solver scores do not represent production subnet performance on live networks.
+
+On testnet, Subnet 5 activity can be observed in a shared, non-production network. Testnet validator
+assessments and miner scores on netuid 5 are separate from mainnet subnet state
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+On mainnet, Subnet 5 Hone is a live Bittensor subnet whose validator weights and Yuma Consensus
+emissions apply on the production network
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
+separates mainnet, testnet, and localnet. A netuid 5 example from one environment should not be read
+as representing production Hone performance or emissions in another environment.
 
 ## Concept Boundaries
 
@@ -93,12 +103,43 @@ Project-specific requirements, service endpoints, solver packaging details, and 
 belong in Hone's own repository. The stable distinction is that Hone rewards sandboxed reasoning
 performance, not generic compute availability.
 
+## Miner and Validator Roles
+
+Subnet 5 operates under the standard Bittensor two-role structure. Miners supply the subnet's
+capability and validators evaluate those contributions and set weights. Reward distribution follows
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus), which converts those weights
+into per-tempo [emissions](https://docs.learnbittensor.org/learn/emissions).
+
+## Distinction from Yuma Consensus
+
+Hone on netuid 5 runs an ARC-AGI-2 reasoning subnet that evaluates solver repositories in a secure
+GPU sandbox. That subnet scoring produces the validator weights Yuma Consensus later aggregates into
+emission shares each tempo; it does not replace Yuma's role in turning submitted weights into miner
+and validator emissions
+([Hone README](https://raw.githubusercontent.com/manifold-inc/hone/main/README.md),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[emissions](https://docs.learnbittensor.org/learn/emissions),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+## Reader Boundary
+
+Subnet 5 Hone should not be read as generic Bittensor subnet documentation, a model-hosting or
+prompt-serving service, or a certificate that a solver is generally intelligent. It names one
+subnet's ARC-AGI-2 reasoning evaluation — scoring submitted solver repositories on held-out problems
+inside a managed GPU sandbox — on netuid 5 ([Hone repository](https://github.com/manifold-inc/hone),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
+
+A miner's score reflects how many held-out ARC-AGI-2 problems its solver answers correctly, so it
+should not be read as a measure of general reasoning ability or performance on any other benchmark
+([Subnet 5 on TaoStats](https://taostats.io/subnets/5)).
+
 ## Further Reading
 
 - [Hone repository](https://github.com/manifold-inc/hone)
 - [Hone README](https://raw.githubusercontent.com/manifold-inc/hone/main/README.md)
 - [Subnet 5 on TaoStats](https://taostats.io/subnets/5)
-- [Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights)
+- [Glossary: Weight Vector](https://docs.learnbittensor.org/resources/glossary#weight-vector)
 - [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
 - [Emission](https://docs.learnbittensor.org/learn/emissions)
 - [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)

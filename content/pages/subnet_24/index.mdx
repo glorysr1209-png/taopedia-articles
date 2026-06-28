@@ -70,19 +70,6 @@ Live subnet data is available on [TaoStats](https://taostats.io/subnets/24). The
 in this article are tied to the Quasar subnet README and the Quasar model card rather than to live
 identity fields.
 
-## Relationship to Yuma Consensus
-
-Subnet 24 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert the
-model-quality weight vectors that validators submit into the emission shares distributed to miners
-and validators within the subnet each tempo. The linked documentation describes how validator weight
-submissions are aggregated into consensus weights for each miner registered on the subnet.
-
-In Quasar's context, validators retrieve public model commitments from on-chain, run paired KL duels
-and composite evaluations against them, and set weight toward the current winning Quasar model. The
-[Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes how those
-consensus weights determine each participant's share of the subnet's accumulated emission each
-tempo.
-
 ## Development Stage Context
 
 The
@@ -106,6 +93,65 @@ describes the winner-selection mechanism that applies on the production network.
 The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. A model evaluation result or emission outcome from one
 environment should not be read as representing production subnet performance in another environment.
+
+## On-Chain Commits Bind Model Revisions
+
+The Quasar README describes miners publishing model commitments on chain for validators to retrieve
+and score
+([Quasar README](https://raw.githubusercontent.com/SILX-LABS/QUASAR-SUBNET/main/README.md)).
+
+The competition therefore tracks public model revisions rather than private offline checkpoints.
+
+## Paired KL Duels and Composite Checks Gate the Winner
+
+The README states that displacing the current winner requires both a valid paired-KL win and a
+composite quality pass
+([Quasar README](https://raw.githubusercontent.com/SILX-LABS/QUASAR-SUBNET/main/README.md)).
+
+Winner selection depends on multiple evaluation layers instead of a single scalar score.
+
+## Distinction from Yuma Consensus
+
+Quasar on netuid 24 is a long-context language-model subnet where miners train Quasar-compatible
+models, publish pinned Hugging Face revisions, and commit them on-chain for validator retrieval.
+That model-commitment vocabulary names how Quasar measures iterative model quality on netuid 24, not
+the on-chain step that turns validator weight submissions into emission shares each tempo
+([QUASAR-SUBNET README](https://raw.githubusercontent.com/SILX-LABS/QUASAR-SUBNET/main/README.md),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on the selected netuid. It
+reads the weight matrix from eligible validators, applies clipping and bonding, and converts the
+result into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Earlier sections combine paired KL duels with composite evaluation across distribution match,
+capability, conversational quality, and robustness. A challenger must beat the seated winner on both
+paths before replacing it. Yuma aggregates the weight signals that flow from that multi-signal model
+evaluation rather than hosting inference endpoints itself
+([Quasar-3B model card](https://huggingface.co/silx-ai/Quasar-3B-A1B-Preview/raw/main/README.md),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+Public model artifacts therefore sit upstream of settlement. Yuma still credits emissions from
+included validator weights on netuid 24 once the tempo closes
+([QUASAR-SUBNET README](https://raw.githubusercontent.com/SILX-LABS/QUASAR-SUBNET/main/README.md),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Readers should treat Quasar as the long-context model competition protocol on netuid 24, and Yuma
+Consensus as the recurring mechanism that allocates rewards from validator weights each tempo.
+
+- **Subnet 24 (Quasar)** — on-chain model-commitment subnet with paired-KL and composite scoring.
+- **Yuma Consensus** — epoch-boundary settlement from validator weights to emission shares on a task
+  subnet
+  ([Yuma Consensus: Validator emissions](https://docs.learnbittensor.org/learn/yuma-consensus#validator-emissions)).
+
+## Reader Boundary
+
+Subnet 24 Quasar should not be read as generic Bittensor subnet documentation, a finished benchmark
+leaderboard, or proof that one narrow answer set defines the winner. It names one subnet's
+long-context Quasar model competition on netuid 24
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
 
 ## Further Reading
 

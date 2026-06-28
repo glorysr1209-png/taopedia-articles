@@ -20,107 +20,115 @@ infoboxRows:
 
 # Maximum Supply
 
-Maximum supply is the fixed ceiling on how much TAO can ever exist. Official documentation states
-that TAO has a hard cap of 21 million, similar to Bitcoin's maximum supply. Issuance can approach
-this ceiling over time but cannot exceed it.
+Maximum supply is the fixed ceiling on how much TAO can ever exist
+([Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving)).
 
-References: [Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving)
+## What It Represents
 
-## The 21 Million Cap
+[Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving) documentation states that TAO
+has a hard cap of 21 million, similar to Bitcoin's maximum supply. Issuance can approach this
+ceiling over time but cannot exceed it.
 
-The cap is a protocol-level maximum: across the network's whole lifetime, the total amount of TAO is
-bounded at 21 million. This is the total ceiling, which is different from how much TAO is in
-circulation at any given moment. The circulating amount changes continuously, while the cap stays
-fixed.
+The cap is a protocol-level maximum across the network's whole lifetime. Circulating supply changes
+continuously while the ceiling stays fixed
+([Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving)).
 
-References: [Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving)
+[Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes the block reward
+as the per-block TAO mint for the whole network. Halving cuts that rate when cumulative issuance
+crosses documented supply thresholds on the way toward 21 million
+([Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving)).
 
-## Halving by Supply, Not Blocks
+Registration recycling and paid transaction fees both deduct from `TotalIssuance`, the same issuance
+accounting halving thresholds measure against, slowing the measured approach to the cap
+([Transaction Fees in Bittensor](https://docs.learnbittensor.org/learn/fees)).
 
-Bittensor approaches the cap through halvings, but the documentation notes a key difference from
-Bitcoin: rather than halving on block numbers, Bittensor halves the emission rate when total
-issuance reaches supply thresholds. Each time a threshold is crossed, the rate at which new TAO is
-created is cut in half, so issuance slows as the total climbs toward 21 million.
+Maximum supply examples depend on which network you connect to. Supply figures from one environment
+should not be read as production issuance history on another
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
 
-References: [Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving),
-[Emission](https://docs.learnbittensor.org/learn/emissions)
+## Distinction from Circulating Supply
 
-## Recycling Delays the Approach
+Maximum supply is the fixed 21 million lifetime ceiling. Circulating supply is the live TAO amount
+in circulation at a moment ([Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
 
-Because halvings are tied to supply rather than time, their timing is not fixed. The documentation
-explains that recycled TAO, such as TAO consumed by registration, is removed from circulation and
-returned toward the emission pool, which pushes back the next supply threshold. More recycling
-therefore extends the time until the next halving, so the exact dates are dynamic.
+- **Maximum supply** — the fixed 21 million lifetime ceiling on total TAO.
+- **Circulating supply** — the live amount in circulation, changing with issuance and recycling.
 
-References: [Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving),
-[Emission](https://docs.learnbittensor.org/learn/emissions)
+## Distinction from Halving
 
-## Why the Cap Matters
+Maximum supply names the lifetime ceiling. Halving names the emission-rate reduction when cumulative
+issuance crosses supply thresholds
+([Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving),
+[Glossary: Halving](https://docs.learnbittensor.org/resources/glossary#halving)).
 
-A fixed ceiling makes TAO's long-run total predictable even though the pace of issuance is dynamic.
-Readers can treat the 21 million figure as the upper bound on TAO that will ever exist, while
-treating the timing of how quickly issuance approaches it as variable and dependent on network
-activity rather than a fixed calendar.
+Bittensor halves on supply thresholds rather than block numbers, so the per-block mint slows as
+total issuance climbs toward 21 million
+([Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving)).
 
-Reference: [Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving)
+- **Maximum supply** — the fixed 21 million lifetime ceiling on total TAO.
+- **Halving** — the rate-cut event when cumulative issuance crosses supply thresholds.
+
+## Distinction from Block Reward
+
+Maximum supply names the lifetime ceiling. Block reward names the per-block TAO mint that approaches
+it ([Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+- **Maximum supply** — the total TAO that can ever exist.
+- **Block reward** — the per-block mint rate that approaches that ceiling.
+
+## Distinction from Recycling
+
+Maximum supply is the fixed 21 million TAO ceiling. Recycling returns deducted TAO toward the
+emission pool, which can delay threshold crossings without changing the cap
+([Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving),
+[Glossary: Recycling](https://docs.learnbittensor.org/resources/glossary#recycling),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+- **Maximum supply** — fixed lifetime ceiling on total TAO issuance.
+- **Recycling** — reuse path that can slow the approach toward that ceiling.
+
+## Distinction from Alpha Tokens
+
+The 21 million TAO cap bounds network-wide TAO issuance. Each subnet also emits its own alpha for
+role-facing rewards ([Emission](https://docs.learnbittensor.org/learn/emissions),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+- **Maximum supply** — fixed ceiling on total network TAO.
+- **Alpha tokens** — per-subnet emission track separate from the TAO cap.
+
+## Distinction from Yuma Consensus
+
+Maximum supply names the lifetime TAO ceiling. Yuma Consensus converts validator weight submissions
+into emission shares at tempo boundaries
+([Glossary: Maximum Supply](https://docs.learnbittensor.org/resources/glossary#maximum-supply),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+- **Maximum supply** — lifetime TAO ceiling for cumulative issuance.
+- **Yuma Consensus** — on-chain weight aggregation that settles emissions.
 
 ## Reader Boundary
 
-This page defines the concept at a high level. It does not report the current circulating supply,
-the date of the next halving, or current recycling rates, which are live chain state and change over
-time. The 21 million figure is the fixed protocol maximum; live figures should be read from current
-Bittensor sources.
+This page defines the concept at a high level. It does not report current circulating supply, the
+next halving date, or live recycling rates
+([Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving)).
 
-Reference: [Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving)
+## Distinction from Issuance
 
-## Block Reward Minting Feeds the Supply Schedule
+Maximum supply and issuance relate as a ceiling and the process approaching it. Maximum supply is
+the fixed 21 million TAO lifetime cap on how much can ever exist, while issuance is the ongoing
+creation of new TAO that accumulates toward — but never exceeds — that cap
+([Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving),
+[Glossary: Issuance](https://docs.learnbittensor.org/resources/glossary#issuance),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
 
-Official [Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes the
-[block reward](https://docs.learnbittensor.org/resources/glossary#block-reward) as the amount of new
-[TAO](https://docs.learnbittensor.org/resources/glossary#tao) created each block for the whole
-network. [Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving) tie reductions in
-that per-block rate to total issuance crossing documented supply thresholds on the way toward the 21
-million ceiling.
-
-Maximum supply therefore names the lifetime cap, while block reward and halving vocabulary name the
-per-block mint path that approaches it. Readers should not treat the cap as if it were the same
-label as the current per-block issuance rate.
-
-References: [Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving),
-[Emission](https://docs.learnbittensor.org/learn/emissions)
-
-## Subnet Alpha Emits on a Separate Track
-
-[Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes a two-level
-model in which network-level TAO flow supports reserve injection while each subnet also emits its
-own [alpha](https://docs.learnbittensor.org/resources/glossary#alpha) for role-facing rewards.
-[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets) treats that
-per-subnet token as distinct from the shared network currency.
-
-The 21 million TAO cap therefore bounds total network TAO issuance rather than every subnet alpha
-balance a participant may receive inside subnet economics. Maximum supply reading stays with the
-network-wide TAO ceiling; subnet alpha vocabulary stays with per-subnet emission and distribution.
-
-References: [Emission](https://docs.learnbittensor.org/learn/emissions),
-[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)
-
-## Halving Cuts Future Issuance Not Existing Balances
-
-Official [Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving) documentation
-describes halvings as reducing the rate at which new TAO is issued when supply thresholds are
-crossed. Balances already held by participants are not erased by a halving event; the change
-concerns how quickly additional TAO can be minted toward the ceiling going forward.
-
-That keeps maximum supply vocabulary on the issuance schedule rather than on wallet balances.
-Documented block reward figures name pre- and post-threshold mint rates from emission material, not
-a claim about how much TAO any account already owns
-([Glossary: Halving](https://docs.learnbittensor.org/resources/glossary#halving)).
-
-References: [Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving),
-[Glossary: Halving](https://docs.learnbittensor.org/resources/glossary#halving)
+- **Maximum supply** — the fixed 21M TAO lifetime ceiling.
+- **Issuance** — the ongoing creation of new TAO toward that ceiling.
 
 ## Further Reading
 
-- [Glossary: Maximum Supply](https://docs.learnbittensor.org/resources/glossary#maximum-supply)
 - [Halving Mechanisms](https://docs.learnbittensor.org/concepts/halving)
 - [Emission](https://docs.learnbittensor.org/learn/emissions)
+- [Transaction Fees in Bittensor](https://docs.learnbittensor.org/learn/fees)
+- [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)

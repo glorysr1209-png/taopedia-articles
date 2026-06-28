@@ -108,14 +108,6 @@ official guide treats hotkeys as keys that need availability, monitoring, and a 
 they leak. It also warns against placing keys in code repositories and frames rotation as the
 response when a hotkey is suspected to be compromised.
 
-## Team and Multisig Context
-
-Team custody introduces a different risk: a single person or workstation should not necessarily be
-able to act alone for a shared high-authority coldkey. The workstation guide points to multisig
-setups for teams that collectively manage a coldkey. In Taopedia context, this places multisig near
-workstation security because both topics are about reducing the impact of one compromised actor or
-device.
-
 ## Wallet Application Boundary
 
 Wallet applications are interfaces, while workstation security is about the authority present in the
@@ -130,13 +122,6 @@ act through a scoped proxy, or holds primary coldkey custody.
 References:
 [Wallets, Coldkeys and Hotkeys in Bittensor](https://docs.learnbittensor.org/keys/wallets),
 [Coldkey and Hotkey Workstation Security](https://docs.learnbittensor.org/keys/coldkey-hotkey-security)
-
-## Reader Boundary
-
-This article explains the security model, not a device-hardening checklist. It does not provide
-commands, recovery procedures, proxy setup steps, or vendor-specific instructions. The core idea is
-to keep observation, hotkey operation, proxy authority, and primary coldkey custody in different
-risk categories.
 
 ## Development Stage Context
 
@@ -187,10 +172,104 @@ That path stays lighter than a coldkey swap when the primary coldkey remains tru
 changes the operational signing key; coldkey swap migrates the full on-chain identity under a new
 coldkey ([Rotate or Swap your Coldkey](https://docs.learnbittensor.org/keys/coldkey-swap)).
 
+## Distinction from Ledger Hardware Wallet
+
+Workstation security and a Ledger hardware wallet are a model and a tool that supports it.
+Workstation security is the practice of matching each operation to the right device and key
+authority, while a Ledger is one hardware device used to keep the primary coldkey in offline signing
+custody within that model
+([Coldkey and Hotkey Workstation Security](https://docs.learnbittensor.org/keys/coldkey-hotkey-security),
+[Using Ledger Hardware Wallet](https://docs.learnbittensor.org/staking-and-delegation/using-ledger-hw-wallet)).
+
+- **Workstation security** — the model of which authority belongs on which device.
+- **Ledger hardware wallet** — one hardware device for offline coldkey custody.
+
+## Distinction from Multisig
+
+Workstation security and multisig reduce different risks. Workstation security limits where key
+material lives and runs, while a multisig wallet requires several signers so no single device or
+person can act alone for a shared high-authority coldkey
+([Coldkey and Hotkey Workstation Security](https://docs.learnbittensor.org/keys/coldkey-hotkey-security),
+[Secure your Coldkey with a Multisig Wallet](https://docs.learnbittensor.org/keys/multisig)).
+
+- **Workstation security** — where keys are allowed to live and sign.
+- **Multisig** — requiring multiple signers so no single actor acts alone.
+
+The workstation guide points teams that collectively manage a coldkey toward multisig setups, which
+places multisig near workstation security because both reduce the impact of one compromised actor or
+device
+([Coldkey and Hotkey Workstation Security](https://docs.learnbittensor.org/keys/coldkey-hotkey-security),
+[Secure your Coldkey with a Multisig Wallet](https://docs.learnbittensor.org/keys/multisig)).
+
+## Distinction from Encrypting the Hotkey
+
+Workstation security and encrypting the hotkey protect operational keys at different layers. Coldkey
+and hotkey workstation security is the practice of keeping the coldkey off internet-exposed machines
+while hotkeys run on operational hosts, while encrypting the hotkey is at-rest protection that locks
+the hotkey keyfile behind a password on whatever host holds it
+([Coldkey and Hotkey Workstation Security](https://docs.learnbittensor.org/keys/coldkey-hotkey-security),
+[Glossary: Encrypting the Hotkey](https://docs.learnbittensor.org/resources/glossary#encrypting-the-hotkey)).
+
+Encryption complements host separation rather than replacing the rule that coldkey material stays
+off operational machines.
+
+- **Workstation security** — where key material is allowed to live and run.
+- **Encrypting the hotkey** — at-rest password protection for a stored hotkey keyfile.
+
+## Distinction from Regenerating a Key
+
+Workstation security keeps each operation on the device and authority tier that fits its risk, while
+regenerating a key is the recovery process of recreating a lost or deleted coldkey or hotkey from
+its associated mnemonic
+([Glossary: Regenerating a Key](https://docs.learnbittensor.org/resources/glossary#regenerating-a-key)).
+
+- **Workstation security** — a prevention practice about where keys may sign.
+- **Regenerating a key** — a recovery step taken after a key is lost.
+
+## Distinction from Wallet Address
+
+Workstation security governs where signing authority lives, while a wallet address is the public,
+public-key-derived identifier used as a destination for sending and receiving TAO
+([Glossary: Wallet Address](https://docs.learnbittensor.org/resources/glossary#wallet-address)).
+
+- **Workstation security** — protects the secret signing side across devices.
+- **Wallet address** — the shareable public destination, safe to expose.
+
+## Distinction from Yuma Consensus
+
+Coldkey and hotkey workstation security matches wallet operations to device risk tiers so custody
+keys stay separated from online operational keys. It names custody practice vocabulary, not the
+on-chain step that turns validator weight submissions into emission shares
+([Coldkey and Hotkey Workstation Security](https://docs.learnbittensor.org/keys/coldkey-hotkey-security)).
+
+Yuma Consensus is the on-chain process that converts submitted validator weights into emission
+shares after evaluation completes. Workstation tiers protect where keys are used; Yuma Consensus
+settles scoring outcomes on a subnet
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Readers should keep workstation-security vocabulary separate from the settlement step. Coldkey and
+hotkey workstation security answers which device should hold each key role; Yuma Consensus answers
+how validator weights become emission shares in a subnet
+([Coldkey and Hotkey Workstation Security](https://docs.learnbittensor.org/keys/coldkey-hotkey-security),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+- **Coldkey and hotkey workstation security** — tiered device-risk model for wallet keys.
+- **Yuma Consensus** — on-chain weight aggregation that settles emissions.
+
+## Reader Boundary
+
+This article explains the security model, not a device-hardening checklist. It does not provide
+commands, recovery procedures, proxy setup steps, or vendor-specific instructions. The core idea is
+to keep observation, hotkey operation, proxy authority, and primary coldkey custody in different
+risk categories
+([Coldkey and Hotkey Workstation Security](https://docs.learnbittensor.org/keys/coldkey-hotkey-security)).
+
 ## Further Reading
 
 - [Coldkey and Hotkey Workstation Security](https://docs.learnbittensor.org/keys/coldkey-hotkey-security)
 - [Glossary: Coldkey-hotkey Pair](https://docs.learnbittensor.org/resources/glossary#coldkey-hotkey-pair)
+- [Glossary: Encrypting the Hotkey](https://docs.learnbittensor.org/resources/glossary#encrypting-the-hotkey)
 - [Wallets, Coldkeys and Hotkeys in Bittensor](https://docs.learnbittensor.org/keys/wallets)
 - [Proxies: Overview](https://docs.learnbittensor.org/keys/proxies)
 - [Secure your Coldkey with a Multisig Wallet](https://docs.learnbittensor.org/keys/multisig)

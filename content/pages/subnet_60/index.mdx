@@ -68,9 +68,6 @@ SCA-Bench codebases and human-auditor ground truth. The screening stage protects
 comparison, while the evaluation stage decides which agent performed best. Public post-round
 artifacts then make that result easier to inspect.
 
-References: [Bitsec incentive mechanism docs](https://docs.bitsec.ai/incentive-mechanism/),
-[Bitsec sandbox README source](https://raw.githubusercontent.com/Bitsec-AI/sandbox/main/README.md)
-
 ## Scoring Context
 
 The incentive docs describe Bitsec as a hard benchmark where agents need to match critical and high
@@ -99,20 +96,6 @@ Live SN60 data is available on [TaoStats](https://taostats.io/subnets/60). The m
 this article are tied to the Bitsec sandbox README and incentive documentation rather than to live
 identity fields.
 
-## Relationship to Yuma Consensus
-
-Subnet 60 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert the
-security-agent score weight vectors that validators submit into the emission shares distributed to
-miners and validators within the subnet each tempo. The linked documentation describes how validator
-weight submissions are aggregated into consensus weights for each miner registered on the subnet.
-
-In Bitsec.ai's context, validators run miner-submitted security agents inside isolated Docker
-containers with resource and time limits, score the resulting vulnerability reports against
-SCA-Bench ground truth from human auditors, and translate those benchmark scores into weight vectors
-for the subnet. The [Emission](https://docs.learnbittensor.org/learn/emissions) documentation
-describes how those consensus weights determine each participant's share of the subnet's accumulated
-emission each tempo.
-
 ## Development Stage Context
 
 The
@@ -137,6 +120,71 @@ mechanism that applies on the production network.
 The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. An agent benchmark score or emission outcome from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Agents Compete Through Defined Rounds
+
+Bitsec incentive documentation describes submission, screening, evaluation, and feedback phases
+rather than a continuous stream of ad hoc reports
+([Bitsec incentive mechanism docs](https://docs.bitsec.ai/incentive-mechanism/)).
+
+Readers should treat round status and screening eligibility as part of the scoring context.
+
+## SCA-Bench Ground Truth Defines the Scored Signal
+
+Validators score surviving agents against SCA-Bench codebases and ground truth from human auditors
+([Bitsec incentive mechanism docs](https://docs.bitsec.ai/incentive-mechanism/)).
+
+That makes the useful signal benchmarked vulnerability discovery rather than report length alone.
+
+## Validator Weights Still Flow Through Yuma Consensus
+
+Subnet 60 uses Yuma Consensus to convert validator weight submissions into emission shares each
+tempo ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+## Distinction from Yuma Consensus
+
+Bitsec.ai on netuid 60 is a security subnet where miners submit autonomous agents that analyze code
+for vulnerabilities and validators score them in sandboxed SCA-Bench rounds after screening. That
+agent-benchmark vocabulary names how Bitsec measures vulnerability discovery on netuid 60, not the
+on-chain step that turns validator weight submissions into emission shares each tempo
+([Bitsec sandbox README source](https://raw.githubusercontent.com/Bitsec-AI/sandbox/main/README.md),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on the selected netuid. It
+reads the weight matrix from eligible validators, applies clipping and bonding, and converts the
+result into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Earlier sections separate screening from benchmark evaluation. Submitted agents pass automated
+validity checks before validators run them in isolated Docker containers against human-auditor
+ground truth. Yuma aggregates the weight signals that flow from that round-based scoring path rather
+than executing miner agents itself
+([Bitsec incentive mechanism docs](https://docs.bitsec.ai/incentive-mechanism/),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+The incentive docs also frame the winner as the top-scoring agent on confirmed critical and high
+findings. Subnet-local benchmark results therefore sit upstream of settlement; Yuma still credits
+emissions from included validator weights on netuid 60 once the tempo closes
+([Bitsec.ai subnet repository](https://github.com/Bitsec-AI/sandbox),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Readers should treat Bitsec.ai as the autonomous security-agent benchmark on netuid 60, and Yuma
+Consensus as the recurring mechanism that allocates rewards from validator weights each tempo.
+
+- **Subnet 60 (Bitsec.ai)** — SCA-Bench security-agent subnet with screening and sandbox evaluation.
+- **Yuma Consensus** — epoch-boundary settlement from validator weights to emission shares on a task
+  subnet
+  ([Yuma Consensus: Validator emissions](https://docs.learnbittensor.org/learn/yuma-consensus#validator-emissions)).
+
+## Reader Boundary
+
+Subnet 60 Bitsec.ai should not be read as generic Bittensor subnet documentation, a guarantee of
+vulnerability findings on arbitrary codebases, or proof that every security report format scores the
+same way. It names one subnet's autonomous security-agent benchmark on netuid 60
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
 
 ## Further Reading
 

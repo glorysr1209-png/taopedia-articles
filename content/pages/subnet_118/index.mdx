@@ -62,12 +62,6 @@ For readers comparing Ditto with other subnets, the source-backed focus is persi
 public materials emphasize memory storage, retrieval, traversal, and agent integration; they do not
 publish a detailed Subnet 118 validator rubric or miner scoring process in the inspected sources.
 
-References:
-[Ditto CLI README source](https://raw.githubusercontent.com/ditto-assistant/ditto-cli/main/README.md),
-[Ditto MCP README source](https://raw.githubusercontent.com/ditto-assistant/ditto-mcp/main/README.md),
-[Ditto Claude plugin README source](https://raw.githubusercontent.com/ditto-assistant/ditto-claude-plugins/main/README.md),
-[Ditto website](https://heyditto.ai)
-
 ## Miner and Validator Roles
 
 The public identity and inspected repositories do not describe subnet-specific miner tasks,
@@ -86,19 +80,6 @@ Live SN118 subnet data is available on [TaoStats](https://taostats.io/subnets/11
 source-backed memory and integration details in this article come from Ditto's public website and
 README sources rather than from live identity fields.
 
-## Relationship to Yuma Consensus
-
-Subnet 118 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert
-validator weight vectors into the emission shares distributed to miners and validators within the
-subnet each tempo. The [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
-documentation describes how validator weight submissions are aggregated into consensus weights for
-each miner registered on the subnet.
-
-The inspected Ditto public repositories focus on memory storage, retrieval, and agent integrations
-rather than on a subnet-specific validator scoring rubric or miner task description. The
-[Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes how consensus
-weights determine each participant's share of the subnet's accumulated emission each tempo.
-
 ## Development Stage Context
 
 The
@@ -111,6 +92,39 @@ On mainnet, Ditto (SN118) is registered as the live production subnet at netuid 
 [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. Participation examples or emission outcomes from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Netuid 118 Identifies the Subnet On-Chain
+
+Bittensor assigns every subnet a unique numeric identifier called a netuid, and Subnet 118 is the
+subnet registered at netuid 118
+([Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)). The
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets) reference
+explains that each subnet runs its own incentive mechanism while sharing the same underlying
+Subtensor chain, so the netuid is the stable handle that distinguishes Ditto from every other
+subnet.
+
+For a reader, this means "Subnet 118" and "netuid 118" refer to the same on-chain slot. A claim
+about Ditto should be tied to that netuid rather than to the registered name alone, because the name
+field can be changed on-chain while the netuid stays fixed.
+
+## Distinction from Yuma Consensus
+
+Ditto on netuid 118 runs an open-source assistant-memory subnet whose public materials focus on
+persistent memory and agent integrations for Claude-style cowork. That subnet scoring produces the
+validator weights Yuma Consensus later aggregates into emission shares each tempo; it does not
+replace Yuma's role in turning submitted weights into miner and validator emissions
+([Ditto CLI README source](https://raw.githubusercontent.com/ditto-assistant/ditto-cli/main/README.md),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+## Reader Boundary
+
+Subnet 118 Ditto should not be read as generic Bittensor subnet documentation, an Anthropic or
+Claude product, or a guarantee about how any integrated assistant behaves. It names one open-source
+assistant-memory subnet whose public materials focus on persistent memory and agent integrations on
+netuid 118 ([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
 
 ## Further Reading
 

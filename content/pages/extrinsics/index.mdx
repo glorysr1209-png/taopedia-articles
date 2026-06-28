@@ -16,17 +16,6 @@ Extrinsics are chain actions that ask the Bittensor runtime to process an operat
 The term belongs to the action side of Subtensor interaction. It is separate from chain reads, which
 observe public state without asking the runtime to process a state change.
 
-## Runtime Action Context
-
-The Subtensor extrinsics reference lists runtime methods exposed as chain actions
-([Subtensor extrinsics](https://docs.learnbittensor.org/subtensor-api/extrinsics),
-[Inspecting the Chain with Polkadot.js](https://docs.learnbittensor.org/concepts/inspecting-the-chain)).
-
-A method name identifies the action family. Fees, selected network, and surrounding chain context
-help explain how that action should be read in a particular example
-([Transaction Fees in Bittensor](https://docs.learnbittensor.org/learn/fees),
-[Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
-
 ## Read and Write Boundary
 
 Transaction-fee documentation separates free chain reads from state-changing actions
@@ -71,27 +60,16 @@ records, transaction fees, or a rejection when the runtime does not accept the a
 Those surfaces answer different questions. The extrinsic identifies the action surface; events,
 storage, and errors provide surrounding evidence about what happened afterward.
 
-## Signer Boundary
+## Some Extrinsics Are Fee-Free
 
-Submitting an extrinsic requires signing authority from the relevant wallet context, but the
-extrinsic term still names the runtime action rather than the key material itself. Wallet
-documentation explains the coldkey and hotkey roles, while fee documentation explains that
-state-changing transactions can carry costs
-([Wallets, Coldkeys and Hotkeys](https://docs.learnbittensor.org/keys/wallets),
-[Transaction Fees in Bittensor](https://docs.learnbittensor.org/learn/fees)).
+Not every extrinsic carries the base weight-and-length fee that state-changing actions usually pay.
+Fee documentation lists `set_weights`, `commit_weights`, `reveal_weights`, and `sudo` as extrinsics
+that pay neither the weight component nor the length component
+([Transaction Fees in Bittensor](https://docs.learnbittensor.org/learn/fees)).
 
-For readers, that keeps the action and authorization layers separate. The extrinsic describes what
-is submitted to the runtime; the wallet context explains who can sign for that submission.
-
-## Block and Mempool Context
-
-Extrinsics are adjacent to block and mempool vocabulary. The mempool is the pending-transaction area
-before block inclusion, while a block is the ordered chain unit that can contain accepted
-transactions ([Glossary: Mempool](https://docs.learnbittensor.org/resources/glossary#mempool),
-[Glossary: Block](https://docs.learnbittensor.org/resources/glossary#block)).
-
-This boundary keeps timing clear. An extrinsic can name the action being processed, while mempool
-and block vocabulary describe pending and included chain contexts.
+That exception list is about specific named methods rather than a general rule. An extrinsic's fee
+status still has to be checked against the documented fee-free list rather than assumed from the
+general state-changing-action pattern described above.
 
 ## Submission Lifecycle
 
@@ -143,6 +121,139 @@ method, but success language should wait for the runtime evidence that belongs t
 network and block context ([Subtensor Events](https://docs.learnbittensor.org/subtensor-api/events),
 [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
 
+## Development Stage Context
+
+The
+[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction#subnet-development)
+describes subnet development as moving from localnet to testnet and then mainnet. Extrinsics are
+interpreted inside the selected Bittensor network environment where they were submitted
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
+
+Localnet extrinsic examples can test action wiring in isolation. Testnet examples add shared
+non-production chain history. Mainnet extrinsic interpretation concerns production Subtensor records
+on the active network.
+
+## Permission and Nonce Checks Precede State Change
+
+Submitted extrinsics pass permission, nonce, and fee gates before the runtime applies a state
+change. A listed method name therefore does not guarantee execution even when parameters are well
+formed
+([Subtensor Pallets and Extrinsics](https://docs.learnbittensor.org/navigating-subtensor/subtensor-extrinsics),
+[Subtensor Error Codes](https://docs.learnbittensor.org/errors)).
+
+For readers, extrinsic vocabulary names the requested action, while error-code and event vocabulary
+name why a submission failed or what changed after inclusion
+([Inspecting the Chain with Polkadot.js](https://docs.learnbittensor.org/concepts/inspecting-the-chain)).
+
+## Distinction from Chain Reads
+
+Extrinsics and chain reads sit on opposite sides of Subtensor interaction. An extrinsic asks the
+runtime to process a state-changing action, while a chain read observes public state without
+requesting that change
+([Subtensor extrinsics](https://docs.learnbittensor.org/subtensor-api/extrinsics),
+[Transaction Fees in Bittensor](https://docs.learnbittensor.org/learn/fees),
+[Subtensor Storage](https://docs.learnbittensor.org/subtensor-api/storage)).
+
+- **Extrinsics** — submitted runtime actions that can change chain state.
+- **Chain reads** — observation of public state without a state-changing request.
+
+## Distinction from Batch Transactions
+
+Extrinsics and batch transactions differ in execution shape. A single extrinsic names one submitted
+runtime action, while a batch wrapper groups several inner extrinsics inside one outer transaction
+without renaming the underlying action families
+([Subtensor extrinsics](https://docs.learnbittensor.org/subtensor-api/extrinsics),
+[Batch Transactions](https://docs.learnbittensor.org/learn/batch-transactions)).
+
+- **Extrinsic** — one submitted runtime action at the action surface.
+- **Batch transaction** — one outer submission that wraps multiple inner extrinsics.
+
+## Distinction from Public Key
+
+Extrinsics and the public key are related but different parts of Bittensor chain action vocabulary.
+Extrinsics name signed transactions and calls submitted to Subtensor, while the public key is the
+shareable key material used to identify accounts and verify the signatures on those submissions
+([Subtensor Extrinsics](https://docs.learnbittensor.org/subtensor-api/extrinsics),
+[Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key)).
+
+- **Extrinsic** — the submitted action sent to Subtensor.
+- **Public key** — the shareable account reference that signs and identifies that submission.
+
+## Distinction from Private Key
+
+Extrinsics and the private key are related but different parts of Bittensor chain action vocabulary.
+Extrinsics name signed transactions and calls submitted to Subtensor, while the private key is the
+secret key material used to produce the signature that authorizes those submissions
+([Subtensor Extrinsics](https://docs.learnbittensor.org/subtensor-api/extrinsics),
+[Glossary: Private Key](https://docs.learnbittensor.org/resources/glossary#private-key)).
+
+- **Extrinsic** — the submitted action sent to Subtensor.
+- **Private key** — the secret that signs an extrinsic to authorize it.
+
+## Distinction from Crowdloans
+
+A crowdloan and an extrinsic relate as a funding campaign and the action it can execute. Crowdloan
+documentation describes a campaign that, on finalization, runs exactly one specified action — a call
+(an extrinsic) or a target-address transfer — chosen when the campaign is created
+([Crowdloans](https://docs.learnbittensor.org/subnets/crowdloans),
+[Crowdloan Lifecycle](https://docs.learnbittensor.org/subnets/crowdloans#crowdloan-lifecycle),
+[Subtensor Extrinsics](https://docs.learnbittensor.org/subtensor-api/extrinsics)).
+
+- **Crowdloan** — the pooled-funding campaign that triggers one finalization action.
+- **Extrinsic** — the on-chain call a campaign can execute when it finalizes.
+
+## Distinction from Runtime Action
+
+The Subtensor extrinsics reference lists runtime methods exposed as chain actions
+([Subtensor extrinsics](https://docs.learnbittensor.org/subtensor-api/extrinsics),
+[Inspecting the Chain with Polkadot.js](https://docs.learnbittensor.org/concepts/inspecting-the-chain)).
+
+A clear extrinsic example should name the requested runtime method before describing whether the
+request changed chain state, produced events, or failed validation
+([Subtensor Events](https://docs.learnbittensor.org/subtensor-api/events)).
+
+A method name identifies the action family. Fees, selected network, and surrounding chain context
+help explain how that action should be read in a particular example
+([Transaction Fees in Bittensor](https://docs.learnbittensor.org/learn/fees),
+[Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
+
+These calls begin outside the blockchain runtime, which is why Bittensor documentation names them
+extrinsics rather than internal runtime steps: the runtime checks permissions and then decides
+whether to accept the submitted action
+([Subtensor Pallets and Extrinsics](https://docs.learnbittensor.org/navigating-subtensor/subtensor-extrinsics),
+[Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor)).
+
+## Distinction from Block
+
+Extrinsics are adjacent to block and mempool vocabulary. The mempool is the pending-transaction area
+before block inclusion, while a block is the ordered chain unit that can contain accepted
+transactions ([Glossary: Mempool](https://docs.learnbittensor.org/resources/glossary#mempool),
+[Glossary: Block](https://docs.learnbittensor.org/resources/glossary#block)).
+
+This boundary keeps timing clear. An extrinsic can name the action being processed, while mempool
+and block vocabulary describe pending and included chain contexts.
+
+## Distinction from Yuma Consensus
+
+An extrinsic is a signed transaction payload a participant submits to change Bittensor chain state.
+It names the submission unit for on-chain actions, not the on-chain step that turns validator weight
+submissions into emission shares
+([Glossary: Extrinsic](https://docs.learnbittensor.org/resources/glossary#extrinsic)).
+
+Yuma Consensus is the on-chain process that converts submitted validator weights into emission
+shares after evaluation completes. Weight-setting extrinsics feed consensus inputs, but Yuma
+Consensus names the settlement mechanism rather than the extrinsic format itself
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Readers should keep submission vocabulary separate from the settlement step. Extrinsics answer what
+action is being submitted; Yuma Consensus answers how validator weights become emission shares in a
+subnet ([Glossary: Extrinsic](https://docs.learnbittensor.org/resources/glossary#extrinsic),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+- **Extrinsic** — signed transaction payload that changes chain state.
+- **Yuma Consensus** — on-chain weight aggregation that settles emissions.
+
 ## Reader Boundary
 
 Extrinsics do not name an operator guide, interface tutorial, chain-read surface, or proof that an
@@ -151,27 +262,6 @@ action succeeded ([Subtensor extrinsics](https://docs.learnbittensor.org/subtens
 
 Extrinsics identify runtime action vocabulary, while chain reads, storage, events, errors, fees,
 mempool, blocks, and network context describe neighboring parts of the system.
-
-## Calls Originate Outside the Runtime
-
-The
-[Subtensor Pallets and Extrinsics](https://docs.learnbittensor.org/navigating-subtensor/subtensor-extrinsics)
-overview explains that runtime modules expose callable functions that execute when the caller has
-the required permissions. Those calls begin outside the blockchain runtime, which is why Bittensor
-documentation names them extrinsics rather than internal runtime steps.
-
-When a participant submits one of these calls through a client interface, the request travels to the
-chain as an extrinsic. The [Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor)
-runtime then checks permissions and decides whether to accept the action
-([Subtensor extrinsics](https://docs.learnbittensor.org/subtensor-api/extrinsics)).
-
-That outside origin keeps extrinsics distinct from passive observation. Chain reads inspect public
-state without asking the runtime to process a new action, while an extrinsic names the submitted
-request itself.
-
-References:
-[Subtensor Pallets and Extrinsics](https://docs.learnbittensor.org/navigating-subtensor/subtensor-extrinsics),
-[Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor)
 
 ## The Extrinsic Catalog Follows Runtime Spec
 
@@ -215,21 +305,29 @@ References:
 [Subtensor Pallets and Extrinsics](https://docs.learnbittensor.org/navigating-subtensor/subtensor-extrinsics),
 [Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)
 
-## Network Boundary
+## Distinction from Mempool
 
-Extrinsics are interpreted inside a selected Bittensor network environment
-([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
+Extrinsics and the mempool relate as the items and the place that holds them. An extrinsic is a
+signed instruction submitted to the chain to change state, while the mempool is the staging area
+that holds submitted extrinsics until a validator includes them in a block
+([Subtensor extrinsics](https://docs.learnbittensor.org/subtensor-api/extrinsics),
+[Glossary: Mempool](https://docs.learnbittensor.org/resources/glossary#mempool),
+[Glossary: Block](https://docs.learnbittensor.org/resources/glossary#block)).
+
+- **Extrinsic** — a signed instruction submitted to change chain state.
+- **Mempool** — the staging area holding pending extrinsics before inclusion.
 
 ## Further Reading
 
 - [Subtensor extrinsics](https://docs.learnbittensor.org/subtensor-api/extrinsics)
-- [Glossary: Extrinsics](https://docs.learnbittensor.org/resources/glossary#extrinsics)
+- [Subtensor Pallets and Extrinsics](https://docs.learnbittensor.org/navigating-subtensor/subtensor-extrinsics)
 - [Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor)
+- [Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key)
 - [Transaction Fees in Bittensor](https://docs.learnbittensor.org/learn/fees)
 - [Subtensor Events](https://docs.learnbittensor.org/subtensor-api/events)
 - [Subtensor Storage](https://docs.learnbittensor.org/subtensor-api/storage)
 - [Subtensor Error Codes](https://docs.learnbittensor.org/errors)
-- [Glossary: Extrinsics](https://docs.learnbittensor.org/resources/glossary#extrinsics)
+- [Subtensor Pallets and Extrinsics](https://docs.learnbittensor.org/navigating-subtensor/subtensor-extrinsics)
 - [Glossary: Mempool](https://docs.learnbittensor.org/resources/glossary#mempool)
 - [Glossary: Block](https://docs.learnbittensor.org/resources/glossary#block)
 - [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)

@@ -18,248 +18,114 @@ infoboxRows:
 
 # Nominate
 
-To nominate is to stake TAO with a validator or delegate in Bittensor. The official
-[Nominate glossary](https://docs.learnbittensor.org/resources/glossary#nominate) describes
+To nominate is to stake TAO with a validator or delegate in Bittensor. The
+[Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate) describes
 nomination as the staking process by which TAO holders participate through validators.
 
-## Delegation Context
+## Distinction from Nominator
 
-Nominate is the action side of the nominator relationship. A nominator is the account role, while
-nomination names the act of staking TAO with the validating side of a delegation relationship.
+A nominator is the participant role that delegates TAO to a validator. Nominate is the staking
+action that attaches that support to a chosen validator hotkey
+([Glossary: Nominator](https://docs.learnbittensor.org/resources/glossary#nominator),
+[Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate)).
 
-## Staking Context
+Role vocabulary names who supplies support; nominate vocabulary names the attachment action.
 
-The official
+## Distinction from Delegation
+
+Delegation names the support relationship attaching nominated TAO to a validator hotkey. Nominate
+names the specific action that creates or increases that support
+([Glossary: Delegation](https://docs.learnbittensor.org/resources/glossary#delegation),
+[Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate)).
+
+- **Delegation** — support relationship behind a validator hotkey.
+- **Nominate** — action that stakes TAO with a chosen validator.
+
+Relationship vocabulary names ongoing support; nominate vocabulary names the attachment action
+([Glossary: Nominator](https://docs.learnbittensor.org/resources/glossary#nominator)).
+
+## Distinction from Staking
+
+Staking is the general process of attaching TAO support to a validator hotkey. Nominate is the
+glossary action label for a nominator performing that attachment to a delegate
+([Glossary: Staking](https://docs.learnbittensor.org/resources/glossary#staking),
+[Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate)).
+
+General process vocabulary and nominator-action vocabulary answer different reader questions.
+
+The
 [staking and delegation documentation](https://docs.learnbittensor.org/staking-and-delegation/delegation)
 uses delegation to describe staking TAO with validators. In Taopedia prose, nominate should be read
 as delegation vocabulary rather than as a subnet role, account count, or chain-state claim.
 
-## Validator Hotkey Context
+## Distinction from Delegate
 
-The [Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate) describes
-nomination as staking TAO on a validator's hotkey so token holders can participate in subnet
-emissions through active validators. The term names the delegation action and its validator-side
-target in staking vocabulary, distinct from the nominator account role.
+A delegate is a validator that can receive nominated stake. Nominate is the action a nominator takes
+to attach TAO to that validator hotkey
+([Glossary: Delegate](https://docs.learnbittensor.org/resources/glossary#delegate),
+[Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate)).
 
-References: [Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate),
-[Glossary: Nominator](https://docs.learnbittensor.org/resources/glossary#nominator)
+Receiving-role vocabulary and support-action vocabulary sit on opposite sides of the same delegation
+relationship.
 
-## Nomination Names a Delegation Action, Not a Role
+## Distinction from Effective Stake
 
-Nominate should not be read as a nominator account label, a validator permit, or proof that
-emissions were received. The term names the staking action of attaching TAO to a validator hotkey
+Nominate is the action of staking TAO with a chosen validator. Effective stake is the combined total
+recorded behind that validator hotkey after nomination is included
 ([Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate),
-[Glossary: Nominator](https://docs.learnbittensor.org/resources/glossary#nominator)).
+[Glossary: Effective Stake](https://docs.learnbittensor.org/resources/glossary#effective-stake)).
 
-The nominator role names who supplies delegated stake; nominate names the delegation act itself.
+Action vocabulary names support being added; effective stake vocabulary names the measured total
+once it is recorded.
 
-## Staking Documentation Covers Procedures, Not This Label
+## Distinction from Unstaking
 
-This article is a concept boundary. It does not provide staking procedures, CLI commands, or live
-chain data. Official staking and delegation documentation covers how nomination is submitted on
-chain
-([Staking and delegation documentation](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
+Unstaking withdraws delegated stake back toward the coldkey. Nominate attaches TAO support to a
+validator hotkey
+([Glossary: Unstaking](https://docs.learnbittensor.org/resources/glossary#unstaking),
+[Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate)).
 
-Readers should keep procedural claims tied to those references rather than to nominate vocabulary
-alone.
+Entry and exit are opposite directions on the same delegation path.
 
-## Nomination Applies Within a Subnet Context
+## Distinction from Yuma Consensus
 
-A netuid identifies which subnet is in scope, while nominate names the delegation action that
-supports a validator participating in that context
+Nominate names the staking action that attaches TAO support to a validator hotkey. Yuma Consensus
+settles validator weight submissions into emission shares each tempo
+([Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+- **Nominate** — attach TAO support to a validator hotkey.
+- **Yuma Consensus** — on-chain mechanism that uses validator weights to determine emission shares
+  ([Yuma Consensus: Validator emissions](https://docs.learnbittensor.org/learn/yuma-consensus#validator-emissions)).
+
+Action vocabulary names where stake is placed; Yuma vocabulary names reward settlement
+([Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
+
+## Distinction from Validator Hotkey
+
+Nominate names the delegation action of staking TAO on a validator hotkey. Validator hotkey names
+the operational key that receives that delegated support
+([Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate),
+[Glossary: Hotkey](https://docs.learnbittensor.org/resources/glossary#hotkey)).
+
+- **Nominate** — delegation action attaching TAO to a validator.
+- **Validator hotkey** — operational key receiving delegated support.
+
+Action vocabulary names the staking step; hotkey vocabulary names the destination key
+([Glossary: Delegate](https://docs.learnbittensor.org/resources/glossary#delegate)).
+
+## Distinction from Nomination Applies Within a Subnet
+
+A netuid selects which subnet context is in scope. Nominate names the delegation action supporting a
+validator inside that context
 ([Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid),
 [Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate)).
 
-A precise claim should name both the subnet context and the validator hotkey receiving delegated
-support.
+- **Netuid** — selector for which subnet market is in scope.
+- **Nominate** — delegation action attaching TAO to a validator hotkey.
 
-## Nomination Is a Chosen Staking Action
-
-Nomination names a deliberate delegation act by a TAO holder. The
-[Glossary: Nominator](https://docs.learnbittensor.org/resources/glossary#nominator) describes a
-nominator as an account that stakes TAO with validators, while nominate names the act of making that
-delegation choice.
-
-That keeps the action separate from automatic routing mechanisms. A holder chooses nomination; it is
-not the same vocabulary as autostaking or miner emission routing.
-
-The [Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate) also ties
-nomination to staking TAO on a validator hotkey so token holders can participate through active
-validators.
-
-References: [Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate),
-[Glossary: Nominator](https://docs.learnbittensor.org/resources/glossary#nominator)
-
-## Nomination Versus Unstaking
-
-Nomination adds or adjusts delegated support for a validator. Unstaking removes stake from the
-delegation model. The
-[Glossary: Unstake](https://docs.learnbittensor.org/resources/glossary#unstake) describes unstaking
-as withdrawing delegated stake.
-
-Using the right verb keeps staking prose precise. Nominate is not a synonym for unstake or transfer.
-
-Unstaking ends or reduces delegated exposure, while nomination establishes or changes which
-validator hotkey receives that delegated support.
-
-References: [Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate),
-[Glossary: Unstake](https://docs.learnbittensor.org/resources/glossary#unstake)
-
-## Nomination Versus Moving Stake
-
-Moving stake rearranges an existing delegated position between hotkeys or subnets without treating
-the action as a fresh nomination from scratch. The
-[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)
-lists moving stake alongside other stake-management operations separate from the initial delegation
-choice.
-
-Nominate therefore belongs with first-time or adjusted delegation support, while moving stake
-belongs with rearranging where an existing staked position already sits.
-
-Both verbs concern stake management, but they name different kinds of delegation changes.
-
-References:
-[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation),
-[Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate)
-
-## Relationship to Multiple Mechanisms
-
-Nomination attaches TAO support to a validator inside a subnet. The
-[Glossary](https://docs.learnbittensor.org/resources/glossary#incentive-mechanism) notes that each
-subnet has one or more incentive mechanisms.
-
-For readers, nominate still names the delegation action in staking vocabulary. That action supports
-a validator position in one subnet, which may run more than one incentive mechanism.
-
-References:
-[Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets),
-[Glossary: Incentive Mechanism](https://docs.learnbittensor.org/resources/glossary#incentive-mechanism)
-
-## Relationship to Autostaking
-
-Nominate and autostaking both result in staked TAO on a validator, but they describe different
-things. To nominate is the act of staking TAO with a validator or delegate, as the
-[Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate) describes — a
-staking action a TAO holder chooses to take. Autostaking, by the
-[Autostaking](https://docs.learnbittensor.org/miners/autostaking) documentation, is a mechanism that
-automatically routes a miner's emission proceeds into a staking position on a chosen validator.
-
-For readers, nominate names a deliberate staking action by a token holder, while autostaking names
-an automatic routing of a miner's emissions into stake. The two are not interchangeable: nomination
-is a chosen act of staking existing TAO with a validator, whereas autostaking continuously converts
-newly earned emissions into stake on a chosen validator without a separate action each time. Both
-place stake on a validator, but one is a staking action a holder takes and the other is an ongoing
-automatic mechanism.
-
-References: [Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate),
-[Autostaking](https://docs.learnbittensor.org/miners/autostaking)
-
-## Relationship to Subtensor
-
-Nominate and Subtensor are related but different parts of Bittensor chain vocabulary. Subtensor
-names Bittensor's layer 1 blockchain and system of record, while nominate names the staking action
-of attaching TAO to a validator hotkey recorded through chain-layer delegation state. The
-[Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor) describes the
-blockchain layer, and the
-[Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate) describes
-nomination as staking TAO on a validator hotkey.
-
-For readers, Subtensor names the chain layer, while nominate names the delegation action recorded on
-that layer.
-
-References: [Glossary: Subtensor](https://docs.learnbittensor.org/resources/glossary#subtensor),
-[Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate)
-
-## Relationship to Netuid
-
-Nominate and a netuid are related but different parts of Bittensor vocabulary. A netuid identifies a
-subnet on the network, while nominate names the action of staking TAO with a validator participating
-in that subnet context. The
-[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid) places netuid at the
-subnet level, and the
-[Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate) describes
-nomination as staking TAO on a validator hotkey.
-
-For readers, a netuid selects which subnet context is in scope, while nominate names the delegation
-action that supports a validator in that context.
-
-References: [Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid),
-[Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate)
-
-## Relationship to Nominator
-
-Nominate and nominator are related but different scopes in Bittensor staking vocabulary. Nominator
-names the TAO-holder account role that supplies delegated stake, while nominate names the staking
-action that attaches TAO to a validator hotkey. The
-[Glossary: Nominator](https://docs.learnbittensor.org/resources/glossary#nominator) describes a
-nominator as an account that stakes TAO on a validator hotkey, and the
-[Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate) describes
-nomination as staking TAO on a validator hotkey.
-
-For readers, nominator names the account role, while nominate names the delegation action carried
-out by that role.
-
-References: [Glossary: Nominator](https://docs.learnbittensor.org/resources/glossary#nominator),
-[Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate)
-
-## Relationship to Delegate
-
-Nominate and delegate are related but different sides of Bittensor delegation vocabulary. Nominate
-names the action of staking TAO with a validator hotkey, while delegate names the subnet validator
-role that receives that staked TAO and performs validation work. The
-[Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate) describes
-nomination as staking TAO on a validator hotkey, and the
-[Glossary: Delegate](https://docs.learnbittensor.org/resources/glossary#delegate) defines a delegate
-as a subnet validator that receives staked TAO from delegators.
-
-For readers, nominate names the supplying action, while delegate names the receiving validator role
-on the other side of that relationship.
-
-References: [Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate),
-[Glossary: Delegate](https://docs.learnbittensor.org/resources/glossary#delegate)
-
-## Relationship to Coinbase
-
-Nominate and coinbase are related but different parts of how delegated stake influences emissions.
-Nominate is the staking action that attaches a TAO holder's stake to a validator hotkey. Coinbase is
-the per-block protocol mechanism that drives TAO emission, injects TAO into emitting subnets' pool
-reserves, accumulates pending emissions, and checks epoch boundaries to trigger Yuma Consensus
-rounds. The [Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate)
-describes the staking action, and the
-[Coinbase Implementation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase)
-documentation describes the per-block emission operation.
-
-Nominating increases a validator's effective stake, which Yuma Consensus uses to weight that
-validator's influence during coinbase-triggered epoch rounds. Coinbase then distributes validator
-dividends from each epoch's emissions, and a share of those dividends flows back to nominators in
-proportion to the stake they delegated. Nominate is the action that positions stake behind a
-validator; coinbase is the mechanism that converts that validator's consensus participation into the
-emissions a nominator can ultimately share in.
-
-## Development Stage Context
-
-The
-[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction#subnet-development)
-describes subnet development as moving from localnet to testnet and then mainnet. For nominate, that
-sequence changes how readers should interpret evidence about TAO delegation and validator stake
-relationships.
-
-In localnet, nomination can be tested in an isolated environment. Stake delegated to validators in
-localnet reflects local chain configuration and does not represent production validator associations
-or real TAO.
-
-On testnet, nomination can be observed in a shared, non-production network. Testnet nomination
-affects testnet validator stake but remains separate from mainnet delegation state and real
-nominator relationships.
-
-On mainnet, nominating is a live Subtensor staking action that changes real TAO positions and
-validator stake on the production network. The
-[Staking and delegation documentation](https://docs.learnbittensor.org/staking-and-delegation/delegation)
-describes the delegation mechanics that apply on mainnet.
-
-The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
-separates mainnet, testnet, and localnet. A nomination example from one environment should not be
-read as representing validator stake or delegation associations in another environment.
+Selector vocabulary names the subnet context; nominate vocabulary names the staking action within it
+([Glossary: Nominator](https://docs.learnbittensor.org/resources/glossary#nominator)).
 
 ## Reader Boundary
 
@@ -268,39 +134,17 @@ emissions were received. In staking vocabulary it names the delegation action of
 validator hotkey ([Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate),
 [Staking and delegation documentation](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
 
-## Nomination Targets a Validator Hotkey
+## Distinction from Delegation Rewards
 
-The nominate glossary entry describes staking TAO on a validator hotkey so token holders can
-participate through active validators. That keeps the action tied to a validator-side target rather
-than to a generic account label
+Nominating and delegation rewards relate as an action and its payoff. To nominate is to assign stake
+to a validator's hotkey, while delegation rewards are the emissions a nominator subsequently earns
+from that stake, net of the validator's take
 ([Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate),
-[Glossary: Delegate](https://docs.learnbittensor.org/resources/glossary#delegate)).
+[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation),
+[Emission: Distribution](https://docs.learnbittensor.org/learn/emissions#distribution)).
 
-For readers, nomination prose should name the validator hotkey or delegation context being
-supported.
-
-## Nomination Differs From Unstaking and Moving Stake
-
-Unstaking withdraws delegated stake, while moving stake rearranges an existing position between
-hotkeys or subnets. Nominate belongs with establishing or adjusting delegation support rather than
-with those other stake-management verbs
-([Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate),
-[Glossary: Unstake](https://docs.learnbittensor.org/resources/glossary#unstake),
-[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
-
-Using the right verb keeps staking claims precise about which delegation change is being described.
-
-## Governance Role Scope
-
-Nominate language should keep the governance role being nominated visible. Governance sources
-separate proposal flow, Senate participation, and role-specific authority, so nomination claims
-should identify the body or process they affect
-([Governance Overview](https://docs.learnbittensor.org/governance),
-[Senate](https://docs.learnbittensor.org/governance/senate)).
-
-This scope prevents a nomination from sounding like completed governance approval. A nomination can
-be part of selecting or authorizing a role, while voting, approval, closure, and execution remain
-separate steps.
+- **Nominate** — the act of assigning stake to a validator's hotkey.
+- **Delegation rewards** — the emissions earned from that stake, net of validator take.
 
 ## Further Reading
 

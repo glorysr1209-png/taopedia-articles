@@ -32,22 +32,6 @@ identity reports the subnet name as Bitstarter #1, the subnet URL as https://bit
 description "A new subnet launch on Bitstarter - coming soon!", and the Discord field as
 officialneeve. It does not report a GitHub source.
 
-## Relationship to Yuma Consensus
-
-Subnet 91 is registered on Bittensor and uses
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert validator weight
-vectors into the emission shares distributed to miners and validators within the subnet each tempo.
-The [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) documentation describes
-how validator weight submissions are aggregated into consensus weights for each miner registered on
-the subnet.
-
-Because no public repository or protocol documentation is available for Subnet 91 through its live
-Finney identity, no source-backed description of how validators score miners or what weight vectors
-represent is available. The [Emission](https://docs.learnbittensor.org/learn/emissions)
-documentation describes how consensus weights determine each participant's share of the subnet's
-accumulated emission each tempo, and those mechanics apply to Subnet 91 once a source-backed
-incentive mechanism is established.
-
 ## Development Stage Context
 
 The
@@ -60,6 +44,46 @@ On mainnet, Subnet 91 is registered as the live production subnet at netuid 91. 
 [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. Participation examples or emission outcomes from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Miner and Validator Roles
+
+Subnet 91 operates under the standard Bittensor two-role structure. Miners supply the subnet's
+capability and validators evaluate those contributions and set weights. Reward distribution follows
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus).
+
+## Launch Metadata Is Not a Mechanism Spec
+
+The identity fields describe a forthcoming Bitstarter launch rather than a reproducible miner task,
+validator workflow, or scoring rule set. Readers should verify the current on-chain identity before
+relying on any description, because launch-phase metadata can change when a repository or protocol
+documentation is later registered.
+
+## No Source-Backed Scoring Claims Until Documentation Appears
+
+Until a real repository or protocol description is listed on-chain, statements about Subnet 91's
+specific weight logic or task output would be speculative. Validator weights still flow through Yuma
+Consensus to determine emissions each tempo
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+## Distinction from Yuma Consensus
+
+Subnet 91 is a Bittensor subnet at netuid 91. Yuma Consensus is the separate mechanism that converts
+validator weight submissions into emission shares each tempo
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+- **Subnet 91** — subnet market covered in this article on netuid 91.
+- **Yuma Consensus** — on-chain mechanism that uses validator weights to determine emission shares
+  ([Yuma Consensus: Validator emissions](https://docs.learnbittensor.org/learn/yuma-consensus#validator-emissions)).
+
+## Reader Boundary
+
+Subnet 91 should not be read as generic Bittensor subnet documentation, proof of an active public
+protocol, or a guarantee that Bitstarter launch metadata documents miner scoring today. Its live
+Finney identity registers Bitstarter #1 with a subnet URL and a coming-soon description, but no
+public GitHub repository or mechanism spec
+([btcli reference](https://docs.learnbittensor.org/btcli/#btcli-subnets-get-identity)).
 
 ## Further Reading
 

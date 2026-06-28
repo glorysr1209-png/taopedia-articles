@@ -85,21 +85,6 @@ Live SN47 data, including metagraph state and alpha token pool information, is a
 codebase, which is the source of truth for the evaluation signals and scoring process described
 above.
 
-## Relationship to Yuma Consensus
-
-Subnet 47 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert the
-model-quality weight vectors that validators submit into the emission shares distributed to miners
-and validators within the subnet each tempo. The linked documentation describes how validator weight
-submissions are aggregated into consensus weights for each miner registered on the subnet.
-
-In EvolAI's context, validators lock each miner's registered model revision before releasing the
-evaluation seed, then score submissions on KL divergence against a reference model, chain-of-thought
-benefit, steady improvement across rounds, and arithmetic side quests, and translate those blended
-scores into weight vectors for the subnet. The
-[Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes how those
-consensus weights determine each participant's share of the subnet's accumulated emission each
-tempo.
-
 ## Development Stage Context
 
 The
@@ -123,6 +108,48 @@ applies on the production network.
 The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. A model evaluation result or emission outcome from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Revision Locking Fixes Which Model Revision Is Scored
+
+The EvolAI README describes validators locking a miner's model revision before releasing the next
+evaluation seed
+([EvolAI README](https://raw.githubusercontent.com/openevolai/evolai/main/README.md)).
+
+That sequence ties each round's score to a specific published revision rather than a post-challenge
+swap.
+
+## KL Divergence Blends Quality, Flow, and Side Quests
+
+The same README describes validator scoring as a blend of reference-model matching (KL divergence),
+steady improvement across rounds, and small arithmetic side quests
+([EvolAI README](https://raw.githubusercontent.com/openevolai/evolai/main/README.md)).
+
+Those signals narrow the contest beyond a single leaderboard metric.
+
+## Validator Weights Still Flow Through Yuma Consensus
+
+Subnet 47 uses Yuma Consensus to convert validator weight submissions into emission shares each
+tempo ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+## Distinction from Yuma Consensus
+
+EvolAI on netuid 47 runs a subnet that runs a continuous competition to train small language models,
+scoring them against a reference model each round. That subnet scoring produces the validator
+weights Yuma Consensus later aggregates into emission shares each tempo; it does not replace Yuma's
+role in turning submitted weights into miner and validator emissions
+([EvolAI README](https://raw.githubusercontent.com/openevolai/evolai/main/README.md),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+## Reader Boundary
+
+Subnet 47 EvolAI should not be read as generic Bittensor subnet documentation, a live inference API,
+or proof that one static model snapshot wins the subnet permanently. It names one subnet's
+continuous small-language-model training competition on netuid 47
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
 
 ## Further Reading
 

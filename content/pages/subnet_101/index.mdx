@@ -55,10 +55,6 @@ validity checks whether the tag is relevant and formatted acceptably, and divers
 near-duplicate tags from the same miner. The miner's task score is then built from the submitted tag
 scores, and validator scoreboards aggregate performance across tasks for later weight calculation.
 
-References:
-[Tag101 README source](https://raw.githubusercontent.com/tag101-ai/tag101/main/README.md),
-[Subnet 101 on TaoStats](https://taostats.io/subnets/101)
-
 ## Miner and Validator Roles
 
 The two roles follow the standard Bittensor split between supplying a capability and scoring it.
@@ -77,20 +73,6 @@ Live SN101 subnet data is available on [TaoStats](https://taostats.io/subnets/10
 identity for netuid 101 publishes the subnet name (Tag101), the description "Tag101 is a Bittensor
 subnet for decentralized social post tagging", the GitHub repository
 [tag101-ai/tag101](https://github.com/tag101-ai/tag101), and the Discord handle Tag101.
-
-## Relationship to Yuma Consensus
-
-Subnet 101 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert
-the social-post tagging score weight vectors that validators submit into the emission shares
-distributed to miners and validators within the subnet each tempo. The linked documentation
-describes how validator weight submissions are aggregated into consensus weights for each miner
-registered on the subnet.
-
-In Tag101's context, validators assess miner-submitted tag sets for relevance, consensus alignment,
-validity, and diversity across social posts from X, then translate those scores into weight vectors
-for the subnet. The [Emission](https://docs.learnbittensor.org/learn/emissions) documentation
-describes how those consensus weights determine each participant's share of the subnet's accumulated
-emission each tempo.
 
 ## Development Stage Context
 
@@ -115,6 +97,54 @@ production network.
 The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. A tag scoring result or emission outcome from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Netuid 101 Identifies the Subnet On-Chain
+
+Bittensor assigns every subnet a unique numeric identifier called a netuid, and Subnet 101 is the
+subnet registered at netuid 101
+([Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)). The
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets) reference
+explains that each subnet runs its own incentive mechanism while sharing the same underlying
+Subtensor chain, so the netuid is the stable handle that distinguishes Tag101 from every other
+subnet.
+
+For a reader, this means "Subnet 101" and "netuid 101" refer to the same on-chain slot. A claim
+about Tag101 should be tied to that netuid rather than to the registered name alone, because the
+name field can be changed on-chain while the netuid stays fixed.
+
+## Distinction from Yuma Consensus
+
+Subnet 101 (Tag101) is the netuid where miners submit semantic labels for X posts and validators
+evaluate tag relevance and consensus. It names the decentralized social post tagging context, not
+the recurring settlement step that converts validator weight submissions into emission shares
+([Tag101 README source](https://raw.githubusercontent.com/tag101-ai/tag101/main/README.md),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on each subnet. It reads
+the weight matrix from eligible validators, applies clipping and bonding, and converts the result
+into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Earlier sections separate Tag101 consensus-based tag scoring, development stage boundaries, and
+netuid registration from generic subnet slots. Validators score post labels into weights; Yuma
+settles the consensus outcome from eligible submissions on netuid 101—not the tagging payload itself
+([Glossary: Weight Matrix](https://docs.learnbittensor.org/resources/glossary#weight-matrix),
+[Weight Copying](https://docs.learnbittensor.org/learn/yuma-consensus#weight-copying)).
+
+Readers should treat Subnet 101 as Tag101's social post tagging subnet, and Yuma as the
+epoch-boundary mechanism that allocates rewards from consensus while validators remain active.
+
+- **Subnet 101 (Tag101)** — decentralized social post tagging subnet.
+- **Yuma Consensus** — epoch-boundary settlement from eligible validator weights to emission shares.
+
+## Reader Boundary
+
+Subnet 101 Tag101 should not be read as generic Bittensor subnet documentation, an X or Twitter
+service, or proof that any individual label is correct. It names one decentralized social-post
+tagging subnet where miners submit labels for X posts and validators evaluate them on netuid 101
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
 
 ## Further Reading
 

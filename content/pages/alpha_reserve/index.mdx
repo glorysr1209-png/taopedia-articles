@@ -28,101 +28,119 @@ TAO reserve with a subnet-specific alpha reserve
 The term is a location label. It identifies pool-held alpha, not every alpha token associated with
 the subnet.
 
-## Pool-Side Meaning
+## Distinction from TAO Reserve
 
-Each subnet pool has two reserve sides: TAO reserve and alpha reserve
+TAO reserve and alpha reserve are the paired sides of a subnet liquidity pool. Alpha reserve names
+the subnet-token side of that pair
 ([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
 
-Alpha reserve is the subnet-alpha side of that pair. It belongs to the automated-market-maker pool
-context, while other alpha vocabulary can describe alpha outside the pool.
+Readers quoting alpha price need both reserve sides, not alpha reserve alone.
 
-That boundary keeps reserve vocabulary precise. Alpha reserve is not total subnet alpha supply and
-not the broader alpha-token category; it is the pool-held alpha side.
+## Distinction from Alpha Outstanding
 
-## Accounting Role
-
-The subnet economy can be read through TAO reserves, alpha reserves, and alpha outstanding. Alpha
-reserve is the pool-held alpha in that grouping
+Alpha outstanding names subnet alpha outside the reserve pool. Alpha reserve names pool-held alpha
+inside the paired reserves
 ([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
-[Emission](https://docs.learnbittensor.org/learn/emissions)).
+[Emission: Alpha outstanding injection](https://docs.learnbittensor.org/learn/emissions#alpha-outstanding-injection)).
 
-It is paired with the subnet's TAO reserve, while alpha outstanding is the alpha outside the reserve
-pool.
+Outstanding is outside-pool alpha; alpha reserve is pool inventory.
 
-That makes alpha reserve narrower than total alpha supply. A subnet can have alpha in reserve and
-alpha outside reserve at the same time; the reserve figure only names the pool side.
+## Distinction from Alpha Price
 
-The distinction matters because a subnet's pool is the exchange context for staking TAO into that
-subnet's alpha token. Reserve language is therefore about pool accounting rather than a general
-supply label
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+Alpha price is the TAO-denominated quote derived from TAO reserve divided by alpha reserve. Alpha
+reserve names the pool-held alpha quantity in that quote
+([Understanding Subnets: Price/Rate of Alpha Tokens](https://docs.learnbittensor.org/subnets/understanding-subnets#pricerate-of-alpha-tokens)).
 
-## Emissions and Injection
+The reserve is inventory; alpha price is the reading of that paired state.
 
-Alpha reserve injection adds alpha to the reserve side of the pool
-([Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection)).
+## Distinction from Slippage
 
-That separates reserve-side alpha from alpha allocated outside the pool. Alpha reserve injection
-supports the pool side of subnet tokenomics, while outside-pool alpha belongs to other emission
-contexts.
+Slippage names the received-amount gap when conversions move paired reserves. Alpha reserve names
+the pool-held alpha side those moves interact with
+([Understanding Slippage](https://docs.learnbittensor.org/learn/slippage)).
 
-In the emissions overview, the injection stage adds TAO to a subnet's TAO reserve, adds alpha to the
-subnet's alpha reserve, and sets aside alpha for alpha outstanding
-([Emission](https://docs.learnbittensor.org/learn/emissions)).
+Slippage is a conversion outcome; alpha reserve is pool-side inventory.
 
-That split keeps the pool's reserve growth separate from the alpha later distributed outside the
-pool. Both are subnet alpha context, but they answer different questions.
+## Distinction from Liquidity Positions
 
-## Reserve Vocabulary
+Liquidity positions are range-based depth commitments inside a subnet pool. Alpha reserve names the
+pool-held alpha inventory those positions interact with
+([User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)).
 
-Alpha reserve and alpha outstanding describe subnet alpha by location. Alpha reserve is pool-held
-alpha; alpha outstanding is alpha outside the reserve context
-([Emission](https://docs.learnbittensor.org/learn/emissions),
-[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+A position is a provider commitment; alpha reserve is the pool quantity side.
 
-This distinction prevents pool-reserve statements from being read as total-alpha statements. The
-same subnet asset can appear in reserve-side and outside-reserve contexts, but those contexts are
-not interchangeable.
+## Distinction from Protocol Alpha
 
-Protocol alpha is related to reserve injection, but it is not the same term. Protocol alpha refers
-to alpha gathered by the protocol during reserve-injection activity, while alpha reserve is the
-pool-held alpha side itself
+Protocol alpha is subnet alpha accumulated by the Bittensor protocol during reserve injection
 ([Glossary: Protocol Alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha)).
 
-## Liquidity Position Boundary
+Alpha reserve names pool-held alpha inventory; protocol alpha names protocol-attributed alpha.
 
-Alpha reserve names the pool-held alpha side, not an individual user's liquidity position. User
-liquidity positions describe how liquidity is placed around the subnet pool, while alpha reserve is
-the reserve quantity inside the paired TAO-and-alpha pool
-([User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions),
-[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+Protocol-alpha statements and alpha-reserve statements both need a netuid, but they name different
+accounting categories on that subnet.
 
-That boundary keeps pool accounting separate from participation strategy. A liquidity position can
-interact with the pool, but the alpha reserve term still refers to the pool-side alpha amount rather
-than to one user's chosen range or position.
+## Distinction from Arbitrage
 
-## Price Context
+Arbitrage is profit-seeking trading that acts on a price gap between venues. Alpha reserve names
+pool-held alpha whose ratio to TAO reserve sets the pool quote
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)).
 
-Alpha-token price is the ratio of TAO in reserve to alpha in reserve. Alpha reserve is the alpha
-side of that relationship
+Reserve vocabulary describes pool state; arbitrage vocabulary describes gap-closing trading.
+
+Readers should not treat pool inventory movement as proof that arbitrage occurred on its own.
+
+## Distinction from Alpha Tokens
+
+Alpha tokens and alpha reserve name an asset and the pool-held side of it. Alpha tokens are the
+subnet-specific asset more broadly, including participant-held alpha, while alpha reserve is the
+alpha held inside the subnet's pool used in conversion math
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection)).
+
+Asset vocabulary names the subnet token broadly; alpha reserve vocabulary names the pool inventory
+side used in staking conversions and price quotes.
+
+- **Alpha tokens** — the subnet asset broadly, including participant-held alpha.
+- **Alpha reserve** — the alpha held inside the subnet pool.
+
+## Distinction from Yuma Consensus
+
+Alpha reserve is the alpha held inside a subnet pool for staking conversions and price quotes. It
+names pool inventory used in Dynamic TAO math, not the recurring settlement step that converts
+validator weight submissions into emission shares
+([Glossary: Alpha Reserve](https://docs.learnbittensor.org/resources/glossary#alpha-reserve),
+[Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on each subnet. It reads
+the weight matrix from eligible validators, applies clipping and bonding, and converts the result
+into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Earlier sections separate alpha reserve from general alpha tokens and from protocol alpha. Pool
+inventory supports conversion quotes; Yuma settles evaluation signals from eligible validators on
+that netuid—not the reserve balance itself
 ([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
 
-That does not make alpha reserve the whole economic value of a subnet. It means the reserve-side
-alpha is the pool quantity used when explaining the subnet's alpha price.
+Readers should treat alpha reserve as pool-inventory vocabulary on one netuid, and Yuma as the
+epoch-boundary mechanism that allocates rewards from consensus while validators remain active.
 
-When a statement is about market-cap-style supply or total stake, alpha outstanding also matters.
-When a statement is about reserve ratio or pool liquidity, alpha reserve is the more precise term.
+- **Alpha reserve** — alpha held inside the subnet pool.
+- **Yuma Consensus** — epoch-boundary settlement from eligible validator weights to emission shares.
 
-## Slippage Boundary
+## Distinction from Price
 
-Slippage depends on how a trade interacts with the subnet pool's reserve balances. Alpha reserve is
-one side of that pool state, while slippage names the price movement that can occur as a trade
-changes the reserve ratio
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
-[Understanding Slippage](https://docs.learnbittensor.org/learn/slippage)).
+Alpha reserve names the alpha side of the pool reserve ratio. Price names the broader market quote
+relationship between TAO and alpha in the pool
+([Glossary: Alpha Reserve](https://docs.learnbittensor.org/resources/glossary#alpha-reserve),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
 
-That keeps the terms adjacent but distinct. Alpha reserve names the pool-held alpha quantity;
-slippage describes execution impact around trades through the pool.
+- **Alpha reserve** — pool-held alpha quantity in conversion math.
+- **Price** — ratio quote derived from paired pool reserves.
+
+Inventory vocabulary and quote vocabulary answer different pool-accounting questions
+([Emission](https://docs.learnbittensor.org/learn/emissions)).
 
 ## Reader Boundary
 
@@ -135,54 +153,12 @@ When the focus is the paired TAO side, TAO reserve is more precise. When the foc
 the pool, alpha outstanding is more precise. When the focus is the broader tokenomics system,
 Dynamic TAO is more precise.
 
-## Environment Boundary
-
-Bittensor separates mainnet, testnet, and localnet environments. Alpha-reserve examples from one
-environment should not be treated as evidence for another because subnet pools, reserve values, and
-emission conditions can differ
-([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
-[Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)).
-
-Localnet examples are isolated development examples. Testnet examples are shared non-production
-examples. Mainnet alpha-reserve interpretation concerns production Dynamic TAO behavior.
-
-## Alpha Injection Tracks TAO to Preserve Pool Price
-
-Official
-[Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection)
-documentation explains that alpha is injected in proportion to TAO injection so subnet pool price
-does not change from reserve growth alone. On a subnet such as netuid 1, alpha reserve therefore
-grows with paired TAO reserve movement rather than as an unrelated supply label.
-
-That pairing keeps reserve-side accounting coherent. Alpha reserve names the pool-held alpha
-quantity; injection rules describe how it changes alongside TAO reserve updates.
-
-## Reserve Ratio Defines Alpha Price
-
-[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets) describes a
-subnet's [alpha](https://docs.learnbittensor.org/resources/glossary#alpha) price as the ratio of TAO
-in reserve to alpha in reserve. Alpha reserve is the alpha side of that relationship, so price
-statements on netuid 1 should name both reserve sides rather than alpha reserve alone.
-
-When prose discusses slippage or staking conversions, the same paired reserves move together through
-pool activity ([Understanding Slippage](https://docs.learnbittensor.org/learn/slippage)).
-
-## Staking Conversions Move the Paired Reserves
-
-[Understanding Slippage](https://docs.learnbittensor.org/learn/slippage) describes staking and
-unstaking as conversions that pass through subnet pool reserves. Those actions therefore change the
-TAO and alpha reserve balances that define alpha price on a subnet such as netuid 1, even when the
-focus is delegation rather than a discretionary swap.
-
-Alpha reserve vocabulary stays on the pool-accounting side; staking vocabulary names participant
-actions that can shift the reserves holding that alpha.
-
 ## Further Reading
 
 - [Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)
 - [Emission: Alpha reserve injection](https://docs.learnbittensor.org/learn/emissions#alpha-reserve-injection)
 - [Emission](https://docs.learnbittensor.org/learn/emissions)
-- [Glossary: Alpha Reserve](https://docs.learnbittensor.org/resources/glossary#alpha-reserve)
+- [Understanding Subnets: Liquidity pools](https://docs.learnbittensor.org/subnets/understanding-subnets#liquidity-pools)
 - [Glossary: Protocol Alpha](https://docs.learnbittensor.org/resources/glossary#protocol-alpha)
 - [Understanding Slippage](https://docs.learnbittensor.org/learn/slippage)
 - [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)

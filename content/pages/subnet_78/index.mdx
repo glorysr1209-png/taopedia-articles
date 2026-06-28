@@ -66,10 +66,6 @@ can be measured on whether it spoke the right words, whether the requested trait
 and whether the result sounded natural. The article's three scoring dimensions map to those
 source-described task and evaluation stages.
 
-References:
-[Vocence scoring source](https://raw.githubusercontent.com/vocence-78/vocence/master/docs/scoring.md),
-[Vocence README source](https://raw.githubusercontent.com/vocence-78/vocence/master/README.md)
-
 ## Scoring Context
 
 The scoring docs also describe cross-validator aggregation for weight setting. Validators generate
@@ -100,23 +96,6 @@ repository. Live SN78 data is available on [TaoStats](https://taostats.io/subnet
 details in this article are tied to the public README and scoring documentation rather than to live
 identity fields.
 
-## Relationship to Yuma Consensus
-
-Subnet 78 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert the
-voice-quality weight vectors that validators submit into the emission shares distributed to miners
-and validators within the subnet each tempo. The
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) documentation describes how
-validator weight submissions are aggregated into consensus weights for each miner registered on the
-subnet.
-
-In Vocence's context, validators send a shared set of evaluation prompts to each miner's model,
-score the returned audio on content accuracy, audio naturalness, and adherence to the requested
-voice traits, and aggregate scores across recent validator evidence before submitting weight
-vectors. The winner-takes-all ranking rewards consistent high performance on all three scoring
-dimensions. The [Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes
-how those consensus weights determine each participant's share of the subnet's accumulated emission
-each tempo.
-
 ## Development Stage Context
 
 The
@@ -129,6 +108,51 @@ On mainnet, Subnet 78 is registered as the live production subnet at netuid 78. 
 [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. Participation examples or emission outcomes from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Distinction from Yuma Consensus
+
+Subnet 78 (Vocence) is the netuid where miners build prompt-based text-to-speech models scored on
+accuracy, quality, and voice match. It names the voice-intelligence evaluation context, not the
+recurring settlement step that converts validator weight submissions into emission shares
+([Vocence README source](https://raw.githubusercontent.com/vocence-78/vocence/master/README.md),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on each subnet. It reads
+the weight matrix from eligible validators, applies clipping and bonding, and converts the result
+into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Earlier sections separate Vocence prompt-to-speech scoring, miner-visible prompts, and development
+stage boundaries from generic subnet registration. Validators score audio outputs into weights; Yuma
+settles the consensus outcome from eligible submissions on netuid 78—not the TTS model payload
+itself ([Glossary: Weight Matrix](https://docs.learnbittensor.org/resources/glossary#weight-matrix),
+[Weight Copying](https://docs.learnbittensor.org/learn/yuma-consensus#weight-copying)).
+
+Readers should treat Subnet 78 as Vocence's voice-intelligence subnet, and Yuma as the
+epoch-boundary mechanism that allocates rewards from consensus while validators remain active.
+
+- **Subnet 78 (Vocence)** — voice-intelligence text-to-speech subnet.
+- **Yuma Consensus** — epoch-boundary settlement from eligible validator weights to emission shares.
+
+## Reader Boundary
+
+Subnet 78 Vocence should not be read as generic Bittensor subnet documentation, a general voice
+cloning service, or a guarantee that any one audio clip implies stable long-term model quality. It
+names one subnet’s prompt-to-speech evaluation market, where validators score miner models on
+content accuracy, audio naturalness, and adherence to requested voice traits under shared evaluation
+prompts
+([Vocence README source](https://raw.githubusercontent.com/vocence-78/vocence/master/README.md),
+[Vocence scoring source](https://raw.githubusercontent.com/vocence-78/vocence/master/docs/scoring.md)).
+
+The scoring docs also separate miner-visible prompts from validator scoring tables. Miners receive a
+natural-language voice instruction and text to speak, while validators retain structured trait
+fields extracted from source audio to measure adherence and naturalness. That boundary ties rewards
+to following user-like prompts rather than to optimizing for hidden scoring fields alone.
+
+Validator weights still flow through Yuma Consensus to determine emissions at the epoch boundary
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
 
 ## Further Reading
 

@@ -79,24 +79,6 @@ The codebase is maintained in the [taos-im/sn-79](https://github.com/taos-im/sn-
 SN79 data is available on [TaoStats](https://taostats.io/subnets/79). The mechanism details in this
 article are tied to the public README rather than to live identity fields.
 
-## Relationship to Yuma Consensus
-
-Subnet 79 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert the
-trading-performance weight vectors that validators submit into the emission shares distributed to
-miners and validators within the subnet each tempo. The
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) documentation describes how
-validator weight submissions are aggregated into consensus weights for each miner registered on the
-subnet.
-
-In MVTRX's context, validators maintain the τaos market simulator, push evolving market state to
-miners, execute miners' trading instructions inside the simulation, and score each agent on
-risk-adjusted performance across many simulated market scenarios. Miners that trade actively and
-efficiently score higher than passive or slow strategies. Validators submit weight vectors
-reflecting those per-agent performance scores. The
-[Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes how those
-consensus weights determine each participant's share of the subnet's accumulated emission each
-tempo.
-
 ## Development Stage Context
 
 The
@@ -109,6 +91,61 @@ On mainnet, Subnet 79 is registered as the live production subnet at netuid 79. 
 [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. Participation examples or emission outcomes from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Simulation Scores Reflect In-Simulator Performance
+
+The README evaluates miners on intraday Kappa-3-style risk-adjusted measures together with a
+requirement to maintain sufficient cumulative round-trip trading volume. Miners must also respond
+within a reasonable timeframe because slower responses are executed later in the simulated market.
+Readers should treat rewarded performance as strategy quality inside the τaos simulation
+environment, not as audited returns from a production trading venue.
+
+## Latency and Market Impact Stay Inside the Simulator
+
+Miner instructions are processed like orders on a simulated exchange, interacting with background
+agents and other miners so market impact is part of the score. That design supports research and
+strategy development on detailed order-book data, but it does not by itself establish that any
+strategy would perform the same way outside the subnet's simulation parameters.
+
+## Distinction from Yuma Consensus
+
+Subnet 79 (MVTRX) is the netuid where miners run trading-strategy agents in a simulated market and
+validators score risk-adjusted performance inside the τaos environment. It names the
+market-simulation research context, not the recurring settlement step that converts validator weight
+submissions into emission shares
+([taos-im/sn-79 README](https://raw.githubusercontent.com/taos-im/sn-79/main/README.md),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on each subnet. It reads
+the weight matrix from eligible validators, applies clipping and bonding, and converts the result
+into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Earlier sections separate MVTRX simulation scoring, latency and market-impact rules, and development
+stage boundaries from generic subnet registration. Validators score strategy performance into
+weights; Yuma settles the consensus outcome from eligible submissions on netuid 79—not the trading
+agent payload itself
+([Glossary: Weight Matrix](https://docs.learnbittensor.org/resources/glossary#weight-matrix),
+[Weight Copying](https://docs.learnbittensor.org/learn/yuma-consensus#weight-copying)).
+
+Readers should treat Subnet 79 as MVTRX's market-simulation subnet, and Yuma as the epoch-boundary
+mechanism that allocates rewards from consensus while validators remain active.
+
+- **Subnet 79 (MVTRX)** — market-simulation trading-strategy subnet.
+- **Yuma Consensus** — epoch-boundary settlement from eligible validator weights to emission shares.
+
+Validator weights still flow through Yuma Consensus to determine emissions at the epoch boundary
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+## Reader Boundary
+
+Subnet 79 MVTRX should not be read as generic Bittensor subnet documentation, proof of live exchange
+trading profits, or a substitute for the project's simulator documentation. The public
+[MVTRX README source](https://raw.githubusercontent.com/taos-im/sn-79/main/README.md) describes
+miners as trading agents inside an agent-based market simulation scored on risk-adjusted performance
+metrics.
 
 ## Further Reading
 

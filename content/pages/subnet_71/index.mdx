@@ -35,9 +35,10 @@ end-to-end. Person-level contact details are out of scope for the Model Competit
 layered on by Fulfillment miners.
 
 Independent validators evaluate both tracks with the same scoring pipeline, judging results on ICP
-fit, data accuracy, and the quality of intent evidence, and set weights on-chain from those scores.
-The README notes that fabricated or mismatched evidence is penalized, so that scoring rewards
-genuine, verifiable signals.
+fit, data accuracy, and the quality of intent evidence, and set weights on-chain from those scores,
+which feed through [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) into
+per-tempo [emissions](https://docs.learnbittensor.org/learn/emissions). The README notes that
+fabricated or mismatched evidence is penalized, so that scoring rewards genuine, verifiable signals.
 
 ## Evidence Quality Context
 
@@ -81,23 +82,6 @@ Live SN71 subnet data is available on [TaoStats](https://taostats.io/subnets/71)
 lead-generation, evidence-quality, and data-boundary details in this article come from public
 Leadpoet materials rather than from live identity fields.
 
-## Relationship to Yuma Consensus
-
-Subnet 71 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert the
-lead-quality weight vectors that validators submit into the emission shares distributed to miners
-and validators within the subnet each tempo. The
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) documentation describes how
-validator weight submissions are aggregated into consensus weights for each miner registered on the
-subnet.
-
-In Leadpoet's context, independent validators evaluate miner submissions across the Model
-Competition and Fulfillment tracks, scoring results on ICP fit, data accuracy, and the quality of
-intent evidence. Fabricated or mismatched evidence is penalized, so weight vectors reflect genuine,
-verifiable lead quality rather than volume alone. The
-[Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes how those
-consensus weights determine each participant's share of the subnet's accumulated emission each
-tempo.
-
 ## Development Stage Context
 
 The
@@ -110,6 +94,31 @@ On mainnet, Subnet 71 is registered as the live production subnet at netuid 71. 
 [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. Participation examples or emission outcomes from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Distinction from Yuma Consensus
+
+Leadpoet on netuid 71 runs a decentralized AI sales-agent subnet for lead generation, where miners
+surface companies and enriched leads matching a buyer's profile and validators score them on fit,
+accuracy, and intent evidence. That subnet scoring produces the validator weights Yuma Consensus
+later aggregates into emission shares each tempo; it does not replace Yuma's role in turning
+submitted weights into miner and validator emissions
+([Leadpoet README source](https://raw.githubusercontent.com/leadpoet/leadpoet/main/README.md),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[emissions](https://docs.learnbittensor.org/learn/emissions),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+## Reader Boundary
+
+Subnet 71 Leadpoet should not be read as generic Bittensor subnet documentation, a CRM or
+outbound-email service, or a guarantee that any lead will convert. It names one subnet's
+decentralized AI sales-agent market — miners surface companies and enriched leads matching a buyer
+profile and validators score them on fit, accuracy, and intent evidence — on netuid 71
+([Leadpoet repository](https://github.com/leadpoet/leadpoet),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
+
+A miner's reward reflects validator-scored fit, accuracy, and intent evidence of the surfaced leads,
+not sales outcomes from contacting them ([Leadpoet site — leadpoet.com](https://leadpoet.com)).
 
 ## Further Reading
 

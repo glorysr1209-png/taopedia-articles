@@ -36,8 +36,10 @@ track model metadata, queue state, and scores.
 
 Validators perform the on-chain weight-setting role. The validator guide says evaluation and scoring
 run in backend services, while the validator service fetches the latest normalized weights, applies
-the burn mechanism, and submits weights to Bittensor. This is the subnet-specific form of the
-broader Mining and Validating pattern in Bittensor.
+the burn mechanism, and submits weights to Bittensor, where
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) converts them into per-tempo
+[emissions](https://docs.learnbittensor.org/learn/emissions). This is the subnet-specific form of
+the broader Mining and Validating pattern in Bittensor.
 
 ## Challenger Queue Context
 
@@ -94,21 +96,6 @@ reproduce the chain identity fields with the Bittensor CLI command documented in
 That Finney identity reports the subnet name as Affine, the subnet URL as www.affine.io, and the
 GitHub repo as AffineFoundation/affine.
 
-## Relationship to Yuma Consensus
-
-Subnet 120 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert
-the challenger-contest weight vectors that validators submit into the emission shares distributed to
-miners and validators within the subnet each tempo. The
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) documentation describes how
-validator weight submissions are aggregated into consensus weights for each miner registered on the
-subnet.
-
-In Affine's context, validators fetch the normalized weights produced by the backend contest
-evaluation, apply the burn mechanism, and submit those weight vectors to the subnet. The
-[Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes how those
-consensus weights determine each participant's share of the subnet's accumulated emission each
-tempo.
-
 ## Development Stage Context
 
 The
@@ -133,6 +120,39 @@ the mechanism that applies on the production network.
 The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. A challenger contest result or emission outcome from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Netuid 120 Identifies the Subnet On-Chain
+
+Bittensor assigns every subnet a unique numeric identifier called a netuid, and Subnet 120 is the
+subnet registered at netuid 120
+([Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)). The
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets) reference
+explains that each subnet runs its own incentive mechanism while sharing the same underlying
+Subtensor chain, so the netuid is the stable handle that distinguishes Affine from every other
+subnet.
+
+For a reader, this means "Subnet 120" and "netuid 120" refer to the same on-chain slot. A claim
+about Affine should be tied to that netuid rather than to the registered name alone, because the
+name field can be changed on-chain while the netuid stays fixed.
+
+## Distinction from Yuma Consensus
+
+Affine on netuid 120 runs a reasoning-mining subnet where miners submit model revisions and
+challengers compete against the current champion across evaluation environments. That subnet scoring
+produces the validator weights Yuma Consensus later aggregates into emission shares each tempo; it
+does not replace Yuma's role in turning submitted weights into miner and validator emissions
+([Affine README](https://raw.githubusercontent.com/AffineFoundation/affine-cortex/main/README.md),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[emissions](https://docs.learnbittensor.org/learn/emissions),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+## Reader Boundary
+
+Subnet 120 Affine should not be read as generic Bittensor subnet documentation, mining-profitability
+advice, or a substitute for the subnet's own primary sources. It names the on-chain subnet
+registered at netuid 120 under the identity "Affine"
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
 
 ## Further Reading
 

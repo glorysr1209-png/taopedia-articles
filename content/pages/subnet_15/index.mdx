@@ -65,9 +65,6 @@ cannot score well by producing persuasive prose alone; it has to use product inf
 that matches the requested shopping goal. The benchmark therefore treats the agent as a commerce
 workflow participant, not only as a text generator.
 
-References: [ORO repository](https://github.com/ORO-AI/oro),
-[ShoppingBench paper](https://arxiv.org/abs/2508.04266)
-
 ## Race Evaluation Context
 
 The [ORO architecture docs](https://docs.oroagents.com/docs/architecture) describe a two-phase
@@ -79,9 +76,6 @@ For a reader, that explains the role of the challenger threshold described in th
 The threshold is not just a leaderboard decoration; it controls which agents are strong enough to
 enter the race. The hidden race set then tests whether that strength carries beyond the visible
 qualifying tasks, which helps separate general shopping-agent performance from narrow overfitting.
-
-References: [ORO architecture docs](https://docs.oroagents.com/docs/architecture),
-[ORO repository](https://github.com/ORO-AI/oro)
 
 ## Participating as a Miner
 
@@ -113,23 +107,6 @@ ORO is registered at netuid 15 on Bittensor with 256 neurons, verifiable via
 [ORO-AI/oro](https://github.com/ORO-AI/oro) and the project site is
 [oroagents.com](https://oroagents.com).
 
-## Relationship to Yuma Consensus
-
-Subnet 15 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to aggregate
-the weight vectors that multiple validators submit after independently benchmarking each miner agent
-into the per-block TAO emissions distributed across the miner set. The
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) documentation describes how
-validator weight submissions are processed to produce consensus weights for each miner registered on
-the subnet.
-
-In ORO's context, multiple validators evaluate each shopping agent independently to prevent
-collusion and ensure scores reflect genuine performance. Validators run agents through qualifying
-and race evaluation stages, score them on prediction accuracy, format compliance, and field-matching
-precision, and submit the resulting weight vectors. Yuma Consensus aggregates those weight
-submissions across the validator set. Because scoring is objective — each answer can be verified
-against ground-truth fields — the consensus mechanism primarily reconciles differences in which
-hidden test cases each validator ran against the agent during that epoch.
-
 ## Development Stage Context
 
 The
@@ -155,6 +132,88 @@ The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-netw
 separates mainnet, testnet, and localnet. A shopping-agent benchmark result or emission outcome from
 one environment should not be read as representing production subnet performance in another
 environment.
+
+## Miner and Validator Roles
+
+Subnet 15 operates under the standard Bittensor two-role structure. Miners supply the subnet's
+capability and validators evaluate those contributions and set weights. Reward distribution follows
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus).
+
+## ShoppingBench Tasks Define the Evaluation Surface
+
+The ORO repository describes ShoppingBench as a curated dataset of real e-commerce products against
+which agents are scored for recommendation accuracy
+([ORO repository](https://github.com/ORO-AI/oro)).
+
+Readers should evaluate miner output against benchmark task fields rather than as generic chat
+quality.
+
+## Hidden Race Problems Test Generalization
+
+ORO architecture docs describe qualifying tasks and hidden race-stage problems that separate general
+shopping-agent performance from narrow overfitting
+([ORO architecture docs](https://docs.oroagents.com/docs/architecture)).
+
+A strong qualifying score alone does not prove success on the hidden race set.
+
+## Validator Weights Still Flow Through Yuma Consensus
+
+Subnet 15 uses Yuma Consensus to aggregate independent validator weight submissions into emission
+shares each tempo ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+## Distinction from Dynamic TAO
+
+Subnet 15 (ORO) is one subnet market inside Bittensor's broader Dynamic TAO context. Dynamic TAO
+names the protocol setting where subnet-level alpha and TAO interact across subnet markets; this
+article covers autonomous shopping-agent benchmarking rather than the full tokenomics model
+([Emission](https://docs.learnbittensor.org/learn/emissions),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+- **Subnet 15 (ORO)** — subnet market covered in this article.
+- **Dynamic TAO** — protocol context for subnet markets, alpha, and TAO interaction.
+
+## Distinction from Yuma Consensus
+
+ORO on netuid 15 is an autonomous shopping-agent benchmark where miners submit agents scored against
+ShoppingBench product tasks and hidden race-stage problems. That benchmark-evaluation vocabulary
+names how ORO measures shopping-agent quality on netuid 15, not the on-chain step that turns
+validator weight submissions into emission shares each tempo
+([ORO repository](https://github.com/ORO-AI/oro),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on the selected netuid. It
+reads the weight matrix from eligible validators, applies clipping and bonding, and converts the
+result into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Earlier sections separate ShoppingBench qualifying tasks from hidden race problems that test
+generalization. Validators score recommendation accuracy against curated e-commerce product fields
+rather than generic chat quality; Yuma aggregates the weight signals that flow from that benchmark
+path ([ORO architecture docs](https://docs.oroagents.com/docs/architecture),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+A strong qualifying score alone does not prove success on the hidden race set, so evaluation context
+stays upstream of settlement. Yuma still credits emissions from included validator weights on netuid
+15 once the tempo closes ([oroagents.com](https://oroagents.com),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Readers should treat ORO as the shopping-agent benchmark protocol on netuid 15, and Yuma Consensus
+as the recurring mechanism that allocates rewards from validator weights each tempo.
+
+- **Subnet 15 (ORO)** — ShoppingBench-scored autonomous shopping-agent subnet.
+- **Yuma Consensus** — epoch-boundary settlement from validator weights to emission shares on a task
+  subnet
+  ([Yuma Consensus: Validator emissions](https://docs.learnbittensor.org/learn/yuma-consensus#validator-emissions)).
+
+## Reader Boundary
+
+Subnet 15 ORO should not be read as generic Bittensor subnet documentation, a guarantee of purchase
+recommendations on live commerce sites, or proof that every agent format scores the same way. It
+names one subnet's autonomous shopping-agent benchmark on netuid 15
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
 
 ## Further Reading
 

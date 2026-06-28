@@ -21,35 +21,14 @@ infoboxRows:
 # Public Key
 
 A public key is the shareable side of a cryptographic keypair in Bittensor wallet-key terminology.
-The official [Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key)
-describes it as publicly available key material used for verifying signatures, encrypting messages,
-and identifying accounts in the Bittensor network.
-
-## Keypair Context
-
-Public keys are read together with private keys. The public side can be shared for account reference
-or verification, while the
-[Glossary: Private Key](https://docs.learnbittensor.org/resources/glossary#private-key) describes
-the private side as the protected component used to authorize transactions and operations.
-
-This distinction keeps public key from being treated as a secret. It is still part of the same
-cryptographic keypair vocabulary, but it has a different role from private signing material.
-
-## Wallet-Key Context
-
-In Bittensor, public keys belong to wallet-key terminology rather than naming a separate network
-role or token. The
-[Glossary: EdDSA Cryptographic Keypairs](https://docs.learnbittensor.org/resources/glossary#eddsa-cryptographic-keypairs)
-connects public and private key pairs with coldkeys and hotkeys, which are Bittensor wallet-key
-roles.
-
-For readers, the useful point is structural: a public key is part of the wallet-key system used to
-identify and verify, not a staking position, subnet role, or balance.
+The [Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key) describes
+it as publicly available key material used for verifying signatures, encrypting messages, and
+identifying accounts in the Bittensor network.
 
 ## Signature Verification Role
 
-The official [Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key)
-describes public key material as used for verifying signatures on Bittensor network activity. That
+The [Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key) describes
+public key material as used for verifying signatures on Bittensor network activity. That
 verification role is separate from private-key authorization: the public side confirms which key
 pair an account reference belongs to, while the private side actually signs submissions.
 
@@ -57,24 +36,6 @@ In Bittensor, a public key is used for verification and identification; it is no
 and does not authorize signing. The matching private key is the protected signing material
 ([Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key),
 [Glossary: Private Key](https://docs.learnbittensor.org/resources/glossary#private-key)).
-
-References: [Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key),
-[Glossary: Private Key](https://docs.learnbittensor.org/resources/glossary#private-key)
-
-## EdDSA Keypair Format
-
-Bittensor wallet keys are discussed through EdDSA cryptographic keypairs in official glossary
-wording. The
-[Glossary: EdDSA Cryptographic Keypairs](https://docs.learnbittensor.org/resources/glossary#eddsa-cryptographic-keypairs)
-connects those pairs to coldkeys and hotkeys, which are the operational wallet roles participants
-use for funds control and subnet actions.
-
-For readers, public key names the shareable half of that pair format. Coldkey and hotkey names are
-role labels built on top of the underlying keypair vocabulary rather than replacements for it.
-
-References:
-[Glossary: EdDSA Cryptographic Keypairs](https://docs.learnbittensor.org/resources/glossary#eddsa-cryptographic-keypairs),
-[Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key)
 
 ## Identification Without Authorization
 
@@ -85,107 +46,6 @@ the protected component used to authorize transactions and operations on the net
 
 That split helps readers keep shareable reference material separate from protected signing material
 when reading wallet-security documentation alongside key vocabulary.
-
-References: [Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key),
-[Glossary: Private Key](https://docs.learnbittensor.org/resources/glossary#private-key)
-
-## Relationship to Wallet Addresses
-
-Wallet addresses are related but not identical. The
-[Glossary: Wallet Address](https://docs.learnbittensor.org/resources/glossary#wallet-address)
-describes a wallet address as a public-key-derived identifier used as a TAO destination. The
-[Glossary: SS58 Encoded](https://docs.learnbittensor.org/resources/glossary#ss58-encoded) describes
-SS58 encoded values as compact representations of those public-key-derived addresses.
-
-This means public key is the cryptographic keypair concept, while wallet address and SS58 encoded
-describe address representation and destination context.
-
-## Relationship to Address Poisoning Scams
-
-Public keys are the keypair material that wallet addresses are derived from, which is why two
-different addresses can share display characteristics. The
-[Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key) describes a
-public key as shareable material used for account reference, and the
-[Bittensor address-poisoning guide](https://docs.learnbittensor.org/keys/address-poisoning-scams)
-warns that similar-looking addresses can appear familiar during routine wallet use.
-
-For readers, a public key names the shareable keypair material, while address poisoning names the
-risk that a lookalike derived address gets treated as the intended destination. Each public key
-produces its own address, but those addresses can still look similar enough in abbreviated form to
-mislead a user.
-
-References: [Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key),
-[Address Poisoning Scams guide](https://docs.learnbittensor.org/keys/address-poisoning-scams)
-
-## Reader Boundary
-
-Public key should not be read as a recovery phrase, a private key, or a complete wallet by itself.
-It is a shareable public component used in identification and verification context. This article
-does not describe how to create, store, recover, rotate, or use wallet keys.
-
-## Relationship to Private Key
-
-Public key and private key are related but different sides of Bittensor cryptographic keypair
-vocabulary. A public key is shareable material used for verification and account reference, while a
-private key is the protected component used to authorize transactions and operations. The
-[Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key) describes the
-public side of the pair, and the
-[Glossary: Private Key](https://docs.learnbittensor.org/resources/glossary#private-key) describes
-the private side as protected authorization material.
-
-For readers, public key names the shareable pair side, while private key names the protected side
-that must remain secret because it authorizes activity.
-
-References: [Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key),
-[Glossary: Private Key](https://docs.learnbittensor.org/resources/glossary#private-key)
-
-## Relationship to Coldkeys
-
-Public key and coldkey are related but different scopes in Bittensor wallet-key vocabulary. Public
-key names the shareable side of a cryptographic keypair, while coldkey names the security-sensitive
-wallet key that controls TAO and stake. The
-[Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key) describes
-public key as shareable key material, and the
-[Glossary: Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey) describes the
-coldkey as the key that controls TAO and stake.
-
-For readers, public key names the keypair reference concept, while coldkey names the specific wallet
-role that uses protected key material to control funds and stake.
-
-References: [Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key),
-[Glossary: Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey)
-
-## Relationship to Hotkeys
-
-Public key and hotkey are related but different scopes in Bittensor wallet-key vocabulary. Public
-key names the shareable side of a cryptographic keypair, while hotkey names the operational wallet
-key used for routine on-chain actions such as registration and weight submission. The
-[Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key) describes
-public key as shareable key material, and the
-[Glossary: Hotkey](https://docs.learnbittensor.org/resources/glossary#hotkey) describes the hotkey
-as the operational key used by miners, validators, and subnet actors.
-
-For readers, public key names the shareable reference concept, while hotkey names the operational
-wallet role derived under coldkey control for subnet actions.
-
-References: [Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key),
-[Glossary: Hotkey](https://docs.learnbittensor.org/resources/glossary#hotkey)
-
-## Relationship to Extrinsics
-
-Public key and extrinsics are related but different parts of Bittensor chain action vocabulary.
-Extrinsics name signed transactions and calls submitted to Subtensor, while public key names the
-shareable key material used to identify accounts referenced in those submissions. The
-[Glossary: Extrinsics](https://docs.learnbittensor.org/resources/glossary#extrinsics) describes
-signed transactions submitted to the chain, and the
-[Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key) describes
-public key as shareable material used for verifying signatures and identifying accounts.
-
-For readers, extrinsics name submitted chain actions, while public key names the shareable account
-reference material associated with those actions.
-
-References: [Glossary: Extrinsics](https://docs.learnbittensor.org/resources/glossary#extrinsics),
-[Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key)
 
 ## Development Stage Context
 
@@ -201,6 +61,154 @@ separates mainnet, testnet, and localnet. Public key examples or account referen
 environment should not be read as representing production subnet participation in another
 environment.
 
+## Distinction from Wallet Address
+
+A wallet address is the public destination identifier derived from public-key material. Public key
+names the shareable cryptographic pair side itself
+([Glossary: Wallet Address](https://docs.learnbittensor.org/resources/glossary#wallet-address),
+[Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key)).
+
+Address vocabulary names where TAO can be sent; public key vocabulary names the shareable key
+material behind that reference.
+
+The [Working with Keys](https://docs.learnbittensor.org/keys/working-with-keys) guide shows that a
+coldkey's `coldkeypub.txt` file stores the `accountId`, `publicKey`, and `ss58Address` while leaving
+the private fields null. The `ss58Address` is the SS58 representation of that public key and serves
+as the coldkey's public address for receiving TAO.
+
+That layout matches the public-key role described here: the shareable side of the pair is what gets
+written to the public keyfile and shared as a destination, while the protected private material is
+kept out of it. The [Wallets, Coldkeys and Hotkeys](https://docs.learnbittensor.org/keys/wallets)
+documentation adds that the public key is mathematically derived from the private key, so the
+shareable side follows from the protected side rather than the reverse.
+
+## Distinction from SS58 Encoded
+
+SS58 encoded names the compact display format for public-key-derived addresses. Public key names the
+shareable keypair side that those addresses represent
+([Glossary: SS58 Encoded](https://docs.learnbittensor.org/resources/glossary#ss58-encoded),
+[Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key)).
+
+Encoding-format vocabulary and keypair-side vocabulary sit on adjacent but different layers.
+
+## Distinction from Private Key
+
+Public key is the shareable pair side used for verification and account reference. Private key is
+the protected side that authorizes signing
+([Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key),
+[Glossary: Private Key](https://docs.learnbittensor.org/resources/glossary#private-key)).
+
+Shareable reference material and protected signing material must stay in separate handling
+categories.
+
+## Distinction from Coldkeys
+
+Public key names shareable keypair material. Coldkey names the custody role that controls TAO and
+hotkeys under Bittensor wallet structure
+([Glossary: Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey),
+[Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key)).
+
+Keypair-side vocabulary is structural; coldkey vocabulary names a specific wallet authority role
+built on protected key material.
+
+## Distinction from Hotkeys
+
+Public key names the shareable half of a cryptographic pair. Hotkey names the operational wallet
+role used for routine subnet actions
+([Glossary: Hotkey](https://docs.learnbittensor.org/resources/glossary#hotkey),
+[Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key)).
+
+Reference vocabulary names shareable material; hotkey vocabulary names the operational signing role
+derived under coldkey control.
+
+## Distinction from Address Poisoning Scams
+
+Public key material produces the wallet addresses users recognize. Address poisoning names the scam
+pattern where a lookalike destination is mistaken for the intended one
+([Bittensor address-poisoning guide](https://docs.learnbittensor.org/keys/address-poisoning-scams),
+[Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key)).
+
+Key-reference vocabulary and social-engineering risk vocabulary answer different safety questions.
+
+## Distinction from EdDSA Cryptographic Keypairs
+
+EdDSA cryptographic keypairs name the key format used by Bittensor wallets. Public key names the
+shareable side of that pair
+([Glossary: EdDSA Cryptographic Keypairs](https://docs.learnbittensor.org/resources/glossary#eddsa-cryptographic-keypairs),
+[Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key)).
+
+Format vocabulary describes the pair structure; public key vocabulary names one side of it.
+
+Those pairs connect to coldkeys and hotkeys, which are the operational wallet roles built on top of
+the underlying keypair vocabulary rather than replacements for it
+([Glossary: EdDSA Cryptographic Keypairs](https://docs.learnbittensor.org/resources/glossary#eddsa-cryptographic-keypairs)).
+
+## Distinction from Extrinsics
+
+Extrinsics and the public key are related but different parts of Bittensor chain action vocabulary.
+Extrinsics name signed transactions and calls submitted to Subtensor, while the public key is the
+shareable key material used to identify accounts and verify the signatures on those submissions
+([Subtensor Extrinsics](https://docs.learnbittensor.org/subtensor-api/extrinsics),
+[Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key)).
+
+- **Extrinsic** — the submitted action sent to Subtensor.
+- **Public key** — the shareable account reference that signs and identifies that submission.
+
+## Distinction from Yuma Consensus
+
+A public key is shareable account material used to identify accounts and verify signatures. Yuma
+Consensus is the on-chain mechanism that converts validator weight submissions into emission shares
+each tempo and is not key-derivation vocabulary
+([Public Key](https://docs.learnbittensor.org/resources/glossary#public-key),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Public-key vocabulary belongs to wallet identity and signature verification. Yuma Consensus
+vocabulary belongs to validator weight settlement on a subnet.
+
+- **Public key** — shareable account identifier derived from key material.
+- **Yuma Consensus** — on-chain mechanism that turns validator weights into emission shares.
+
+## Distinction from Keypair
+
+Public keys are read together with private keys. The public side can be shared for account reference
+or verification, while the
+[Glossary: Private Key](https://docs.learnbittensor.org/resources/glossary#private-key) describes
+the private side as the protected component used to authorize transactions and operations.
+
+This distinction keeps public key from being treated as a secret. It is still part of the same
+cryptographic keypair vocabulary, but it has a different role from private signing material.
+
+## Distinction from Wallet-Key
+
+In Bittensor, public keys belong to wallet-key terminology rather than naming a separate network
+role or token. The
+[Glossary: EdDSA Cryptographic Keypairs](https://docs.learnbittensor.org/resources/glossary#eddsa-cryptographic-keypairs)
+connects public and private key pairs with coldkeys and hotkeys, which are Bittensor wallet-key
+roles.
+
+For readers, the useful point is structural: a public key is part of the wallet-key system used to
+identify and verify, not a staking position, subnet role, or balance.
+
+## Reader Boundary
+
+Public key should not be read as a recovery phrase, a private key, or a complete wallet by itself.
+It is a shareable public component used in identification and verification context. This article
+does not describe how to create, store, recover, rotate, or use wallet keys.
+
+## Distinction from Seed Phrase Security
+
+A public key and seed phrase security sit at opposite ends of key handling. A public key is the
+shareable half of a keypair used to verify signatures and derive a wallet address, while seed phrase
+security is the set of practices for protecting the secret mnemonic from which the entire keypair —
+public and private — is derived
+([Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key),
+[Handle your Seed Phrase/Mnemonic Securely](https://docs.learnbittensor.org/keys/handle-seed-phrase),
+[Glossary: Mnemonic](https://docs.learnbittensor.org/resources/glossary#mnemonic)).
+
+- **Public key** — the shareable half of a keypair, safe to distribute.
+- **Seed phrase security** — practices protecting the secret mnemonic behind the keypair.
+
 ## Further Reading
 
 - [Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key)
@@ -210,8 +218,9 @@ environment.
 - [Glossary: EdDSA Cryptographic Keypairs](https://docs.learnbittensor.org/resources/glossary#eddsa-cryptographic-keypairs)
 - [Glossary: Wallet Address](https://docs.learnbittensor.org/resources/glossary#wallet-address)
 - [Glossary: SS58 Encoded](https://docs.learnbittensor.org/resources/glossary#ss58-encoded)
-- [Glossary: Extrinsics](https://docs.learnbittensor.org/resources/glossary#extrinsics)
+- [Subtensor Extrinsics](https://docs.learnbittensor.org/subtensor-api/extrinsics)
 - [Wallets, Coldkeys and Hotkeys](https://docs.learnbittensor.org/keys/wallets)
+- [Working with Keys](https://docs.learnbittensor.org/keys/working-with-keys)
 - [Address Poisoning Scams guide](https://docs.learnbittensor.org/keys/address-poisoning-scams)
 - [Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)
 - [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)

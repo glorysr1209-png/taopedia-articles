@@ -64,13 +64,10 @@ chatbot, or dataset-generation lane.
 
 That framing connects the miner and consensus descriptions. Solver nodes search for compatible agent
 interactions, secure sandboxes provide the simulation setting, Proof of Entanglement names the
-compatibility check, and Yuma Consensus is named as the agreement layer. The subnet's public
-materials therefore describe a market for evaluating agent-intent compatibility rather than a market
-for producing one static artifact.
-
-References: [HashiChain repository](https://github.com/hashi115/hashichain),
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
-[Subnet 115 on TaoStats](https://taostats.io/subnets/115)
+compatibility check, and [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) is
+named as the agreement layer. The subnet's
+[public materials](https://github.com/hashi115/hashichain) therefore describe a market for
+evaluating agent-intent compatibility rather than a market for producing one static artifact.
 
 ## On-Chain Identity
 
@@ -79,21 +76,6 @@ identity for netuid 115 registers the subnet name as HashiChain, with the descri
 Public Blockchain Designed for AI Agents." The GitHub repository is
 [hashi115/hashichain](https://github.com/hashi115/hashichain). The subnet URL and Discord fields are
 currently blank in the registered identity.
-
-## Relationship to Yuma Consensus
-
-Subnet 115 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert
-validator weight vectors into the emission shares distributed to miners and validators within the
-subnet each tempo. The [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
-documentation describes how validator weight submissions are aggregated into consensus weights for
-each miner registered on the subnet.
-
-HashiChain's public README names Yuma Consensus as the agreement layer for the subnet's
-probabilistic agent-coordination protocol, where solver nodes simulate agent-intent compatibility
-and validators translate those results into weight vectors. The
-[Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes how those
-consensus weights determine each participant's share of the subnet's accumulated emission each
-tempo.
 
 ## Development Stage Context
 
@@ -119,6 +101,45 @@ for SN115 on the production network.
 The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. An agent coordination result or emission outcome from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Netuid 115 Identifies the Subnet On-Chain
+
+Bittensor assigns every subnet a unique numeric identifier called a netuid, and Subnet 115 is the
+subnet registered at netuid 115
+([Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)). The
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets) reference
+explains that each subnet runs its own incentive mechanism while sharing the same underlying
+Subtensor chain, so the netuid is the stable handle that distinguishes HashiChain from every other
+subnet.
+
+For a reader, this means "Subnet 115" and "netuid 115" refer to the same on-chain slot. A claim
+about HashiChain should be tied to that netuid rather than to the registered name alone, because the
+name field can be changed on-chain while the netuid stays fixed.
+
+## Miner and Validator Roles
+
+Subnet 115 operates under the standard Bittensor two-role structure. Miners supply the subnet's
+capability and validators evaluate those contributions and set weights. Reward distribution follows
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus).
+
+## Distinction from Yuma Consensus
+
+HashiChain on netuid 115 runs a subnet whose public materials describe an agent-oriented Layer 1
+design for probabilistic coordination between autonomous AI agents. That subnet scoring produces the
+validator weights Yuma Consensus later aggregates into emission shares each tempo; it does not
+replace Yuma's role in turning submitted weights into miner and validator emissions
+([hashi115/hashichain](https://github.com/hashi115/hashichain),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+## Reader Boundary
+
+Subnet 115 HashiChain should not be read as generic Bittensor subnet documentation, financial,
+trading, or investment advice, or a substitute for the subnet's own primary sources. It names the
+on-chain subnet registered at netuid 115 under the identity "HashiChain"
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
 
 ## Further Reading
 

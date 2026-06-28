@@ -39,13 +39,6 @@ used for verification, encryption, and account reference. A private key is diffe
 associated with authorization, so the two terms should not be treated as interchangeable wallet
 labels.
 
-## Authorization Context
-
-Private keys matter because authorization and account reference are separate ideas. Public material
-can identify or verify, while the private side is the authorization component in the keypair. The
-[Private Key glossary entry](https://docs.learnbittensor.org/resources/glossary#private-key) keeps
-that authorization boundary explicit.
-
 ## Wallet-Key Vocabulary
 
 In Bittensor, private key belongs to wallet-key vocabulary rather than subnet or consensus
@@ -53,59 +46,17 @@ vocabulary. The [wallet documentation](https://docs.learnbittensor.org/keys/wall
 broader wallet context, while the private-key glossary entry anchors the narrower protected-key
 meaning.
 
-## Each Wallet Role Holds Its Own Private Key
-
-Official [Wallets, Coldkeys and Hotkeys in Bittensor](https://docs.learnbittensor.org/keys/wallets)
-documentation states that each coldkey and each hotkey is a cryptographic key pair with its own
-private and public material. A Bittensor wallet therefore contains more than one protected private
-side when it includes both a coldkey and one or more hotkeys.
-
-The
-[Glossary: EdDSA Cryptographic Keypairs](https://docs.learnbittensor.org/resources/glossary#eddsa-cryptographic-keypairs)
-places those pairs under EdDSA terminology for both coldkeys and hotkeys. Private key names the
-protected side inside each pair, while coldkey and hotkey name which wallet role that particular
-pair serves. One coldkey private key and one hotkey private key are separate secrets, not two labels
-for the same authorization material.
-
-That structure also explains why a wallet can hold multiple hotkeys under one coldkey. Each added
-hotkey brings its own key pair and therefore its own private key, even though all of those hotkeys
-remain tied to the same owning coldkey in wallet vocabulary.
-
-References:
-[Wallets, Coldkeys and Hotkeys in Bittensor](https://docs.learnbittensor.org/keys/wallets),
-[Glossary: EdDSA Cryptographic Keypairs](https://docs.learnbittensor.org/resources/glossary#eddsa-cryptographic-keypairs)
-
-## The Public Side Derives From the Private Side
-
-Official [Wallets, Coldkeys and Hotkeys in Bittensor](https://docs.learnbittensor.org/keys/wallets)
-documentation states that the public key in each pair is mathematically derived from the private
-key. The private key remains the closely held secret, while the derived public material can be
-shared for verification and account reference.
-
-The [Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key) describes
-that shareable side as used for verifying signatures, encrypting messages, and identifying accounts.
-Private key vocabulary therefore names the root secret inside the pair, and public key vocabulary
-names the derived material others can reference without receiving signing authority.
-
-That derivation direction matters when reading wallet-security material. Losing or exposing a
-private key compromises the whole pair because the public side is computed from it, not stored as an
-independent secret you can rotate separately from the protected side.
-
-References:
-[Wallets, Coldkeys and Hotkeys in Bittensor](https://docs.learnbittensor.org/keys/wallets),
-[Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key)
-
 ## Coldkey and Hotkey Private Keys Sign Different Work
 
-Official [Wallets, Coldkeys and Hotkeys in Bittensor](https://docs.learnbittensor.org/keys/wallets)
+[Wallets, Coldkeys and Hotkeys in Bittensor](https://docs.learnbittensor.org/keys/wallets)
 documentation assigns different authorization work to the two private keys inside a wallet. The
 coldkey private key is needed for transferring TAO balances, managing stake, subnet management and
 governance actions, and managing hotkeys. The hotkey private key is needed for miners to serve
 requests in subnets and for validators to send requests to miners and submit weights to the chain.
 
-The [Glossary: Hotkey](https://docs.learnbittensor.org/resources/glossary#hotkey) describes the
-hotkey as the operational wallet component used for routine network actions such as registration and
-weight submission, while
+The [Glossary: Hotkey](https://docs.learnbittensor.org/resources/glossary#hotkey) entry describes
+the hotkey as the operational wallet component used for routine network actions such as registration
+and weight submission, while
 [Glossary: Coldkey](https://docs.learnbittensor.org/resources/glossary#coldkey) vocabulary stays
 with fund custody and high-risk financial operations. Private key is the shared pair-side term;
 which private key must sign depends on whether the action belongs to coldkey-side custody or
@@ -116,84 +67,28 @@ Subnet participation can require the hotkey private key even when no TAO transfe
 is involved, because the documented hotkey-side list covers miner service and validator weight
 submission rather than balance custody.
 
-References:
-[Wallets, Coldkeys and Hotkeys in Bittensor](https://docs.learnbittensor.org/keys/wallets),
-[Glossary: Hotkey](https://docs.learnbittensor.org/resources/glossary#hotkey)
+## Hardware Signing Devices Keep the Private Key Off the Host
 
-## Relationship to Seed Phrases
+A private key does not have to reside on the same device that initiates a transaction. Bittensor
+workstation-security guidance frames hardware wallets such as Ledger as devices that hold the
+private key and sign across a device boundary, with the host preparing a transaction while the key
+itself remains on the hardware device
+([Coldkey and Hotkey Workstation Security](https://docs.learnbittensor.org/keys/coldkey-hotkey-security)).
 
-Private keys and seed phrases sit on the same protected side of wallet security, but they name
-different things. A private key is the authorization material inside a keypair, while a seed phrase
-or mnemonic is recovery material that can regenerate wallet key material. That means seed-phrase
-handling should be read as protection for the private-key authority behind the wallet, not as a
-public account-labeling detail.
-
-References: [Glossary: Private Key](https://docs.learnbittensor.org/resources/glossary#private-key),
-[Handle your Seed Phrase/Mnemonic Securely](https://docs.learnbittensor.org/keys/handle-seed-phrase)
-
-## Relationship to Wallet Addresses
-
-Wallet addresses and private keys are related but not the same. A
-[wallet address](https://docs.learnbittensor.org/resources/glossary#wallet-address) is a
-public-key-derived destination identifier, while a private key is protected authorization material.
-This keeps destination-address vocabulary separate from keypair authorization vocabulary.
-
-## Relationship to Seed Phrases
-
-Seed phrases and private keys are related but not interchangeable wallet-security terms. The
-[Working with Keys](https://docs.learnbittensor.org/keys/working-with-keys) guide describes wallet
-creation as generating a unique mnemonic for each key, while the
-[Private Key glossary entry](https://docs.learnbittensor.org/resources/glossary#private-key) defines
-the private key as protected authorization material in a key pair.
-
-For readers, the seed phrase is recovery material that can rebuild access to a key, while the
-private key is the protected signing material whose authority must remain controlled.
-
-## Private Key Names Authorization Material, Not an Address
-
-Private key should not be read as a wallet address, a mnemonic, or a public account profile. The
-term names the protected authorization side of a cryptographic key pair
-([Glossary: Private Key](https://docs.learnbittensor.org/resources/glossary#private-key),
-[Glossary: Wallet Address](https://docs.learnbittensor.org/resources/glossary#wallet-address)).
-
-Wallet addresses identify destinations derived from public key material; private keys authorize
-signed actions from the protected pair side.
+Polkadot Vault follows the same separation through an air-gapped, offline signing environment: the
+private key is generated and kept on the Vault device, and transactions are signed there before the
+result returns to the host through a QR-based workflow rather than the device ever exposing the key
+([Coldkey and Hotkey Workstation Security](https://docs.learnbittensor.org/keys/coldkey-hotkey-security)).
 
 ## Key-Management Guidance Covers Procedures
 
 Private key vocabulary does not provide wallet creation steps, backup policy, or signing
-instructions. Official key-management guidance covers generation, protection, and use of wallet
-material ([Working with Keys](https://docs.learnbittensor.org/keys/working-with-keys),
+instructions. Key-management guidance covers generation, protection, and use of wallet material
+([Working with Keys](https://docs.learnbittensor.org/keys/working-with-keys),
 [Handle your Seed Phrase/Mnemonic Securely](https://docs.learnbittensor.org/keys/handle-seed-phrase)).
 
 Readers should keep procedural claims tied to those references rather than to private-key labels
 alone.
-
-## Public Labels Differ From Signing Authority
-
-The [Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key) describes
-shareable verification and account-reference material, while private key names the protected signing
-side. That split keeps destination-address vocabulary separate from authorization vocabulary
-([Bittensor wallet documentation](https://docs.learnbittensor.org/keys/wallets)).
-
-## Recovery Phrase Boundary
-
-Private key and mnemonic are related but different wallet-security terms. A private key is the
-protected authorization side of a key pair, while a mnemonic is recovery material that can recreate
-wallet keys after loss
-([Glossary: Private Key](https://docs.learnbittensor.org/resources/glossary#private-key),
-[Glossary: Mnemonic](https://docs.learnbittensor.org/resources/glossary#mnemonic)).
-
-For readers, that keeps daily signing authority separate from recovery custody. The mnemonic should
-be protected because it can restore access, but it should not be treated as the public address,
-wallet application, or ordinary label for the account
-([Bittensor wallet documentation](https://docs.learnbittensor.org/keys/wallets)).
-
-## Reader Boundary
-
-Private key should not be read as a wallet address, a mnemonic, a subnet role, or a balance label.
-It names the protected authorization side of a cryptographic key pair
-([Glossary: Private Key](https://docs.learnbittensor.org/resources/glossary#private-key)).
 
 ## Regenerating a Key Restores One Pair at a Time
 
@@ -231,6 +126,141 @@ protection because they authorize real TAO operations.
 The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. A private key's security requirements depend on which
 network the associated wallet operates on.
+
+## Distinction from Mnemonic
+
+A private key is the protected authorization side of a key pair. A mnemonic is recovery material
+that can recreate wallet keys after loss
+([Glossary: Private Key](https://docs.learnbittensor.org/resources/glossary#private-key),
+[Glossary: Mnemonic](https://docs.learnbittensor.org/resources/glossary#mnemonic)).
+
+Daily signing authority stays separate from recovery custody. The mnemonic should be protected
+because it can restore access, but it should not be treated as the public address, wallet
+application, or ordinary label for the account
+([Bittensor wallet documentation](https://docs.learnbittensor.org/keys/wallets)).
+
+- **Private key** — protected signing material inside an existing keypair.
+- **Mnemonic** — recovery material that can regenerate wallet keys.
+
+## Distinction from Wallet Address
+
+Wallet address names a public-key-derived TAO destination. Private key names protected signing
+material on the authorization side of the pair
+([Glossary: Wallet Address](https://docs.learnbittensor.org/resources/glossary#wallet-address),
+[Glossary: Private Key](https://docs.learnbittensor.org/resources/glossary#private-key)).
+
+[Wallets, Coldkeys and Hotkeys in Bittensor](https://docs.learnbittensor.org/keys/wallets)
+documentation states that each coldkey and each hotkey is a cryptographic key pair with its own
+private and public material. A Bittensor wallet therefore contains more than one protected private
+side when it includes both a coldkey and one or more hotkeys.
+
+The
+[Glossary: EdDSA Cryptographic Keypairs](https://docs.learnbittensor.org/resources/glossary#eddsa-cryptographic-keypairs)
+entry places those pairs under EdDSA terminology for both coldkeys and hotkeys. Private key names
+the protected side inside each pair, while coldkey and hotkey name which wallet role that particular
+pair serves. One coldkey private key and one hotkey private key are separate secrets, not two labels
+for the same authorization material.
+
+That structure also explains why a wallet can hold multiple hotkeys under one coldkey. Each added
+hotkey brings its own key pair and therefore its own private key, even though all of those hotkeys
+remain tied to the same owning coldkey in wallet vocabulary.
+
+## Distinction from Public Key
+
+Public key names shareable verification and account-reference material. Private key names the
+protected side that authorizes signed actions
+([Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key),
+[Glossary: Private Key](https://docs.learnbittensor.org/resources/glossary#private-key)).
+
+[Wallets, Coldkeys and Hotkeys in Bittensor](https://docs.learnbittensor.org/keys/wallets)
+documentation states that the public key in each pair is mathematically derived from the private
+key. The private key remains the closely held secret, while the derived public material can be
+shared for verification and account reference.
+
+The [Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key) entry
+describes that shareable side as used for verifying signatures, encrypting messages, and identifying
+accounts. Private key vocabulary therefore names the root secret inside the pair, and public key
+vocabulary names the derived material others can reference without receiving signing authority.
+
+That derivation direction matters when reading wallet-security material. Losing or exposing a
+private key compromises the whole pair because the public side is computed from it, not stored as an
+independent secret you can rotate separately from the protected side.
+
+That split also keeps destination-address vocabulary separate from authorization vocabulary: public
+labels identify and verify, while the private side is the signing authority
+([Glossary: Public Key](https://docs.learnbittensor.org/resources/glossary#public-key),
+[Bittensor wallet documentation](https://docs.learnbittensor.org/keys/wallets)).
+
+## Distinction from EdDSA Cryptographic Keypairs
+
+Private key names the protected signing side of a keypair. EdDSA keypairs name the algorithm context
+for the pair rather than key-handling procedures
+([Glossary: Private Key](https://docs.learnbittensor.org/resources/glossary#private-key),
+[Glossary: EdDSA Cryptographic Keypairs](https://docs.learnbittensor.org/resources/glossary#eddsa-cryptographic-keypairs)).
+
+## Distinction from Bittensor Wallet
+
+A private key is one secret used for signing, while a Bittensor wallet is the broader key container
+and network identity that holds the coldkey and hotkey
+([Glossary: Bittensor Wallet](https://docs.learnbittensor.org/resources/glossary#bittensor-wallet)).
+
+- **Private key** — a single signing secret.
+- **Bittensor wallet** — the container that can hold several such keys.
+
+## Distinction from Stake
+
+A private key authorizes signed actions, while stake is the amount of currency tokens delegated to a
+validator in a subnet, counting both self-stake and stake delegated from others
+([Glossary: Stake](https://docs.learnbittensor.org/resources/glossary#stake)).
+
+- **Private key** — authorizes actions but is not itself a balance.
+- **Stake** — a delegated token amount that influences consensus weight.
+
+## Distinction from Yuma Consensus
+
+A private key is the protected side of a cryptographic key pair used to authorize Bittensor wallet
+actions. That custody-and-signing vocabulary is separate from the tempo pass that aggregates
+validator weight submissions into emission shares
+([Glossary: Private Key](https://docs.learnbittensor.org/resources/glossary#private-key),
+[Wallets, Coldkeys and Hotkeys in Bittensor](https://docs.learnbittensor.org/keys/wallets)).
+
+Validators sign weight submissions with operational keys. Yuma Consensus settles from those included
+signals and credits outcomes when the epoch closes
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Readers should keep authorization vocabulary and settlement vocabulary separate. Private keys enable
+wallet actions; Yuma names how submitted weights become credited shares on a netuid
+([Coldkey and Hotkey Workstation Security](https://docs.learnbittensor.org/keys/coldkey-hotkey-security)).
+
+- **Private key** — protected key-pair side that authorizes wallet actions.
+- **Yuma Consensus** — on-chain mechanism that turns validator weights into emission shares.
+
+## Distinction from Authorization
+
+Private keys matter because authorization and account reference are separate ideas. Public material
+can identify or verify, while the private side is the authorization component in the keypair. The
+[Private Key glossary entry](https://docs.learnbittensor.org/resources/glossary#private-key) keeps
+that authorization boundary explicit.
+
+## Reader Boundary
+
+Private key should not be read as a wallet address, a mnemonic, a subnet role, or a balance label.
+It names the protected authorization side of a cryptographic key pair
+([Glossary: Private Key](https://docs.learnbittensor.org/resources/glossary#private-key)).
+
+## Distinction from Seed Phrase Security
+
+A private key and seed phrase security relate as a secret and the practices that protect its source.
+A private key is the cryptographic secret that signs transactions for an address, while seed phrase
+security is the set of operational practices for safeguarding the mnemonic that derives those keys,
+so losing the seed phrase exposes every private key derived from it
+([Glossary: Private Key](https://docs.learnbittensor.org/resources/glossary#private-key),
+[Handle your Seed Phrase/Mnemonic Securely](https://docs.learnbittensor.org/keys/handle-seed-phrase),
+[Glossary: Mnemonic](https://docs.learnbittensor.org/resources/glossary#mnemonic)).
+
+- **Private key** — the cryptographic secret that signs for an address.
+- **Seed phrase security** — the practices protecting the mnemonic that derives keys.
 
 ## Further Reading
 

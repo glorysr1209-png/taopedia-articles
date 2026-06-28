@@ -29,28 +29,6 @@ The term belongs to the Yuma Consensus bond path. It affects how bond history re
 validator weights are compared with consensus, rather than replacing validator evaluation itself
 ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-## Bond-Smoothing Context
-
-Validator-miner bonds use exponential moving average smoothing. Alpha is the smoothing factor in
-that moving average, so it controls how quickly a bond responds to new information
-([Glossary: Validator-Miner Bonds](https://docs.learnbittensor.org/resources/glossary#validator-miner-bonds),
-[Exponential Moving Averages](https://docs.learnbittensor.org/learn/ema)).
-
-Liquid alpha changes how that smoothing factor is selected. The value can vary for each
-validator-miner pair, which makes the bond response pair-specific instead of subnet-wide only.
-
-Here, alpha means the EMA smoothing factor. It is not the same thing as a subnet alpha token, alpha
-reserve, or liquid stake asset. The term belongs to bond smoothing, not token ownership.
-
-The object being smoothed also stays specific. Liquid alpha acts on validator-miner bond history,
-not on the raw task score, the submitted weight itself, or the subnet's alpha-token supply.
-
-References:
-[Glossary: Validator-Miner Bonds](https://docs.learnbittensor.org/resources/glossary#validator-miner-bonds),
-[Exponential Moving Averages](https://docs.learnbittensor.org/learn/ema),
-[Consensus-based Weights](https://docs.learnbittensor.org/concepts/consensus-based-weights),
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
-
 ## Pair-Specific Response
 
 Consensus alignment is the reason liquid alpha varies by pair. When a pair is closer to consensus,
@@ -72,10 +50,6 @@ The effect is interpretive rather than advisory. A high or low liquid-alpha resp
 bond update was smoothed in context; it is not a general instruction to copy a validator, avoid a
 miner, or rank a subnet.
 
-References:
-[Consensus-based Weights](https://docs.learnbittensor.org/concepts/consensus-based-weights),
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
-
 ## Bounds and Hyperparameters
 
 Liquid alpha operates inside low and high alpha bounds. Those bounds limit the range of possible
@@ -96,36 +70,176 @@ The range also separates liquid alpha from an open-ended custom score. A subnet 
 low and high bounds, but the resulting liquid-alpha value remains an EMA parameter inside that
 configured envelope.
 
-References:
-[Consensus-based Weights](https://docs.learnbittensor.org/concepts/consensus-based-weights),
-[Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)
+## Development Stage Context
 
-## Consensus and Weight Context
+The
+[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction#subnet-development)
+describes subnet development as moving from localnet to testnet and then mainnet. For liquid alpha
+on a subnet such as netuid 1, that sequence changes how observed consensus behavior should be read.
 
-Liquid alpha depends on the relationship between validator weights and consensus. Validator weights
-are the evaluation signals that validators submit, while Yuma Consensus aggregates those signals
-into subnet outcomes
-([Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights),
+In localnet, liquid alpha on netuid 1 can be explained and tested in isolation. Local bond-smoothing
+examples reflect that test chain rather than production consensus history.
+
+On testnet, liquid alpha on netuid 1 applies in a shared non-production network where validator
+weights and bond state are separate from mainnet.
+
+On mainnet, liquid alpha on netuid 1 concerns production consensus history on the selected subnet
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
+
+The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
+separates mainnet, testnet, and localnet. An observed liquid-alpha example from one environment
+should not be read as representing production consensus behavior in another environment.
+
+## Distinction from Validator-Miner Bonds
+
+Validator-miner bonds name the smoothed relationship between a validator and miners. Liquid alpha
+varies how quickly that bond state can respond when weights align or diverge from consensus
+([Glossary: Validator-Miner Bonds](https://docs.learnbittensor.org/resources/glossary#validator-miner-bonds),
+[Consensus-based Weights: Liquid Alpha](https://docs.learnbittensor.org/concepts/consensus-based-weights)).
+
+Bond vocabulary names the relationship state; liquid alpha vocabulary names the responsiveness
+control applied inside that bond path without replacing bond terminology.
+
+## Distinction from Exponential Moving Average
+
+Liquid alpha uses EMA smoothing on validator-miner bonds. EMA names the general smoothing method;
+liquid alpha names the pair-specific bounded response inside consensus
+([Exponential Moving Averages](https://docs.learnbittensor.org/learn/ema),
+[Consensus-based Weights](https://docs.learnbittensor.org/concepts/consensus-based-weights)).
+
+Use EMA when explaining smoothing broadly. Use liquid alpha when the topic is consensus-based bond
+responsiveness with configured low and high bounds from subnet hyperparameters
+([Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)).
+
+They relate as a tuning feature and the technique it tunes: the EMA is the smoothing method applied
+to validator-miner bonds across epochs, while liquid alpha varies that EMA's smoothing factor by a
+validator's consensus alignment instead of using a fixed value
+([Exponential Moving Averages](https://docs.learnbittensor.org/learn/ema),
+[Glossary: Validator-Miner Bonds](https://docs.learnbittensor.org/resources/glossary#validator-miner-bonds)).
+
+- **Exponential moving average** — the smoothing technique applied to bonds.
+- **Liquid alpha** — the feature that varies that EMA's smoothing factor by consensus alignment.
+
+## Distinction from Validator Weights
+
+Validator weights are the evaluation signals validators submit for miners. Liquid alpha adjusts bond
+smoothing after those signals enter the consensus-based bond path
+([Glossary: Weight Vector](https://docs.learnbittensor.org/resources/glossary#weight-vector),
 [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-The mechanism therefore sits after evaluation in the bond response path. It adapts bond smoothing
-around consensus alignment; it does not define the task being evaluated.
+Weights vocabulary names the submitted scores. Liquid alpha vocabulary names how bond history
+responds once consensus compares those scores on the validator-miner path.
 
-Liquid alpha is often discussed near weight-copying defenses because copied or stale weights can
-relate poorly to consensus alignment. Commit Reveal and weight-copying context belong to submitted
-weights and visibility, while liquid alpha belongs to the bond-smoothing response after weights
-enter the consensus path.
+## Distinction from Clipping
 
-This keeps the nearby concepts separate. Weight copying concerns copied or stale validator weights;
-liquid alpha describes how a validator-miner bond can respond once consensus alignment is available.
+Clipping trims excess weight above a stake-weighted consensus benchmark. Liquid alpha varies bond
+responsiveness after weights enter the bond path
+([Yuma Consensus: Clipping](https://docs.learnbittensor.org/learn/yuma-consensus#clipping),
+[Consensus-based Weights](https://docs.learnbittensor.org/concepts/consensus-based-weights)).
 
-References:
-[Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights),
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
-[The Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor),
-[Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal)
+- **Clipping** — payout cap on outlier validator weights.
+- **Liquid alpha** — variable bond-smoothing by consensus alignment.
 
-## Bond and Dividend Context
+Payout-cap vocabulary and bond-speed vocabulary answer different Yuma controls
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+## Distinction from Bonds Penalty
+
+Liquid alpha and bonds penalty are different bond-path Yuma Consensus controls. Liquid alpha varies
+the bond-smoothing factor by consensus alignment, while bonds penalty sets the magnitude of the
+penalty applied when validator weights exceed the subnet consensus benchmark
+([Consensus-based Weights](https://docs.learnbittensor.org/concepts/consensus-based-weights),
+[Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)).
+
+- **Liquid alpha** — varies how quickly validator-miner bonds smooth, by consensus alignment.
+- **Bonds penalty** — the penalty magnitude applied to out-of-consensus weights.
+
+Bonds penalty sets how harshly out-of-consensus weights are penalized; liquid alpha sets how quickly
+bonds respond once weights are in the bond path.
+
+## Distinction from Alpha High
+
+Liquid alpha is the feature that makes the bond-smoothing factor vary by consensus alignment, while
+alpha high is one of the two bound values that feature uses. The feature decides that the factor
+varies; alpha high decides how high it may go
+([Consensus-based Weights](https://docs.learnbittensor.org/concepts/consensus-based-weights),
+[Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)).
+
+- **Liquid alpha** — enables a variable, consensus-aligned bond-smoothing factor.
+- **Alpha high** — the upper bound that factor may reach.
+
+## Distinction from Alpha Low
+
+Liquid alpha is the feature that makes the bond-smoothing factor vary by consensus alignment, while
+alpha low is one of the two bound values that feature uses. The feature decides that the factor
+varies; alpha low decides how low it may go
+([Consensus-based Weights](https://docs.learnbittensor.org/concepts/consensus-based-weights),
+[Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)).
+
+- **Liquid alpha** — enables a variable, consensus-aligned bond-smoothing factor.
+- **Alpha low** — the lower bound that factor may reach.
+
+## Distinction from Alpha Sigmoid Steepness
+
+Liquid alpha is the feature that varies the bond-smoothing factor by consensus alignment, while
+alpha sigmoid steepness sets how sharp that variation is across the alignment range
+([Consensus-based Weights](https://docs.learnbittensor.org/concepts/consensus-based-weights),
+[Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)).
+
+- **Liquid alpha** — enables a variable, consensus-aligned bond-smoothing factor.
+- **Alpha sigmoid steepness** — sets how steeply that factor responds to alignment.
+
+## Distinction from Bonds Moving Average
+
+Bonds moving average is the documented bond-moving-average hyperparameter, while liquid alpha is a
+separate modifier that can vary the bond smoothing factor for validator-miner bonds according to
+consensus alignment
+([Consensus-based Weights](https://docs.learnbittensor.org/concepts/consensus-based-weights),
+[Exponential Moving Averages](https://docs.learnbittensor.org/learn/ema)).
+
+- **Bonds moving average** — the documented bond moving-average hyperparameter.
+- **Liquid alpha** — a consensus-aligned modifier of the bond smoothing factor.
+
+## Distinction from Yuma Consensus
+
+Liquid alpha varies how quickly validator-miner bonds can respond when a pair's weight signal aligns
+with or diverges from subnet consensus. It changes bond-smoothing speed inside a configured
+low-to-high range rather than replacing validator evaluation itself
+([Consensus-based Weights](https://docs.learnbittensor.org/concepts/consensus-based-weights),
+[Glossary: Validator-Miner Bonds](https://docs.learnbittensor.org/resources/glossary#validator-miner-bonds)).
+
+- **Liquid alpha** — per-pair variable bond smoothing in consensus.
+- **Yuma Consensus** — on-chain settlement that turns validator weights into emission shares. Liquid
+  alpha names bond-smoothing controls; Yuma processes validator weights into rewards
+  ([Yuma Consensus: Validator emissions](https://docs.learnbittensor.org/learn/yuma-consensus#validator-emissions)).
+
+## Distinction from Bond-Smoothing
+
+Liquid alpha varies the bond-smoothing factor by validator-miner consensus alignment. Bond-smoothing
+is the general EMA accumulation of validator investment in miners
+([Consensus-based Weights](https://docs.learnbittensor.org/concepts/consensus-based-weights),
+[Exponential Moving Averages](https://docs.learnbittensor.org/learn/ema)).
+
+- **Liquid alpha** — consensus-aligned modifier of bond smoothing speed.
+- **Bond-smoothing** — EMA accumulation of validator-miner bonds.
+
+Feature vocabulary names alignment-responsive tuning; smoothing vocabulary names the bond path
+([Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)).
+
+## Distinction from Consensus
+
+Liquid alpha is a bond-path control inside Yuma Consensus. Consensus here names the stake-weighted
+agreement benchmark validators are compared against
+([Consensus-based Weights](https://docs.learnbittensor.org/concepts/consensus-based-weights),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+- **Liquid alpha** — variable bond smoothing by pair alignment.
+- **Consensus** — stake-weighted agreement benchmark for clipping and bonds.
+
+Control vocabulary and benchmark vocabulary answer different Yuma questions
+([Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score)).
+
+## Distinction from Bond and Dividend
 
 Liquid alpha sits on the bond-update path after validators submit weights and consensus compares
 those signals. It adapts how quickly validator-miner bonds move in response; it does not replace
@@ -133,16 +247,13 @@ validator evaluation, define miner task requirements, or set dividend totals.
 
 That placement keeps the concept beside validator-miner bond and EMA vocabulary. Miner incentives
 and validator dividend outcomes are downstream reward topics, while liquid alpha is about how bond
-history responds within configured bounds.
+history responds within configured bounds
+([Glossary: Validator-Miner Bonds](https://docs.learnbittensor.org/resources/glossary#validator-miner-bonds)).
 
 Multi-mechanism subnets add another scope distinction. A mechanism can define its own work and
 scoring context, while liquid alpha still names the bounded EMA response applied to validator-miner
-bonds inside that mechanism context.
-
-References:
-[Glossary: Validator-Miner Bonds](https://docs.learnbittensor.org/resources/glossary#validator-miner-bonds),
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
-[Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets)
+bonds inside that mechanism context
+([Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets)).
 
 ## Reader Boundary
 
@@ -155,40 +266,6 @@ Liquid alpha does not provide staking instructions, validator recommendations, c
 or performance guarantees. Exact outcomes belong to the subnet context and consensus data being
 analyzed.
 
-## Liquid Alpha Varies EMA Smoothing by Validator-Miner Pair
-
-[Consensus-based Weights](https://docs.learnbittensor.org/concepts/consensus-based-weights)
-documentation describes bond smoothing that can vary by validator-miner pair within configured
-bounds. The alpha term in that context is the EMA smoothing parameter, not a subnet alpha token
-([Exponential Moving Averages](https://docs.learnbittensor.org/learn/ema),
-[Glossary: Validator-Miner Bonds](https://docs.learnbittensor.org/resources/glossary#validator-miner-bonds)).
-
-Stronger consensus alignment can make the related bond response more direct, while weaker alignment
-keeps the response more conservative inside those bounds.
-
-## Alpha Tokens and Liquid Alpha Use Different Alpha Meanings
-
-Liquid alpha language fits when the focus is variable EMA smoothing for validator-miner bonds.
-[Alpha tokens](https://docs.learnbittensor.org/resources/glossary#alpha-tokens) name subnet-specific
-assets, while liquid alpha uses alpha as a smoothing parameter inside Yuma Consensus
-([Glossary: Alpha Tokens](https://docs.learnbittensor.org/resources/glossary#alpha-tokens)).
-
-When a sentence pairs EMA with alpha, the useful question is whether the topic is smoothing behavior
-or subnet tokenomics.
-
-## Environment Context
-
-Mainnet, testnet, and localnet are separate contexts for observed consensus behavior
-([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)). The mechanism
-can be explained across those environments, but an observed liquid-alpha example belongs to the
-network, subnet, and consensus data where it was observed.
-
-Localnet examples can explain the mechanism in isolation. Testnet examples belong to shared
-non-production state, and mainnet examples belong to production consensus history. The concept is
-portable, but observed behavior is environment-specific.
-
-References: [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)
-
 ## Further Reading
 
 - [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)
@@ -196,7 +273,9 @@ References: [Bittensor Networks](https://docs.learnbittensor.org/concepts/bitten
 - [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
 - [Exponential Moving Averages](https://docs.learnbittensor.org/learn/ema)
 - [Glossary: Validator-Miner Bonds](https://docs.learnbittensor.org/resources/glossary#validator-miner-bonds)
-- [Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights)
+- [Glossary: Weight Vector](https://docs.learnbittensor.org/resources/glossary#weight-vector)
 - [The Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor)
 - [Commit Reveal](https://docs.learnbittensor.org/concepts/commit-reveal)
 - [Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets)
+- [Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)
+- [Emission](https://docs.learnbittensor.org/learn/emissions)

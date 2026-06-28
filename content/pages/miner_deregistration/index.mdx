@@ -18,253 +18,128 @@ infoboxRows:
 
 # Miner Deregistration
 
-Miner deregistration is the miner-specific case of deregistration in a Bittensor subnet. The
-official [Mining](https://docs.learnbittensor.org/miners#miner-deregistration) documentation
+Miner deregistration is the miner-specific case of deregistration in a Bittensor subnet.
+[Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration)
 describes it as the removal of a low-performing miner when a subnet is full and a new miner is
 registered.
 
-## Miner-Specific Scope
+## Distinction from UID Trimming
 
-The broader [Deregistration](https://docs.learnbittensor.org/resources/glossary#deregistration)
-glossary entry applies to subnet miners or subnet validators. Miner deregistration narrows that
-concept to miners: the participant being removed is a miner occupying a subnet UID slot.
+Miner deregistration removes one low-scoring miner when a full subnet accepts a new registration.
+UID trimming is a subnet-owner bulk resize that removes many low emitters down to a chosen maximum
+([Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration),
+[UID Trimming](https://docs.learnbittensor.org/subnets/uid-trimming)).
 
-This makes the term role-specific, not a separate scoring system. It describes which type of subnet
-participant is removed, while the broader deregistration concept describes the general removal
-process for low-performing subnet participants.
+- **Miner deregistration** — single-slot displacement at registration time.
+- **UID trimming** — owner-initiated bulk reduction and compression.
 
-## UID Slot Context
+## Distinction from Validator Deregistration
 
-The mining documentation places miner deregistration in the context of limited subnet capacity. When
-a subnet is full, a new miner registration can replace an eligible miner with lower performance. For
-readers, the important point is that miner deregistration is tied to subnet participation, capacity,
-and miner performance; it is not a live ranking or a manual recommendation.
+Deregistration applies to subnet miners and validators. Miner deregistration names the
+miner-specific removal case when a low-performing miner loses a UID slot on the selected subnet
+([Glossary: Deregistration](https://docs.learnbittensor.org/resources/glossary#deregistration),
+[Glossary: Miner Deregistration](https://docs.learnbittensor.org/resources/glossary#miner-deregistration)).
 
-Reference:
-[Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration)
+Validator deregistration is the parallel removal path when the displaced participant is a validator
+rather than a miner
+([Validating: Validator deregistration](https://docs.learnbittensor.org/validators#validator-deregistration)).
 
-## Pruning Score Context
-
-When a subnet is full, the
-[Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration)
-documentation identifies the participant with the lowest pruning score as the displacement candidate
-for a new miner registration. Immunity-period exceptions, tie handling, and full eligibility rules
-are specified in that reference rather than restated here.
-
-References:
-[Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration),
-[Glossary: Deregistration](https://docs.learnbittensor.org/resources/glossary#deregistration)
-
-## Development Stage Context
-
-The
-[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction#subnet-development)
-describes subnet development as moving from local testing to testchain and then mainchain. For miner
-deregistration, that sequence changes how readers should interpret examples of miner removal.
-
-In local testing, miner deregistration can show that miner-slot replacement logic is represented
-inside an isolated subnet environment. That is useful for checking how a miner UID can be vacated,
-but it does not show that a live public subnet miner has been removed.
-
-On testchain, miner deregistration behavior can be observed in a shared testing network. This gives
-stronger evidence about how miner removal interacts with new registrations, pruning scores,
-immunity-period boundaries, and other subnet participants than a private local run, while still
-keeping the result separate from production mainchain activity.
-
-On mainchain, miner deregistration belongs to live subnet state. The
-[Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration)
-reference describes the full-subnet replacement context for miners, so production readings should
-keep the selected subnet, miner UID slot, block timing, and eligibility context attached.
-
-The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
-separates mainnet, testnet, and localnet. A miner deregistration example in one environment should
-not be read as identical evidence about miner removal in another environment.
-
-This distinction matters because miner deregistration is a role-specific subnet outcome, not a
-standalone quality label. Capacity, miner performance, immunity-period status, and network
-environment all affect what the example proves.
-
-For readers, this keeps miner deregistration examples from sounding stronger than their environment
-supports. Local, testchain, and mainchain contexts can all contain miner deregistration language,
-but they do not carry the same interpretive weight.
-
-## When a New Registration Meets a Full Miner Set
-
-Miner deregistration enters the picture when subnet miner UID capacity is exhausted and a new miner
-still registers. The mining documentation describes removal of the lowest-performing eligible miner
-so the incoming registration can occupy a slot. That displacement is part of subnet registration
-economics, not a separate manual purge ordered outside documented rules.
-
-Readers should treat successful miner registration on a full subnet as potentially displacing an
-existing participant under documented pruning and immunity rules. Which miner is eligible for
-removal at that moment belongs in live subnet state and official mining references rather than in a
-static article ranking table. Registration burn payment and displacement eligibility are therefore
-linked decisions on a full subnet, not independent steps.
-
-References:
-[Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration),
-[Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register)
-
-## Pruning Score as the Documented Displacement Signal
-
-When displacement is required, the mining documentation identifies the participant with the lowest
-pruning score as the candidate for replacement by a new registration. Pruning score vocabulary
-therefore belongs to miner deregistration timing, not to general miner quality branding in
-isolation.
-
-The distinction helps readers separate ongoing miner evaluation from the specific removal signal
-used when a full subnet must make room. Tie handling, immunity exceptions, and full eligibility
-conditions are specified in official mining documentation rather than restated as fixed formulas
-here. Operational decisions should use current references when a registration event is imminent on a
-full miner set.
-
-References:
-[Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration),
-[Glossary: Deregistration](https://docs.learnbittensor.org/resources/glossary#deregistration)
-
-## Participant Removal Versus Subnet Removal
-
-Miner deregistration removes one miner from a UID slot inside a subnet that continues to exist.
-Subnet deregistration, by contrast, removes an entire subnet to free a network slot when the global
-subnet cap binds. Official mining documentation describes participant replacement under registration
-pressure, while subnet deregistration documentation describes whole-market lifecycle removal.
-
-Mixing those levels makes miner policy harder to read. A low-performing miner can be displaced
-without dissolving the subnet itself. Readers should keep miner deregistration scoped to UID
-participation inside an active netuid rather than to network-wide subnet sunset events described in
-subnet lifecycle documentation. The two removal events answer different capacity questions at
-different network levels.
-
-References:
-[Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration),
-[Subnet Deregistration](https://docs.learnbittensor.org/subnets/subnet-deregistration),
-[Glossary: Deregistration](https://docs.learnbittensor.org/resources/glossary#deregistration)
-
-## Relationship to Multiple Mechanisms
-
-Subnets can run more than one incentive mechanism in parallel. The
-[Glossary](https://docs.learnbittensor.org/resources/glossary#multiple-incentive-mechanisms) notes
-that miner performance in one mechanism does not affect their rating in another.
-
-Miner deregistration still describes removal of a low-performing miner from a subnet UID slot. When
-a subnet uses multiple mechanisms, performance for one mechanism does not by itself describe miner
-standing in another.
-
-References:
-[Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets),
-[Glossary: Multiple Incentive Mechanisms](https://docs.learnbittensor.org/resources/glossary#multiple-incentive-mechanisms)
-
-## Relationship to Deregistration
-
-Miner deregistration and deregistration address related but different scopes in Bittensor subnet
-vocabulary. The
-[Glossary: Deregistration](https://docs.learnbittensor.org/resources/glossary#deregistration)
-describes removing a subnet miner or subnet validator from a subnet due to poor performance, while
+The [Glossary: Deregistration](https://docs.learnbittensor.org/resources/glossary#deregistration)
+describes removing a subnet miner or subnet validator from a subnet due to poor performance.
 [Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration)
 describes that removal process applied to a low-performing miner when a full subnet accepts a new
 registration.
 
-For readers, deregistration is the general removal term, while miner deregistration names the
-miner-specific case of that process.
+Deregistration is the general removal term; miner deregistration names the miner-specific case of
+that process.
 
-References:
-[Glossary: Deregistration](https://docs.learnbittensor.org/resources/glossary#deregistration),
-[Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration)
+## Distinction from Subnet Deregistration
 
-## Relationship to UID Slot
+Miner deregistration vacates one UID row inside a subnet that continues to exist. Subnet
+deregistration removes an entire subnet to free a network slot when the global subnet cap binds
+([Subnet deregistration](https://docs.learnbittensor.org/subnets/subnet-deregistration),
+[Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration)).
 
-Miner deregistration and a UID slot are related but different parts of the subnet participation
-lifecycle. The [Glossary: UID Slot](https://docs.learnbittensor.org/resources/glossary#uid-slot)
-describes a participant position inside a subnet, while miner deregistration describes removal of a
-low-performing miner from that position when subnet capacity and replacement rules require it.
+A low-performing miner can be displaced without dissolving the subnet itself.
 
-For readers, a UID slot names the occupied miner position, while miner deregistration names the
-miner-specific process that can vacate that position under official subnet displacement rules.
+## Distinction from Register
 
-References: [Glossary: UID Slot](https://docs.learnbittensor.org/resources/glossary#uid-slot),
-[Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration)
+Register is the entry action that pays a dynamic burn to claim a UID. Miner deregistration is the
+removal outcome when a full subnet must displace an eligible incumbent for that entry
+([Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
+[Mining: Miner registration](https://docs.learnbittensor.org/miners#miner-registration),
+[Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration)).
 
-## Relationship to Netuid
+Registration burn payment and displacement eligibility are linked decisions on a full subnet, not
+independent steps
+([Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)).
 
-Miner deregistration and a netuid are related but different parts of Bittensor subnet vocabulary. A
-netuid selects which subnet context is in scope, while miner deregistration describes miner removal
-inside that selected subnet when eligibility rules are met. The
-[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid) places netuid at the
-subnet level, and
-[Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration)
-describes miner displacement when a full subnet accepts a new registration.
+## Distinction from Pruning Score
 
-For readers, netuid answers which subnet market is being discussed, while miner deregistration
-answers what can happen to a low-performing miner inside that subnet.
+Pruning score ranks which incumbent is weakest when a full subnet must displace one participant.
+Miner deregistration names the miner-specific removal event that follows that ranking
+([Glossary: Pruning Score](https://docs.learnbittensor.org/resources/glossary#pruning-score),
+[Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration)).
 
-References: [Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid),
-[Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration)
+- **Pruning score** — earnings ranking for displacement candidates.
+- **Miner deregistration** — miner-specific slot removal after eligibility rules apply.
 
-## Relationship to Immunity Period
+Ranking vocabulary names who is weakest; deregistration vocabulary names the removal event
+([Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period)).
 
-Miner deregistration and an immunity period address related but different parts of subnet removal
-timing. The
-[Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period)
-describes temporary protection after registration, while miner deregistration describes how a
-low-performing miner can lose a UID slot once that protection no longer applies or when other
-eligibility rules are satisfied.
+## Distinction from Coinbase
 
-For readers, immunity period names a protection window that can delay ordinary low-performance
-removal, while miner deregistration names the miner-specific displacement path after that boundary.
+Coinbase allocates epoch emissions to occupied UID slots after validator evaluations are processed.
+Miner deregistration vacates the miner's slot, so that row no longer participates in the coinbase
+round that credits emissions
+([Coinbase Implementation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase),
+[Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration)).
 
-References:
-[Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period),
-[Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration)
+- **Coinbase** — epoch emission allocation to occupied subnet slots.
+- **Miner deregistration** — removal that ends a miner's slot eligibility for those rounds.
+
+## Distinction from Yuma Consensus
+
+Miner deregistration names displacement of a lowest-scoring miner when subnet UID slots are full.
+That roster-removal lifecycle is separate from the tempo pass that converts validator weight
+submissions into emission shares
+([Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+Yuma still aggregates submitted weights and credits miner incentives and validator dividends for
+participants who remain on the netuid when the epoch closes
+([Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Immunity period and pruning score sit in related lifecycle vocabulary. Deregistration removes a
+slot; Yuma names the recurring settlement pass that reads evaluation signals
+([Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period)).
+
+- **Miner deregistration** — miner slot removal when capacity rules apply.
+- **Yuma Consensus** — on-chain mechanism that uses validator weights to determine emission shares
+  ([Yuma Consensus: Validator emissions](https://docs.learnbittensor.org/learn/yuma-consensus#validator-emissions)).
+
+## Distinction from UID Slot
+
+Miner deregistration names removal of a low-performing miner from a subnet. A UID slot names the
+indexed participant position that displacement can vacate
+([Glossary: UID Slot](https://docs.learnbittensor.org/resources/glossary#uid-slot),
+[Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration)).
+
+- **Miner deregistration** — miner-specific removal from a subnet UID row.
+- **UID slot** — indexed participant position on a netuid.
+
+Removal-event vocabulary and position vocabulary answer different slot-lifecycle questions
+([Subnet Metagraph](https://docs.learnbittensor.org/subnets/metagraph)).
 
 ## Reader Boundary
 
 This article defines the term at a high level. It does not list current miners, count available
-slots, rank subnet participants, or describe registration steps. Readers should use official subnet
-references for role-specific operational details.
-
-## Relationship to Coinbase
-
-Miner deregistration and coinbase are related but different parts of a miner's subnet lifecycle.
-Miner deregistration is the removal of a low-performing miner from a subnet UID slot when the subnet
-is full and a new miner registers. Coinbase is the per-block protocol mechanism that drives TAO
-emission, injects TAO into emitting subnets' pool reserves, accumulates pending emissions, and
-checks epoch boundaries to trigger Yuma Consensus rounds. The
-[Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration)
-documentation describes the removal process, and the
-[Coinbase Implementation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase)
-documentation describes the per-block emission operation.
-
-Holding a UID slot is what makes a miner visible to coinbase-triggered epoch rounds, so
-deregistration is the point at which a miner stops receiving coinbase-distributed incentives. While
-registered, a miner can earn a share of the emissions coinbase allocates each epoch based on
-validator evaluations; once deregistered, the freed slot no longer appears in the consensus the
-coinbase round processes, and incentives flow to whoever takes the slot. Coinbase determines the
-emissions a miner's slot can earn while occupied; miner deregistration is what ends that eligibility
-by vacating the slot.
-
-## Role Scope
+slots, rank subnet participants, or describe registration steps. Current displacement eligibility
+belongs in mining references and live subnet state at the time of observation
+([Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration)).
 
 Miner deregistration should be read as removal from a subnet miner slot, not as proof that the
-account has been removed from every Bittensor role or network context. Miner documentation describes
-miner registration and deregistration, while subnet deregistration is a separate whole-subnet
-process
-([Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration),
-[Subnet Deregistration](https://docs.learnbittensor.org/subnets/subnet-deregistration)).
-
-This distinction keeps participant-level removal separate from subnet-level removal.
-
-## Immunity Period Can Delay Miner Removal
-
-The [Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period)
-describes temporary protection after registration, while miner deregistration documentation
-describes removing a low-performing miner when a full subnet accepts a new registration. Immunity
-vocabulary therefore names a timing boundary that can delay ordinary displacement, not a permanent
-exemption from subnet performance rules.
-
-Readers evaluating miner removal should keep immunity status attached to the miner UID under review.
-Miner deregistration remains the miner-specific displacement path once eligibility rules in official
-mining documentation are satisfied
-([Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration)).
+account has been removed from every Bittensor role or network context.
 
 ## Further Reading
 

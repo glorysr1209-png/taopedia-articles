@@ -81,37 +81,6 @@ similarity. Validators submit weights reflecting round outcomes to
 [404-Repo/404-gen-subnet](https://github.com/404-Repo/404-gen-subnet) and the project site is
 [404.xyz](https://www.404.xyz).
 
-## Relationship to Dynamic TAO
-
-Subnet 17 receives emissions through Dynamic TAO, the protocol mechanism that allocates TAO
-emissions across all subnets based on their relative stake weight. The
-[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction) describes how
-Dynamic TAO determines each subnet's share of network emissions, which then flows to miners and
-validators within that subnet according to their performance scores. For 404-GEN, this means the
-total emission pool available for distribution among competing miners depends on SN17's stake weight
-relative to other subnets in the network.
-
-## Relationship to Yuma Consensus
-
-Subnet 17 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to aggregate
-validator scores into final miner weights that determine emission distribution. The
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) documentation describes how
-validator weight submissions are processed to produce consensus weights for each miner. In 404-GEN's
-context, validators submit weights based on their pairwise duel evaluations and verification checks,
-and Yuma Consensus converts those potentially divergent validator opinions into a single consensus
-ranking that determines each miner's emission share for the round.
-
-## Relationship to Multiple Mechanisms
-
-404-GEN has validators run pairwise quality duels on text-to-3D miner submissions. The
-[Glossary](https://docs.learnbittensor.org/resources/glossary#multiple-incentive-mechanisms) and
-[Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets)
-docs note that validators must evaluate miners separately for each mechanism.
-
-For readers, this article documents one subnet market. If that netuid runs more than one incentive
-mechanism, validator scores and weights should be read per mechanism rather than as one combined
-path.
-
 ## Development Stage Context
 
 The
@@ -136,6 +105,76 @@ project repository for SN17 on the production network.
 The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. A 3D model evaluation result or emission outcome from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Miner and Validator Roles
+
+Subnet 17 operates under the standard Bittensor two-role structure. Miners supply the subnet's
+capability and validators evaluate those contributions and set weights. Reward distribution follows
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus).
+
+## Pairwise Duels Rank Visual Quality
+
+The 404-GEN repository evaluates submissions through pairwise comparisons of rendered multi-view
+images judged by a vision-language model
+([404-GEN repository](https://github.com/404-Repo/404-gen-subnet)).
+
+Round rankings therefore reflect relative visual quality rather than a single absolute score.
+
+## Regeneration Verification Filters Non-Reproducible Outputs
+
+Validators regenerate top submissions from the same prompt inputs and compare the result with
+perceptual similarity scoring ([404-GEN repository](https://github.com/404-Repo/404-gen-subnet)).
+
+Submissions that cannot be reproduced or diverge from the verified regeneration are disqualified.
+
+## Validator Weights Still Flow Through Yuma Consensus
+
+Subnet 17 uses Yuma Consensus to convert validator weight submissions into emission shares each
+tempo ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+## Distinction from Dynamic TAO
+
+Subnet 17 (404-GEN) is one subnet market on netuid 17 inside Bittensor's broader Dynamic TAO
+context. Dynamic TAO names the protocol setting where subnet-level alpha and TAO interact across
+subnet markets; this article documents 404-GEN's text-to-3D competition rather than the full
+tokenomics model ([Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction),
+[Emission](https://docs.learnbittensor.org/learn/emissions),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+- **Subnet 17 (404-GEN)** — the text-to-3D miner competition documented on netuid 17.
+- **Dynamic TAO** — the protocol context for subnet markets, alpha, and TAO interaction.
+
+## Distinction from Multiple Incentive Mechanisms
+
+404-GEN describes a single scoring path on netuid 17: validators run pairwise quality duels on
+text-to-3D miner submissions. Multiple incentive mechanisms names a different subnet design where
+the same netuid runs more than one independent mechanism and validators must score each mechanism
+separately
+([Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets),
+[Glossary: Multiple Incentive Mechanisms](https://docs.learnbittensor.org/resources/glossary#multiple-incentive-mechanisms)).
+
+- **Subnet 17 (404-GEN)** — one subnet market with pairwise duel scoring on netuid 17.
+- **Multiple incentive mechanisms** — a subnet pattern with more than one independent scoring
+  mechanism.
+
+## Distinction from Yuma Consensus
+
+Subnet 17 is a Bittensor subnet at netuid 17. Yuma Consensus is the separate mechanism that converts
+validator weight submissions into emission shares each tempo
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+- **Subnet 17** — subnet market covered in this article on netuid 17.
+- **Yuma Consensus** — mechanism that turns validator weights into emission shares.
+
+## Reader Boundary
+
+Subnet 17 404-GEN should not be read as generic Bittensor subnet documentation, a hosted 3D asset
+store, or proof that one prompt win guarantees permanent leadership. It names one subnet's
+text-to-3D generation competition on netuid 17
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
 
 ## Further Reading
 

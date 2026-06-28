@@ -22,120 +22,163 @@ infoboxRows:
 
 Delegation rewards are what a delegator earns for staking TAO to a validator instead of validating
 itself. By backing a validator with stake, a delegator shares in the rewards that validator
-produces, in proportion to how much stake it contributed. The documentation frames delegation as
-exactly this arrangement: stake placed with a delegate to share in the returns.
+produces, in proportion to how much stake it contributed
+([Staking and Delegation Overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
 
-References:
-[Staking and Delegation Overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)
+## What It Represents
 
-## A Share of the Validator's Earnings
+A delegator's reward is its proportional slice of validator-side returns, scaled by stake relative
+to everything else delegated to the same validator. Before delegators are paid, the validator keeps
+a take on the delegated portion, so delegation rewards are net of that commission at tempo
+distribution
+([Glossary: Validator Take %](https://docs.learnbittensor.org/resources/glossary#validator-take-),
+[Glossary: Tempo](https://docs.learnbittensor.org/resources/glossary#tempo),
+[Emission: Distribution](https://docs.learnbittensor.org/learn/emissions#distribution)).
 
-A validator generates rewards from its role, and those rewards are split among the validator and the
-stake delegated to it. A delegator's reward is its proportional slice of that flow, scaled by how
-much stake it added relative to everything else delegated to the same validator. More stake behind a
-validator means a larger share of the same pool, not a separate reward created from nothing.
+On netuid 1, examples illustrate one subnet's delegator return path. They should not be read as
+representing production returns on another network
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
 
-References:
-[Staking and Delegation Overview](https://docs.learnbittensor.org/staking-and-delegation/delegation),
-[Dividends](https://docs.learnbittensor.org/resources/glossary#dividends)
+## Distinction from Autostaking
 
-## The Validator's Take Comes First
+Delegation rewards are the proportional return delegated stake earns after distribution and take.
+Autostaking automatically routes miner emissions into a validator-staking position
+([Auto Staking for Miners](https://docs.learnbittensor.org/miners/autostaking),
+[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
 
-Before delegators are paid, the validator keeps a take, a commission on the rewards. A delegator
-earns the remainder after that take is removed, so the take a validator sets feeds directly into
-delegator returns: a higher take leaves a smaller share for those who delegated. Comparing takes is
-therefore part of comparing what different validators offer a delegator.
+- **Delegation rewards** — proportional return delegated stake earns after distribution and take.
+- **Autostaking** — routing path that can grow the delegated position over time.
 
-References:
-[Glossary: Validator Take](https://docs.learnbittensor.org/resources/glossary#validator-take)
+## Distinction from Validator Take
 
-## Why Delegate at All
+Validator take is the commission a validator keeps from delegated-emission returns before nominators
+receive the remainder. Delegation rewards are what remains for delegated stake after that split
+([Glossary: Validator Take %](https://docs.learnbittensor.org/resources/glossary#validator-take-),
+[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
 
-Delegation lets a TAO holder earn from validation without operating a validator. The holder lends
-the weight of its stake to a validator it trusts and shares in the upside, treating the validator's
-take as the cost of that convenience. The reward is the return on that choice, set against the
-effort and risk the delegator avoids by not validating directly.
+- **Validator take** — commission kept from delegated returns before the nominator split.
+- **Delegation rewards** — proportional share that remains for delegated stake.
 
-References:
-[Staking and Delegation Overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)
+## Distinction from Nominator
 
-## The Other Side of Dividends
+A nominator is the participant role that delegates support to a validator. Delegation rewards are
+the proportional returns that role earns on delegated stake after distribution
+([Glossary: Nominator](https://docs.learnbittensor.org/resources/glossary#nominator),
+[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
 
-Delegation rewards and validator dividends describe one flow from two angles. Dividends name the
-validator-side result, while delegation rewards are the delegator's share of that result after the
-take. Reading them together explains where a delegator's earnings actually come from rather than
-treating them as a payment that appears on its own.
+- **Nominator** — role that supplies delegated support.
+- **Delegation rewards** — proportional returns that role earns after distribution.
 
-References: [Dividends](https://docs.learnbittensor.org/resources/glossary#dividends)
+## Distinction from Nominate
+
+Nominate is the action of attaching TAO support to a validator hotkey. Delegation rewards are the
+returns that attached support can earn after consensus distribution and take
+([Glossary: Nominate](https://docs.learnbittensor.org/resources/glossary#nominate),
+[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
+
+- **Nominate** — action of attaching TAO support to a validator hotkey.
+- **Delegation rewards** — returns once distribution and take run at tempo end.
+
+## Distinction from Dividends
+
+Dividends are the validator-side emission outcomes Yuma Consensus produces from bonds and miner
+incentives. Delegation rewards are the proportional share nominators receive after validator take is
+applied to the delegated portion
+([Glossary: Dividends](https://docs.learnbittensor.org/resources/glossary#emission),
+[Yuma Consensus: Validator emissions](https://docs.learnbittensor.org/learn/yuma-consensus#validator-emissions),
+[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
+
+- **Dividends** — validator-side emission outcomes from consensus.
+- **Delegation rewards** — nominator share after validator take on delegated emissions.
+
+## Distinction from Effective Stake
+
+Effective stake is the combined total of delegate-owned and nominator-delegated TAO behind a
+validator hotkey. Delegation rewards are the proportional returns delegated stake earns after
+distribution and take
+([Glossary: Effective Stake](https://docs.learnbittensor.org/resources/glossary#effective-stake),
+[Glossary: Delegation](https://docs.learnbittensor.org/resources/glossary#delegation),
+[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
+
+- **Effective stake** — combined staking total behind a delegate hotkey.
+- **Delegation rewards** — outcome vocabulary for what that support earns after take.
+
+## Distinction from Liquidity Provider Rewards
+
+Delegation rewards are a share of a validator's emissions earned by delegating stake to that
+validator. Liquidity provider rewards are fee income from trades crossing a provided liquidity range
+([Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation),
+[User Liquidity Positions](https://docs.learnbittensor.org/liquidity-positions)).
+
+- **Delegation rewards** — share of validator emissions for delegated stake.
+- **Liquidity provider rewards** — fee income from trades crossing a liquidity range.
+
+## Distinction from Staking
+
+Staking is the process of attaching TAO support to a validator. Delegation rewards are the share a
+delegator earns from that validator's emissions for providing the support
+([Glossary: Staking](https://docs.learnbittensor.org/resources/glossary#staking),
+[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
+
+- **Staking** — process of attaching TAO support to a validator.
+- **Delegation rewards** — share earned from that validator's emissions after take.
+
+## Distinction from Emission
+
+Emission names the broader subnet reward and injection flow. Delegation rewards name the nominator's
+proportional share of validator-side returns after distribution and take on delegated stake
+([Emission](https://docs.learnbittensor.org/learn/emissions),
+[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
+
+- **Emission** — broader subnet reward and injection flow.
+- **Delegation rewards** — nominator share inside one validator relationship.
+
+## Distinction from Yuma Consensus
+
+Delegation rewards name the returns that flow to nominators who stake TAO to subnet validators after
+distribution and validator take. They describe a delegator outcome inside one staking relationship,
+not the consensus mechanism that builds emission shares from weight submissions
+([Delegation](https://docs.learnbittensor.org/staking-and-delegation/delegation),
+[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary. It reads the weight matrix
+from eligible validators, applies clipping and bonding, and converts the result into miner
+incentives and validator dividend shares that fund downstream delegation flows
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Earlier sections separate delegation rewards from staking, emission, and validator take. Yuma
+settles the validator-side pool from consensus; delegation rewards describe how nominators share
+that pool after take—not how weights were aggregated
+([Emission: Distribution](https://docs.learnbittensor.org/learn/emissions#distribution)).
+
+Readers should treat Yuma as the settlement input to validator dividends, and delegation rewards as
+the delegator-facing share of what remains after take on delegated stake.
+
+- **Delegation rewards** — nominator returns after validator-side distribution and take.
+- **Yuma Consensus** — epoch-boundary settlement from validator weights to emission shares.
 
 ## Reader Boundary
 
 This page defines the concept at a high level and is not financial advice. What a delegator actually
-earns depends on the validator's performance, the take it sets, and the live distribution of stake,
-all of which change over time. The durable point is the shape of the reward: a proportional share of
-a validator's rewards, net of its take.
+earns depends on the validator's performance, the take it sets, and the live distribution of stake
+([Staking and Delegation Overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)).
 
-References:
-[Staking and Delegation Overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)
+## Distinction from Delegation
 
-## Delegator Shares Are Credited at Tempo End
-
-Official [Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes subnet
-alpha as being distributed at the end of each
-[tempo](https://docs.learnbittensor.org/resources/glossary#tempo), after
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) aggregates validator
-evaluations. A delegator's reward is a proportional slice of the validator-side flow that results
-from that distribution stage, not a separate payout label on every block.
-
-That timing keeps delegation rewards tied to finalized consensus outcomes. Validators and their
-delegators participate across the tempo, but the documented reward split — including the delegator
-share after [validator take](https://docs.learnbittensor.org/resources/glossary#validator-take-) —
-applies when distribution runs at the tempo boundary on a subnet such as netuid 1
-([Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
-
-References: [Emission](https://docs.learnbittensor.org/learn/emissions),
-[Glossary: Tempo](https://docs.learnbittensor.org/resources/glossary#tempo)
-
-## Delegation Rewards Are Subnet-Local
-
-Official
-[Staking and Delegation Overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)
-documentation treats staking as local to a subnet. TAO delegated to a validator on a subnet such as
-netuid 1 supports that validator inside that subnet's emission context, separate from delegation
-sent to the same validator's hotkeys on other netuids
-([Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
-
-Delegation rewards follow the same locality. A delegator's return depends on the validator
-relationship on the subnet where the stake was placed, rather than on a single network-wide reward
-pool copied across every subnet. Reading rewards subnet by subnet matches how delegated support is
-recorded in official staking material
-([Glossary: Delegation](https://docs.learnbittensor.org/resources/glossary#delegation)).
-
-References:
+Delegation and delegation rewards relate as an arrangement and the income it produces. Delegation is
+the act of assigning stake to a validator you do not operate, while delegation rewards are the
+ongoing emissions that arrangement pays the delegator, after the validator's take is deducted
+([Glossary: Delegation](https://docs.learnbittensor.org/resources/glossary#delegation),
 [Staking and Delegation Overview](https://docs.learnbittensor.org/staking-and-delegation/delegation),
-[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)
+[Emission: Distribution](https://docs.learnbittensor.org/learn/emissions#distribution)).
 
-## Alpha Subnets Record Delegated Stake in Alpha Units
-
-Official staking documentation states that, except on the root subnet, stake held behind a validator
-hotkey is recorded in that subnet's
-[alpha](https://docs.learnbittensor.org/resources/glossary#alpha) units after TAO enters the subnet
-pool. On a subnet such as netuid 1, a delegator therefore commits TAO through the pool and holds
-subnet-denominated stake while earning from that validator relationship
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
-
-That recording rule sits beside reward vocabulary rather than replacing it. Delegation rewards still
-name the delegator's share of validator-side returns, while alpha-subnet staking explains the unit
-in which the supporting stake is tracked after the TAO-to-alpha conversion step
-([Understanding Slippage](https://docs.learnbittensor.org/learn/slippage)).
-
-References:
-[Staking and Delegation Overview](https://docs.learnbittensor.org/staking-and-delegation/delegation),
-[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)
+- **Delegation** — the act of assigning stake to a validator you do not operate.
+- **Delegation rewards** — the emissions that delegation pays, net of validator take.
 
 ## Further Reading
 
 - [Staking and Delegation Overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)
-- [Glossary: Delegation](https://docs.learnbittensor.org/resources/glossary#delegation)
-- [Glossary: Validator Take](https://docs.learnbittensor.org/resources/glossary#validator-take)
-- [Dividends](https://docs.learnbittensor.org/resources/glossary#dividends)
+- [Glossary: Validator Take %](https://docs.learnbittensor.org/resources/glossary#validator-take-)
+- [Emission: Distribution](https://docs.learnbittensor.org/learn/emissions#distribution)
+- [Yuma Consensus: Validator emissions](https://docs.learnbittensor.org/learn/yuma-consensus#validator-emissions)

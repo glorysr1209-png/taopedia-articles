@@ -58,7 +58,8 @@ Subnet 111 operates under the standard Bittensor two-role structure. The live id
 subnet around claim-evidence extraction from scientific literature. The repository frames the system
 around user-generated-content collection and validation. In either framing, validators evaluate the
 work submitted by miners and set weights. Reward distribution follows
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus).
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus), which converts those weights
+into per-tempo [emissions](https://docs.learnbittensor.org/learn/emissions).
 
 ## On-Chain Identity
 
@@ -67,21 +68,6 @@ The live Finney identity for netuid 111 registers the subnet name as Claims, wit
 [oneoneone-io/subnet-111](https://github.com/oneoneone-io/subnet-111); no project website URL or
 Discord is set in the identity. Live subnet data is available on
 [TaoStats](https://taostats.io/subnets/111).
-
-## Relationship to Yuma Consensus
-
-Subnet 111 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert
-the content-quality weight vectors that validators submit into the emission shares distributed to
-miners and validators within the subnet each tempo. The
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) documentation describes how
-validator weight submissions are aggregated into consensus weights for each miner registered on the
-subnet.
-
-In Claims's context, validators evaluate the structured content or claim-evidence output submitted
-by miners and use those quality assessments to set weight vectors for the subnet. The
-[Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes how those
-consensus weights determine each participant's share of the subnet's accumulated emission each
-tempo.
 
 ## Development Stage Context
 
@@ -107,6 +93,39 @@ on the production network.
 The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. A content extraction result or emission outcome from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Netuid 111 Identifies the Subnet On-Chain
+
+Bittensor assigns every subnet a unique numeric identifier called a netuid, and Subnet 111 is the
+subnet registered at netuid 111
+([Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)). The
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets) reference
+explains that each subnet runs its own incentive mechanism while sharing the same underlying
+Subtensor chain, so the netuid is the stable handle that distinguishes Claims from every other
+subnet.
+
+For a reader, this means "Subnet 111" and "netuid 111" refer to the same on-chain slot. A claim
+about Claims should be tied to that netuid rather than to the registered name alone, because the
+name field can be changed on-chain while the netuid stays fixed.
+
+## Distinction from Yuma Consensus
+
+Claims on netuid 111 is a subnet whose identity describes structured claim-evidence extraction from
+scientific literature. Yuma Consensus is the separate mechanism that converts validator weight
+submissions into emission shares each tempo
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+- **Subnet 111 (Claims)** — claim-evidence graph extraction subnet at netuid 111.
+- **Yuma Consensus** — mechanism that turns validator weights into emission shares.
+
+## Reader Boundary
+
+Subnet 111 Claims should not be read as generic Bittensor subnet documentation, a peer-reviewed
+scientific authority, or proof that any extracted claim is true. It names one subnet whose on-chain
+identity registers it for turning scientific literature into a structured claim-evidence graph on
+netuid 111 ([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
 
 ## Further Reading
 

@@ -57,11 +57,11 @@ For readers comparing MANTIS with other financial subnets, the important distinc
 of labeled outcomes. The subnet uses crypto, foreign-exchange, metal, breakout, and funding-rate
 contexts as separate tests of market-signal quality. That makes its reward surface broader than a
 single price oracle, while still remaining narrower than a general finance assistant: the public
-materials describe recurring quantitative forecasting challenges, not discretionary research reports
-or portfolio management advice.
-
-References: [MANTIS README](https://raw.githubusercontent.com/Barbariandev/MANTIS/main/README.md),
-[MANTIS miner guide](https://raw.githubusercontent.com/Barbariandev/MANTIS/main/MINER_GUIDE.md)
+materials — the
+[MANTIS README](https://raw.githubusercontent.com/Barbariandev/MANTIS/main/README.md) and
+[MANTIS miner guide](https://raw.githubusercontent.com/Barbariandev/MANTIS/main/MINER_GUIDE.md) —
+describe recurring quantitative forecasting challenges, not discretionary research reports or
+portfolio management advice.
 
 ## Miner and Validator Roles
 
@@ -85,22 +85,6 @@ Live SN123 data is available on [TaoStats](https://taostats.io/subnets/123). The
 identity for netuid 123 reports the subnet name as MANTIS and the GitHub repository as
 [Barbariandev/MANTIS](https://github.com/Barbariandev/MANTIS). The URL, contact, Discord, and
 description fields are currently blank.
-
-## Relationship to Yuma Consensus
-
-Subnet 123 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert
-the forecast-salience weight vectors that validators submit into the emission shares distributed to
-miners and validators within the subnet each tempo. The
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) documentation describes how
-validator weight submissions are aggregated into consensus weights for each miner registered on the
-subnet.
-
-In MANTIS's context, validators decrypt time-locked forecast embeddings after market maturation, run
-challenge-specific scoring code to estimate per-hotkey signal salience, smooth the resulting
-weights, and submit those weight vectors to the subnet. The
-[Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes how those
-consensus weights determine each participant's share of the subnet's accumulated emission each
-tempo.
 
 ## Development Stage Context
 
@@ -126,6 +110,39 @@ registered project repository for SN123 on the production network.
 The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. A forecast embedding result or emission outcome from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Netuid 123 Identifies the Subnet On-Chain
+
+Bittensor assigns every subnet a unique numeric identifier called a netuid, and Subnet 123 is the
+subnet registered at netuid 123
+([Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)). The
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets) reference
+explains that each subnet runs its own incentive mechanism while sharing the same underlying
+Subtensor chain, so the netuid is the stable handle that distinguishes MANTIS from every other
+subnet.
+
+For a reader, this means "Subnet 123" and "netuid 123" refer to the same on-chain slot. A claim
+about MANTIS should be tied to that netuid rather than to the registered name alone, because the
+name field can be changed on-chain while the netuid stays fixed.
+
+## Distinction from Yuma Consensus
+
+MANTIS on netuid 123 runs a forecasting subnet where miners submit encrypted market-signal
+embeddings and validators score their salience across financial prediction challenges. That subnet
+scoring produces the validator weights Yuma Consensus later aggregates into emission shares each
+tempo; it does not replace Yuma's role in turning submitted weights into miner and validator
+emissions ([MANTIS README](https://raw.githubusercontent.com/Barbariandev/MANTIS/main/README.md),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+## Reader Boundary
+
+Subnet 123 MANTIS should not be read as generic Bittensor subnet documentation, financial, trading,
+or investment advice, or a substitute for the subnet's own primary sources. It names the on-chain
+subnet registered at netuid 123 under the identity "MANTIS"
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
 
 ## Further Reading
 

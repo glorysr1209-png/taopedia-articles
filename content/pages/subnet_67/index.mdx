@@ -60,19 +60,6 @@ Live SN67 data is available on [TaoStats](https://taostats.io/subnets/67). The s
 research-task and evaluation details in this article come from public Harnyx materials rather than
 from live identity fields.
 
-## Relationship to Yuma Consensus
-
-Subnet 67 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert the
-deep-research score weight vectors that validators submit into the emission shares distributed to
-miners and validators within the subnet each tempo. The linked documentation describes how validator
-weight submissions are aggregated into consensus weights for each miner registered on the subnet.
-
-In Harnyx's context, validators run miner-submitted research agents in sandboxed environments, score
-the returned answers against reference answers, aggregate scores across task batches, and publish
-weights on-chain for the subnet. The [Emission](https://docs.learnbittensor.org/learn/emissions)
-documentation describes how those consensus weights determine each participant's share of the
-subnet's accumulated emission each tempo.
-
 ## Development Stage Context
 
 The
@@ -85,6 +72,52 @@ On mainnet, Subnet 67 is registered as the live production subnet at netuid 67. 
 [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. Participation examples or emission outcomes from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Distinction from Yuma Consensus
+
+Subnet 67 (Harnyx) is the netuid where miners build deep-research agents that answer assigned
+questions with stronger evidence and synthesis. It names the research-agent evaluation context, not
+the recurring settlement step that converts validator weight submissions into emission shares
+([Harnyx README](https://raw.githubusercontent.com/harnyx/harnyx/main/README.md),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on each subnet. It reads
+the weight matrix from eligible validators, applies clipping and bonding, and converts the result
+into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Earlier sections separate Harnyx benchmark records, development stage boundaries, and research-task
+evaluation from generic subnet registration. Validators score researched answers into weights; Yuma
+settles the consensus outcome from eligible submissions on netuid 67—not the agent answer payload
+itself ([Glossary: Weight Matrix](https://docs.learnbittensor.org/resources/glossary#weight-matrix),
+[Weight Copying](https://docs.learnbittensor.org/learn/yuma-consensus#weight-copying)).
+
+Readers should treat Subnet 67 as Harnyx's deep-research subnet, and Yuma as the epoch-boundary
+mechanism that allocates rewards from consensus while validators remain active.
+
+- **Subnet 67 (Harnyx)** — deep-research agent competition subnet.
+- **Yuma Consensus** — epoch-boundary settlement from eligible validator weights to emission shares.
+
+## Reader Boundary
+
+Subnet 67 Harnyx should not be read as generic Bittensor subnet documentation, a general web search
+engine, or a simple question-answer chatbot benchmark. The Harnyx materials frame the deliverable as
+a deep-research agent workflow that decomposes questions, retrieves and ranks information, and
+synthesizes evidence under constraints
+([Harnyx README](https://raw.githubusercontent.com/harnyx/harnyx/main/README.md)).
+
+It is also not a one-off leaderboard. Validators score answers against reference answers in batches,
+and champion replacement is governed by a dethroning rule rather than a single noisy win. Validator
+weights still flow through Yuma Consensus to determine emissions at the epoch boundary
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Rewards are also not limited to the single champion. The README describes a separate
+participant-emission component for other miners in a batch, tiered by how their submission's score
+ranks against the rest of the batch: the top tier of participants receives a higher share, a middle
+tier receives the base share, and the lowest-ranked participants receive none
+([Harnyx README](https://raw.githubusercontent.com/harnyx/harnyx/main/README.md)).
 
 ## Further Reading
 

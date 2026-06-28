@@ -79,10 +79,6 @@ challenge is derived from that nonce and the miner's output commitment, so a min
 layers that will be checked before finishing the inference. This keeps the proof sample tied to the
 specific request and response rather than to a reusable certificate created in advance.
 
-References:
-[Verathos overview](https://raw.githubusercontent.com/verathos-ai/verathos/main/docs/intro.md),
-[Verathos inference protocol](https://raw.githubusercontent.com/verathos-ai/verathos/main/docs/inference_protocol.md)
-
 ## Miner and Validator Roles
 
 Miners provide AI compute and attach proof evidence to returned results. Validators check those
@@ -95,21 +91,6 @@ perform cheaper verification and scoring before rewards flow through the subnet.
 Live SN96 data is available on [TaoStats](https://taostats.io/subnets/96). The source-backed
 verification and subnet-role details in this article come from the public Verathos repository and
 documentation rather than from live identity fields.
-
-## Relationship to Yuma Consensus
-
-Subnet 96 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert the
-proof-verified inference weight vectors that validators submit into the emission shares distributed
-to miners and validators within the subnet each tempo. The
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) documentation describes how
-validator weight submissions are aggregated into consensus weights for each miner registered on the
-subnet.
-
-In Verathos's context, validators check cryptographic proofs attached to miner-returned AI inference
-results, combining proof validity with performance signals into weight vectors for the subnet. The
-[Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes how those
-consensus weights determine each participant's share of the subnet's accumulated emission each
-tempo.
 
 ## Development Stage Context
 
@@ -135,6 +116,60 @@ mechanism that applies on the production network.
 The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. A verified inference result or emission outcome from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Verification Samples Requests Rather Than Replaying Full Models
+
+The
+[inference verification protocol](https://raw.githubusercontent.com/verathos-ai/verathos/main/docs/inference_protocol.md)
+describes probabilistic proof checks derived from each request's nonce and output commitment.
+Validators can reject dishonest serving without rerunning the full model, but a single passing proof
+does not by itself prove every future response will be honest without continued checks.
+
+## Proof Failure Can Trigger Probation, Not Just Lower Quality Scores
+
+The same protocol ties detected proof failures to probation economics where reward eligibility can
+be removed until a miner demonstrates clean behavior again. Proof validity is therefore a gateway to
+subnet scoring, not a cosmetic audit log separate from emissions.
+
+Validator weights still flow through Yuma Consensus to determine emissions each tempo
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+## Distinction from Yuma Consensus
+
+Subnet 96 (Verathos) is the netuid where miners provide verified AI inference with cryptographic
+proof evidence and validators check those proofs without rerunning full models. It names the
+verified-compute inference context, not the recurring settlement step that converts validator weight
+submissions into emission shares
+([Verathos overview](https://raw.githubusercontent.com/verathos-ai/verathos/main/docs/intro.md),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on each subnet. It reads
+the weight matrix from eligible validators, applies clipping and bonding, and converts the result
+into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Earlier sections separate Verathos probabilistic proof checks, probation economics, and environment
+boundaries from generic subnet registration. Validators score verified inference into weights; Yuma
+settles the consensus outcome from eligible submissions on netuid 96—not the inference proof payload
+itself ([Glossary: Weight Matrix](https://docs.learnbittensor.org/resources/glossary#weight-matrix),
+[Weight Copying](https://docs.learnbittensor.org/learn/yuma-consensus#weight-copying)).
+
+Readers should treat Subnet 96 as Verathos's verified-inference subnet, and Yuma as the
+epoch-boundary mechanism that allocates rewards from consensus while validators remain active.
+
+- **Subnet 96 (Verathos)** — verified AI inference subnet at netuid 96.
+- **Yuma Consensus** — epoch-boundary settlement from eligible validator weights to emission shares.
+
+## Reader Boundary
+
+Subnet 96 Verathos should not be read as generic Bittensor subnet documentation, a guarantee that
+every model layer is rechecked on every request, or proof that verified training is already the live
+subnet product. The
+[Verathos overview](https://raw.githubusercontent.com/verathos-ai/verathos/main/docs/intro.md)
+describes verified inference as the current focus, with verified training still described as in
+testing or development.
 
 ## Further Reading
 

@@ -21,147 +21,130 @@ infoboxRows:
 # UID Trimming
 
 UID trimming is a subnet-owner operation that reduces the number of registered neuron UIDs on a
-subnet down to a chosen maximum and compacts the remaining UIDs into consecutive indices. Official
-documentation presents it as a way for a subnet owner to manage the active participant base while
-keeping clean, sequential UID numbering.
+subnet down to a chosen maximum and compacts the remaining UIDs into consecutive indices. The
+[UID Trimming](https://docs.learnbittensor.org/subnets/uid-trimming) guide presents it as a way for
+a subnet owner to manage the active participant base while keeping clean, sequential UID numbering.
 
-References: [UID Trimming](https://docs.learnbittensor.org/subnets/uid-trimming)
+## What It Represents
 
-## How Trimming Selects UIDs
+UID trimming removes the lowest emitters first until the live count reaches an owner-chosen maximum,
+then compresses survivors into consecutive indices. Immune UIDs and owner-owned UIDs are protected;
+trimming is a manual sudo action with documented rate limits and minimum target counts
+([UID Trimming](https://docs.learnbittensor.org/subnets/uid-trimming),
+[Glossary: Sudo](https://docs.learnbittensor.org/resources/glossary#sudo)).
 
-Trimming removes the weakest participants first. The documentation describes the process as starting
-from the lowest emitters and working upward, ranking UIDs by emission scores and removing low
-performers until the remaining count is at or below the chosen maximum. It is driven by emission
-rather than by a separate pruning score.
+Examples tied to netuid 1 illustrate one subnet's owner trim path. They should not be read as
+representing production UID layout or trim eligibility on another network
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
 
-Reference: [UID Trimming](https://docs.learnbittensor.org/subnets/uid-trimming)
+## Distinction from Deregistration
 
-## Compression of Remaining UIDs
+Deregistration recycles one incumbent slot when a full subnet admits a new registration. UID
+trimming is a subnet-owner sudo action that removes many low emitters in one pass and compresses
+survivors into consecutive indices
+([UID Trimming](https://docs.learnbittensor.org/subnets/uid-trimming),
+[Glossary: Deregistration](https://docs.learnbittensor.org/resources/glossary#deregistration),
+[Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration)).
 
-After the low performers are removed, the survivors are compressed to the left so their indices stay
-consecutive. The documentation gives the example that if UIDs 5, 7, and 9 survive, they become 0, 1,
-and 2. This keeps the subnet's UID numbering contiguous rather than leaving gaps where trimmed slots
-used to be.
+- **UID trimming** — owner-initiated bulk reduction to a target count with survivor compression.
+- **Deregistration** — one incumbent removed when a full subnet accepts a new registration.
 
-Reference: [UID Trimming](https://docs.learnbittensor.org/subnets/uid-trimming)
+## Distinction from Pruning Score
 
-## Protected UIDs
+Pruning score ranks miners when a full subnet receives a new registration and one slot must open.
+UID trimming is a subnet-owner bulk resize that removes many low emitters down to a chosen maximum
+([UID Trimming](https://docs.learnbittensor.org/subnets/uid-trimming),
+[Glossary: Pruning Score](https://docs.learnbittensor.org/resources/glossary#pruning-score)).
 
-Not every UID can be trimmed. The documentation states that temporally immune UIDs, those still
-within the immunity period after a recent registration, and owner-owned UIDs are protected from
-trimming. It also notes that the number of immune UIDs must not exceed 80% of the maximum UID count.
+- **Pruning score** — ranking input when one slot opens for a new registrant.
+- **UID trimming** — owner-initiated bulk reduction to a target count.
 
-References: [UID Trimming](https://docs.learnbittensor.org/subnets/uid-trimming),
-[Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period)
+## Distinction from Immunity Period
 
-## Owner Control and Limits
+Immunity period protects a newly registered UID from displacement for a grace window. UID trimming
+skips immune UIDs but names the owner resize operation, not the protection rule
+([Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period),
+[UID Trimming](https://docs.learnbittensor.org/subnets/uid-trimming)).
 
-Trimming is a sudo operation that only the subnet owner, the wallet that created the subnet, can
-perform; it is triggered manually rather than automatically. The documentation lists a rate limit of
-216,000 blocks, about 30 days, between trims, and states that the minimum count an owner can trim a
-subnet down to is currently 64. These are documented protocol limits, and the values in force should
-be read for the subnet in question.
+- **UID trimming** — owner-initiated bulk reduction to a target count.
+- **Immunity period** — newcomer protection window before displacement.
 
-Reference: [UID Trimming](https://docs.learnbittensor.org/subnets/uid-trimming)
+## Distinction from Max Allowed UIDs
 
-## Trimming Stops at the Owner's Target Count
+Max allowed UIDs is the subnet capacity ceiling. UID trimming lowers the live count toward a smaller
+owner-chosen maximum and compresses survivors into contiguous indices
+([Glossary: Max Allowed UIDs](https://docs.learnbittensor.org/subnets/subnet-hyperparameters#maxalloweduids),
+[UID Trimming](https://docs.learnbittensor.org/subnets/uid-trimming)).
 
-The owner chooses a maximum UID count, and trimming removes the lowest emitters until the subnet
-reaches that ceiling or runs out of eligible removals. The operation is a bulk resize rather than a
-single-slot replacement, which is why it can remove many low performers in one owner action instead
-of waiting for registrations one at a time.
+- **Max allowed UIDs** — configured capacity ceiling for registrations.
+- **UID trimming** — owner action removing low emitters to a target count.
 
-That target count is the stopping rule. Emission ranking decides who goes first, but the owner sets
-how small the active participant set should become once trimming finishes
-([UID Trimming](https://docs.learnbittensor.org/subnets/uid-trimming)).
+## Distinction from Register
 
-References: [UID Trimming](https://docs.learnbittensor.org/subnets/uid-trimming),
-[Glossary: Emission](https://docs.learnbittensor.org/resources/glossary#emission)
+Register is the subnet-entry path that assigns a UID after paying the registration burn. Trimming
+removes low emitters; trimmed participants must register again if they want to return
+([Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
+[UID Trimming](https://docs.learnbittensor.org/subnets/uid-trimming)).
 
-## Too Many Immune UIDs Can Block Trimming
+- **UID trimming** — owner-initiated removal and compression of low emitters.
+- **Register** — subnet entry that assigns a UID, including re-entry after a trim.
 
-Temporarily immune registrations and owner-owned UIDs are protected from trimming. The trimming docs
-also cap immune UIDs at 80% of the subnet's maximum UID count. When too many slots are protected,
-the owner cannot remove enough participants to reach the chosen target in that pass.
+## Distinction from Sudo
 
-The cap keeps bulk trimming from colliding with the grace period for newcomers. Immunity gives
-recent registrations time to earn before they can be selected, while the 80% limit prevents that
-protection from filling so much of the subnet that trimming cannot proceed
-([Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period)).
+Sudo is the privileged control mode that lets the subnet owner perform owner-only chain actions. UID
+trimming is one specific sudo operation that resizes the participant set
+([Glossary: Sudo](https://docs.learnbittensor.org/resources/glossary#sudo),
+[UID Trimming](https://docs.learnbittensor.org/subnets/uid-trimming)).
 
-References: [UID Trimming](https://docs.learnbittensor.org/subnets/uid-trimming),
-[Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period)
+- **UID trimming** — the owner sudo action that removes low emitters and compresses survivors.
+- **Sudo** — the privileged owner control mode that authorizes trimming and other owner-only
+  actions.
 
-## Trimmed Slots Lose Their On-Chain Neuron Data
+## Distinction from Mechanism Count
 
-When a UID is trimmed, its neuron record is permanently deleted from chain state rather than left as
-an empty index. That deletion is stronger than ordinary deregistration language suggests on its own:
-the trimmed participant does not simply yield a slot while leaving historical data in place.
+Mechanism count sets how many incentive mechanisms run on a subnet. UID trimming removes excess UIDs
+when live registration exceeds the configured ceiling
+([UID Trimming](https://docs.learnbittensor.org/subnets/uid-trimming),
+[Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)).
 
-Compression then renumbers the survivors into consecutive indices. Trimming therefore both removes
-low emitters and clears their on-chain records before the remaining UIDs are packed into a
-contiguous set ([UID Trimming](https://docs.learnbittensor.org/subnets/uid-trimming)).
+- **Mechanism count** — the configured number of incentive mechanisms on a subnet.
+- **UID trimming** — the action that brings live UID count back under the configured ceiling.
 
-References: [UID Trimming](https://docs.learnbittensor.org/subnets/uid-trimming),
-[Glossary: Deregistration](https://docs.learnbittensor.org/resources/glossary#deregistration)
+## Distinction from Yuma Consensus
 
-## Relationship to Deregistration
+UID trimming is the subnet-owner sudo action that reduces active participant slots on a netuid. It
+names metagraph capacity management, not the epoch-boundary settlement that converts validator
+weight submissions into emission shares
+([UID Trimming](https://docs.learnbittensor.org/subnets/uid-trimming),
+[Glossary: UID slot](https://docs.learnbittensor.org/resources/glossary#uid-slot)).
 
-Trimming is distinct from deregistration. Deregistration replaces the single lowest performer when a
-new registration arrives on a full subnet, while trimming is an owner-initiated bulk reduction of
-the UID set down to a target size. The documentation also notes that a trimmed UID's data is
-permanently deleted from the blockchain.
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on the selected netuid. It
+reads the weight matrix from eligible validators who remain on the trimmed metagraph, applies
+clipping and bonding, and converts the result into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
 
-References: [UID Trimming](https://docs.learnbittensor.org/subnets/uid-trimming),
-[Glossary: Deregistration](https://docs.learnbittensor.org/resources/glossary#deregistration)
+Trimming changes how many UID slots the subnet exposes; Yuma still settles weight signals from
+participants who occupy remaining slots. Capacity management and consensus settlement are separate
+administrative and reward layers on the same netuid
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+Readers should treat UID trimming as an owner-initiated resize action, and Yuma as the recurring
+mechanism that allocates rewards from validator weights on the active metagraph.
+
+- **UID trimming** — owner sudo action that reduces active participant slots on one netuid.
+- **Yuma Consensus** — epoch-boundary settlement from eligible validator weights to emission shares.
 
 ## Reader Boundary
 
 This page defines the concept at a high level. It does not report which UIDs exist on any particular
 subnet, which would be trimmed, or whether an owner has trimmed recently. Those are live chain state
-and should be checked for the relevant netuid. The numbers here, such as the 64 minimum and the
-roughly 30-day rate limit, are documented protocol values.
-
-Reference: [UID Trimming](https://docs.learnbittensor.org/subnets/uid-trimming)
-
-## Trimmed Participants Must Re-Register
-
-Official [UID Trimming](https://docs.learnbittensor.org/subnets/uid-trimming) documentation states
-that if a UID was trimmed, the participant must
-[register](https://docs.learnbittensor.org/resources/glossary#register) again to participate and
-receives a new UID number. The trimmed neuron starts fresh with default scores rather than keeping
-the old slot.
-
-That recovery path differs from compression for survivors. Remaining UIDs are renumbered into
-consecutive indices on a subnet such as netuid 1, while a trimmed participant leaves the subnet
-snapshot until a new registration succeeds.
-
-## Trimming Deletes Listed On-Chain Neuron Data
-
-When a UID is trimmed, the trimming guide lists deleted material including UID-to-hotkey mapping,
-[weights](https://docs.learnbittensor.org/resources/glossary#validator-weights) set to other
-neurons, [bonds](https://docs.learnbittensor.org/resources/glossary#validator-miner-bonds) from
-validators, [axon](https://docs.learnbittensor.org/resources/glossary#axon) information, neuron
-certificates, and [last update](https://docs.learnbittensor.org/resources/glossary#last-update)
-timestamps. The deletion is permanent rather than leaving an empty index.
-
-Survivors keep associated state that the trim operation migrates during compression. Trimmed slots
-therefore remove both the UID and the historical neuron record tied to it.
-
-## Trim Operations Incur Transaction Fees
-
-The UID trimming guide notes that trim operations incur
-[transaction fees](https://docs.learnbittensor.org/resources/glossary#transaction-fees) for the
-underlying blockchain transactions they trigger. The owner-initiated resize therefore carries a
-documented chain cost separate from registration burn economics.
-
-Fee vocabulary stays separate from emission ranking. Trimming selects low emitters first, but
-executing the owner [sudo](https://docs.learnbittensor.org/resources/glossary#sudo) action still
-pays the fees the chain charges for the extrinsic
-([Transaction Fees](https://docs.learnbittensor.org/learn/fees)).
+and should be checked for the relevant netuid at the time of observation
+([UID Trimming](https://docs.learnbittensor.org/subnets/uid-trimming)).
 
 ## Further Reading
 
 - [UID Trimming](https://docs.learnbittensor.org/subnets/uid-trimming)
 - [Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period)
 - [Glossary: Deregistration](https://docs.learnbittensor.org/resources/glossary#deregistration)
+- [Glossary: Pruning Score](https://docs.learnbittensor.org/resources/glossary#pruning-score)

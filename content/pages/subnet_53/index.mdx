@@ -30,9 +30,11 @@ server role. Public sources describe the subnet around trading strategies and a 
 surface, so miner work centers on producing strategy performance that can be ranked by the subnet.
 
 Validators perform the broader Bittensor role of turning observed subnet performance into weights.
-The public sources available for SN53 describe the strategy objective more clearly than validator
-implementation details, so operators should rely on current subnet tooling and live chain state for
-setup specifics.
+Those weights feed into [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+whose consensus weights then help determine per-tempo
+[emissions](https://docs.learnbittensor.org/learn/emissions). The public sources available for SN53
+describe the strategy objective more clearly than validator implementation details, so operators
+should rely on current subnet tooling and live chain state for setup specifics.
 
 ## On-Chain Identity
 
@@ -45,20 +47,6 @@ That Finney identity reports the subnet name as EfficientFrontier and the GitHub
 EfficientFrontier-SignalPlus/EfficientFrontier. At the time this article was prepared, that GitHub
 repository did not expose a public README, so this article avoids repository-derived implementation
 claims.
-
-## Relationship to Yuma Consensus
-
-Subnet 53 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert
-validator weight vectors into the emission shares distributed to miners and validators within the
-subnet each tempo. The linked documentation describes how validator weight submissions are
-aggregated into consensus weights for each miner registered on the subnet.
-
-EfficientFrontier's registered GitHub repository did not expose a public README at the time of
-writing. Public subnet profiles describe the subnet around risk-weighted trading strategies and a
-SignalPlus trading surface, but no source-verified description of how validators score miners on
-Subnet 53 is publicly available. The [Emission](https://docs.learnbittensor.org/learn/emissions)
-documentation describes how consensus weights determine each participant's share of the subnet's
-accumulated emission each tempo.
 
 ## Development Stage Context
 
@@ -73,6 +61,29 @@ On mainnet, EfficientFrontier (SN53) is registered as the live production subnet
 [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. Participation examples or emission outcomes from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Distinction from Yuma Consensus
+
+EfficientFrontier on netuid 53 runs a financial-trading subnet focused on risk-weighted crypto
+trading strategies and live trading data. That subnet scoring produces the validator weights Yuma
+Consensus later aggregates into emission shares each tempo; it does not replace Yuma's role in
+turning submitted weights into miner and validator emissions
+([Subnet 53 on TaoMarketCap](https://taomarketcap.com/subnets/53),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[emissions](https://docs.learnbittensor.org/learn/emissions),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+## Reader Boundary
+
+Subnet 53 EfficientFrontier should not be read as generic Bittensor subnet documentation, a managed
+trading or investment service, or a forecast of returns. It names one subnet's competition over
+risk-weighted crypto trading strategies measured against live trading data on netuid 53
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
+
+A miner's standing reflects ranked strategy performance on the subnet's measured signal, so it
+should not be read as a recommendation to trade or a promise of profit
+([Subnet 53 on TaoStats](https://taostats.io/subnets/53)).
 
 ## Further Reading
 

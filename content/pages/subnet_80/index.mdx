@@ -56,10 +56,6 @@ an externally measurable mining substrate. It still depends on validators and
 [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus), but the underlying work is
 Scrypt hashrate rather than generated text, retrieved data, or model-training improvement.
 
-References:
-[DogeLayer README source](https://raw.githubusercontent.com/dogelayer-ai/dogelayer/main/README.md),
-[DogeLayer website](https://dogelayer.ai)
-
 ## Miner and Validator Roles
 
 Miners supply Scrypt hashrate associated with a Bittensor hotkey. The DogeLayer documentation
@@ -79,23 +75,6 @@ dogelayer, with the description "Dogelayer is the world's first mining pool enab
 to join Bittensor subnet." The GitHub repository is
 [dogelayer-ai/dogelayer](https://github.com/dogelayer-ai/dogelayer).
 
-## Relationship to Yuma Consensus
-
-Subnet 80 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert the
-hashrate-contribution weight vectors that validators submit into the emission shares distributed to
-miners and validators within the subnet each tempo. The
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) documentation describes how
-validator weight submissions are aggregated into consensus weights for each miner registered on the
-subnet.
-
-In DogeLayer's context, validators evaluate miner contributions by comparing the share value each
-miner produces over a measurement period, ranking miners that provide more valuable Scrypt hashrate
-higher in the weight distribution. Unlike subnets that evaluate model outputs or generated content,
-DogeLayer's weight signal comes from externally measurable proof-of-work contribution. The
-[Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes how those
-consensus weights determine each participant's share of the subnet's accumulated emission each
-tempo.
-
 ## Development Stage Context
 
 The
@@ -108,6 +87,56 @@ On mainnet, Subnet 80 is registered as the live production subnet at netuid 80. 
 [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. Participation examples or emission outcomes from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Two Reward Paths, One Hashrate Contribution
+
+The same README separates direct cryptocurrency mining earnings, collected and redistributed through
+the DogeLayer platform, from alpha-token rewards tied to hashpower value for registered subnet
+miners. Pointing hardware at the pool alone does not describe both paths; registration on subnet 80
+is what connects hashrate work to the alpha incentive track.
+
+## Validator Weights Follow Measured Share Value
+
+Validators rank miners by the share value produced over each measurement period rather than by
+self-reported hashrate claims. That keeps subnet weights anchored to tracked mining contribution
+before Yuma Consensus turns validator agreement into emissions.
+
+Validator weights still flow through Yuma Consensus to determine emissions at the epoch boundary
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+## Distinction from Yuma Consensus
+
+Subnet 80 (DogeLayer) is the netuid where miners contribute Scrypt hashrate toward LTC/DOGE mining
+and validators rank measured share value over each period. It names the proof-of-work hashrate task
+context, not the recurring settlement step that converts validator weight submissions into emission
+shares ([DogeLayer README](https://raw.githubusercontent.com/dogelayer-ai/dogelayer/main/README.md),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on each subnet. It reads
+the weight matrix from eligible validators, applies clipping and bonding, and converts the result
+into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Earlier sections separate DogeLayer pool hashrate tracking and alpha registration from generic
+subnet slots. Validators score share value into weights; Yuma settles the consensus outcome from
+eligible submissions on netuid 80—not the Scrypt mining pool payload itself
+([Glossary: Weight Matrix](https://docs.learnbittensor.org/resources/glossary#weight-matrix),
+[Weight Copying](https://docs.learnbittensor.org/learn/yuma-consensus#weight-copying)).
+
+Readers should treat Subnet 80 as DogeLayer's Scrypt hashrate subnet, and Yuma as the epoch-boundary
+mechanism that allocates rewards from consensus while validators remain active.
+
+- **Subnet 80 (DogeLayer)** — Scrypt proof-of-work hashrate subnet.
+- **Yuma Consensus** — epoch-boundary settlement from eligible validator weights to emission shares.
+
+## Reader Boundary
+
+Subnet 80 DogeLayer rewards Scrypt mining hashrate rather than model outputs or retrieved data. The
+[DogeLayer README](https://raw.githubusercontent.com/dogelayer-ai/dogelayer/main/README.md)
+describes miners earning through separate LTC/DOGE mining rewards and Bittensor alpha-token
+incentives for participants registered on netuid 80.
 
 ## Further Reading
 

@@ -32,21 +32,9 @@ maintaining eligible liquidity that the subnet can measure.
 
 Validators run the scoring and publication side of the subnet. The README describes validator work
 as calculating miner scores from liquidity positions, normalizing those scores into weights, and
-publishing the resulting weights to the Bittensor network.
-
-## Relationship to Yuma Consensus
-
-OxMarkets connects its liquidity scoring to Bittensor through validator weight publication. The
-Cartha Validator README describes validator-side scoring from eligible liquidity positions and
-weight publication to the Bittensor network, while the architecture guide describes those weights as
-the normalized output of the scoring process.
-
-Those published weights are the subnet-level input that
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) aggregates when determining
-miner consensus weights. The [Emission](https://docs.learnbittensor.org/learn/emissions)
-documentation describes how those consensus weights determine each participant's share of subnet
-emission, so the OxMarkets-specific contribution remains the liquidity-derived score before that
-Bittensor-wide consensus and emission layer.
+publishing the resulting weights to the Bittensor network, where
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) aggregates them and helps
+determine per-tempo [emissions](https://docs.learnbittensor.org/learn/emissions).
 
 ## Evaluation Context
 
@@ -123,6 +111,39 @@ describes the mechanism that applies on the production network.
 The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. A liquidity position result or emission outcome from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Netuid 35 Identifies the Subnet On-Chain
+
+Bittensor assigns every subnet a unique numeric identifier called a netuid, and Subnet 35 is the
+subnet registered at netuid 35
+([Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)). The
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets) reference
+explains that each subnet runs its own incentive mechanism while sharing the same underlying
+Subtensor chain, so the netuid is the stable handle that distinguishes OxMarkets from every other
+subnet.
+
+For a reader, this means "Subnet 35" and "netuid 35" refer to the same on-chain slot. A claim about
+OxMarkets should be tied to that netuid rather than to the registered name alone, because the name
+field can be changed on-chain while the netuid stays fixed.
+
+## Distinction from Yuma Consensus
+
+OxMarkets on netuid 35 runs a liquidity-focused subnet where validators score miner positions and
+publish weights for the network. That subnet scoring produces the validator weights Yuma Consensus
+later aggregates into emission shares each tempo; it does not replace Yuma's role in turning
+submitted weights into miner and validator emissions
+([Cartha Validator README](https://raw.githubusercontent.com/General-Tao-Ventures/cartha-validator/main/README.md),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[emissions](https://docs.learnbittensor.org/learn/emissions),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+## Reader Boundary
+
+Subnet 35 OxMarkets should not be read as generic Bittensor subnet documentation, financial,
+trading, or investment advice, or a substitute for the subnet's own primary sources. It names the
+on-chain subnet registered at netuid 35 under the identity "OxMarkets"
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
 
 ## Further Reading
 

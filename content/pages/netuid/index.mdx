@@ -18,277 +18,154 @@ infoboxRows:
 
 # Netuid
 
-A netuid is the identifier used to select a Bittensor subnet context. Official Bittensor
-documentation uses netuid values when describing subnet-specific state, including metagraph data for
-a selected subnet.
-
-References: [Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid),
-[The Subnet Metagraph](https://docs.learnbittensor.org/subnets/metagraph)
-
-## Subnet Context
-
-The useful meaning of a netuid is contextual: it tells readers which subnet is being discussed. A
-metagraph, validator weights, miner registrations, and many subnet-level values are interpreted
-inside that selected subnet context rather than across the whole Bittensor network at once.
-
-Reference: [The Subnet Metagraph](https://docs.learnbittensor.org/subnets/metagraph)
-
-## Why It Matters
-
-Netuids help separate subnet-specific state. A reader may see the same kind of value, such as a UID
-slot or a validator weight, but its meaning depends on the subnet selected by the netuid. This keeps
-subnet discussions precise and avoids mixing state from different subnet markets or mechanisms.
-
-References: [Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid),
-[Glossary: Metagraph](https://docs.learnbittensor.org/resources/glossary#metagraph)
+A netuid is the identifier used to select a Bittensor subnet context. The
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid) places netuid at the
+subnet level, and Bittensor documentation uses netuid values when describing subnet-specific state,
+including [metagraph](https://docs.learnbittensor.org/resources/glossary#metagraph) data for a
+selected subnet ([The Subnet Metagraph](https://docs.learnbittensor.org/subnets/metagraph)).
 
 ## Netuid and UID
 
 Netuid and UID are distinct identifiers. A netuid identifies a subnet, while a UID identifies a
-participant position within that subnet. The official
+participant position within that subnet. The
 [Glossary: UID Slot](https://docs.learnbittensor.org/resources/glossary#uid-slot) describes a UID
 slot as a position within a subnet occupied by a miner or validator and identified by a unique UID.
-The [Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid) places netuid as
-the subnet-level identifier. Keeping the two separate matters because a participant's UID is scoped
-to a specific subnet: the same UID number can appear in multiple subnets and may refer to entirely
-different participants in each.
 
-References: [Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid),
-[Glossary: UID Slot](https://docs.learnbittensor.org/resources/glossary#uid-slot)
-
-## Metagraph Queries Use Netuid
-
-Subnet metagraph data is always read for a selected netuid. The official
-[Subnet Metagraph](https://docs.learnbittensor.org/subnets/metagraph) documentation describes the
-metagraph as a snapshot of subnet state, and Bittensor tooling selects which subnet market that
-snapshot represents through the netuid value passed to the query.
-
-For readers, a metagraph row without an attached netuid is incomplete. The same field name can
-appear in more than one subnet, but its meaning belongs to the subnet identified by the netuid used
-in the query.
-
-References: [Subnet Metagraph](https://docs.learnbittensor.org/subnets/metagraph),
-[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)
+Keeping the two separate matters because a participant's UID is scoped to a specific subnet: the
+same UID number can appear in multiple subnets and may refer to entirely different participants in
+each.
 
 ## Subnet Hyperparameters Belong to a Netuid
 
-Each subnet's hyperparameter set is scoped to its netuid. The official
+Each subnet's hyperparameter set is scoped to its netuid. The
 [Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters) reference
-describes configurable subnet settings such as tempo, registration burn bounds, and weights rate
-limits as properties of one subnet market rather than as global constants for the whole network.
+describes configurable subnet settings such as
+[tempo](https://docs.learnbittensor.org/resources/glossary#tempo), registration burn bounds, and
+weights rate limits as properties of one subnet market rather than as global constants for the whole
+network.
 
 When readers encounter a hyperparameter name in subnet prose, they should ask which netuid's subnet
-configuration is being discussed. A value that applies on one netuid does not automatically carry
-over to another.
-
-References:
-[Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters),
-[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)
+configuration is being discussed. Values such as `max_allowed_uids` or `activity_cutoff` belong to
+one netuid's subnet context rather than to the whole Bittensor network at once. Tempo names the
+block-based cadence that governs epoch transitions inside that selected subnet.
 
 ## Subnet Zero as a Netuid
 
 Subnet Zero is itself a netuid with special rules. The
 [Glossary: Root Subnet/Subnet Zero](https://docs.learnbittensor.org/resources/glossary#root-subnetsubnet-zero)
 describes Root as a special subnet where miners cannot register and no validation work is performed,
-while validators can register and TAO holders can stake in a subnet-agnostic way.
+while validators can register and TAO holders can stake in a subnet-agnostic way
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
 
 That makes netuid selection especially important at zero. Root shares the netuid identifier pattern
 with other subnets, but its participant rules and staking role differ from an ordinary mining subnet
 market.
 
-References:
-[Glossary: Root Subnet/Subnet Zero](https://docs.learnbittensor.org/resources/glossary#root-subnetsubnet-zero),
-[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)
+## Distinction from UID
 
-## Relationship to Multiple Mechanisms
+A netuid identifies a subnet market. A UID identifies a participant position inside the subnet
+selected by that netuid
+([Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid),
+[Glossary: UID Slot](https://docs.learnbittensor.org/resources/glossary#uid-slot)).
 
-A netuid selects one subnet context inside Bittensor. The
-[Glossary](https://docs.learnbittensor.org/resources/glossary#incentive-mechanism) notes that each
-subnet has one or more incentive mechanisms.
+- **Netuid** — subnet selector identifier.
+- **UID** — in-subnet participant position.
 
-For readers, a netuid still identifies which subnet market is being discussed. Subnet-specific
-values such as weights or incentives should be read with that netuid in mind, including when the
-subnet runs more than one incentive mechanism.
+Subnet-selector vocabulary and in-subnet position vocabulary must stay paired in precise claims
+([The Subnet Metagraph](https://docs.learnbittensor.org/subnets/metagraph)).
 
-References:
-[Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets),
-[Glossary: Incentive Mechanism](https://docs.learnbittensor.org/resources/glossary#incentive-mechanism)
+## Distinction from Metagraph
 
-## Relationship to Register
+A netuid selects which subnet snapshot is in scope. A metagraph is the subnet state snapshot read
+for that selected netuid ([The Subnet Metagraph](https://docs.learnbittensor.org/subnets/metagraph),
+[Glossary: Metagraph](https://docs.learnbittensor.org/resources/glossary#metagraph)).
 
-A netuid and register are related but different parts of Bittensor subnet vocabulary. Register
-describes the subnet-entry process that grants a participant a UID slot, while a netuid selects
-which subnet that entry targets. The
-[Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register) describes subnet
-entry, and the [Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid) places
-netuid at the subnet-selection level.
+- **Netuid** — selector for which subnet market is in scope.
+- **Metagraph** — participant and hyperparameter snapshot for that selection.
 
-For readers, register names how a participant enters a subnet, while a netuid names which subnet
-market that entry applies to. Registration language is incomplete without the netuid that selects
-the destination subnet context.
+Selector vocabulary names which market is discussed; metagraph vocabulary names observed fields
+there ([Glossary: UID Slot](https://docs.learnbittensor.org/resources/glossary#uid-slot)).
 
-References: [Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
-[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)
+For readers, a metagraph row without an attached netuid is incomplete: the same field name can
+appear in more than one subnet, but its meaning belongs to the subnet identified by the netuid used
+in the query ([The Subnet Metagraph](https://docs.learnbittensor.org/subnets/metagraph)).
 
-## Relationship to Active UID
+## Distinction from Register
 
-A netuid and an active UID are related but different identifiers inside Bittensor subnet vocabulary.
-A netuid selects which subnet is in scope, while an active UID identifies an active participant slot
-within that selected subnet. The
-[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid) places netuid at the
-subnet level, and the
-[Glossary: Active UID](https://docs.learnbittensor.org/resources/glossary#active-uid) places active
-status at the participant-slot level inside one subnet.
+Register is subnet entry that grants a UID slot on a named netuid. Netuid vocabulary only selects
+which subnet that entry targets
+([Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
 
-For readers, netuid answers which subnet market is being discussed, while an active UID answers
-which slot inside that subnet currently counts as active. Active status should always be read
-together with the netuid that selects the subnet context.
+Destination-subnet vocabulary is incomplete without the admission process that actually occupies a
+slot.
 
-References: [Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid),
-[Glossary: Active UID](https://docs.learnbittensor.org/resources/glossary#active-uid)
+## Distinction from Root Subnet
 
-## Relationship to Subnet Hyperparameters
+Root subnet, also called subnet zero, is a netuid with special participant rules. Netuid is the
+general subnet identifier pattern shared by root and ordinary mining subnets
+([Glossary: Root Subnet/Subnet Zero](https://docs.learnbittensor.org/resources/glossary#root-subnetsubnet-zero),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
 
-A netuid and subnet hyperparameters are related but different parts of subnet configuration
-vocabulary. A netuid selects one subnet context, while subnet hyperparameters describe configurable
-settings that apply within that subnet. The
-[Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters) reference
-lists values such as tempo, activity windows, and slot limits for a selected subnet.
+Identifier vocabulary is shared; participant-role rules differ by which netuid is selected.
 
-For readers, netuid is the selector, while hyperparameters are the subnet-specific settings read
-after that selection. Values such as `max_allowed_uids` or `activity_cutoff` belong to one netuid's
-subnet context rather than to the whole Bittensor network at once.
+## Distinction from Emission
 
-References: [Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid),
-[Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)
+Emission names currency generation and allocation across the network. Netuid selects one subnet
+market within that broader allocation picture
+([Glossary: Emission](https://docs.learnbittensor.org/resources/glossary#emission),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
 
-## Relationship to Bittensor Networks
+Cross-network allocation vocabulary and single-subnet selector vocabulary answer different scope
+questions.
 
-A netuid and Bittensor Networks address related but different parts of deployment context. The
-[Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
-separates mainnet, testnet, and localnet, while a netuid identifies a subnet market inside whichever
-network environment is being used. Subnet identifiers are read against the active network context,
-not as network-agnostic labels.
+## Distinction from Subnet Hyperparameters
 
-For readers, Bittensor Networks names the deployment environment, while a netuid names a subnet
-inside that environment. Comparing subnet state across mainnet and testnet requires keeping both the
-network context and the netuid selection explicit.
+Subnet hyperparameters are configurable per-netuid settings such as tempo and registration burn
+bounds. Netuid selects which subnet's hyperparameter set is being discussed
+([Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
 
-References: [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
-[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)
+Selector vocabulary names the subnet context; hyperparameter vocabulary names tunable values inside
+that context.
 
-## Development Stage Context
+## Distinction from Yuma Consensus
 
-The
-[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction#subnet-development)
-describes subnet development as moving from local testing to testchain and then mainchain. For a
-netuid, that sequence changes how readers should interpret evidence about a selected subnet context.
+A netuid names the identifier used to select which Bittensor subnet context is in scope. That
+selector vocabulary tells readers which market's state or rules apply, not how validator weights
+settle inside it ([Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
 
-In local testing, a netuid can identify a subnet inside an isolated development environment. That is
-useful for checking whether subnet-specific state is being selected correctly, but it does not show
-public network identity or production subnet state.
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary inside the selected subnet.
+It reads the weight matrix from eligible validators on that netuid, applies clipping and bonding,
+and converts the result into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
 
-On testchain, a netuid can identify a subnet in a shared testing network. This gives stronger
-evidence about how subnet-specific state behaves with other participants than a private local run,
-while still keeping the result separate from production mainchain activity.
+Hyperparameters, registration rules, and scoring models can differ by netuid. Yuma is the shared
+settlement layer that reads submitted weights on whichever netuid is selected—but the netuid itself
+is only the selector that tells readers which subnet's table, metagraph rows, and consensus pass are
+in scope ([Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters),
+[The Subnet Metagraph](https://docs.learnbittensor.org/subnets/metagraph)).
 
-On mainchain, a netuid identifies a live subnet context. The
-[Subnet Metagraph](https://docs.learnbittensor.org/subnets/metagraph) documentation uses netuid to
-select a subnet snapshot, so production readings should keep both the network environment and the
-selected subnet identifier attached.
+Readers should not treat netuid as a reward label or as proof of payout on a miner row. It scopes
+which subnet's participants and epoch-boundary settlement are under discussion.
 
-The [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
-separates mainnet, testnet, and localnet. A netuid observed in one environment should not be read as
-identical evidence about a subnet with the same identifier in another environment.
+- **Netuid** — identifier that selects one subnet context for reads and rules.
+- **Yuma Consensus** — epoch-boundary settlement from validator weights to emission shares on that
+  netuid.
 
-This distinction is especially important because a netuid is a selector, not the whole subnet
-description. It tells readers which subnet context is in scope, while the network environment tells
-them what kind of evidence that selection represents.
+## Distinction from Subnet
 
-For readers, this keeps netuid examples from sounding stronger than their environment supports.
-Local, testchain, and mainchain contexts can all use netuids, but they do not carry the same
-interpretive weight.
+A netuid selects which subnet market is in scope. A subnet is the broader market context identified
+by that selector ([Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
 
-## Relationship to Tempo
+- **Netuid** — identifier that selects a subnet context.
+- **Subnet** — market context for miner work, validators, and hyperparameters.
 
-A netuid and tempo address related but different parts of subnet timing vocabulary. A netuid selects
-one subnet context on the network, while tempo names the block-based cadence that governs epoch
-transitions inside that selected subnet. The
-[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid) places netuid at the
-subnet level, and the [Glossary: Tempo](https://docs.learnbittensor.org/resources/glossary#tempo)
-describes tempo as the subnet-specific cadence for epochs.
-
-For readers, a netuid answers which subnet is being discussed, while tempo names the periodic
-cadence configured inside that subnet's context.
-
-References: [Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid),
-[Glossary: Tempo](https://docs.learnbittensor.org/resources/glossary#tempo)
-
-## Relationship to Yuma Consensus
-
-A netuid and Yuma Consensus address related but different parts of Bittensor subnet vocabulary. A
-netuid identifies a subnet market on the network, while Yuma Consensus describes how validator
-weight signals inside that subnet are aggregated into miner incentives and validator dividends. The
-[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid) places netuid at the
-subnet level, and [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) describes
-within-subnet clipping, bonding, and emission calculation.
-
-For readers, a netuid selects the subnet context, while Yuma Consensus names the consensus process
-that runs inside that context.
-
-References: [Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid),
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
-
-## Relationship to Emission
-
-A netuid and emission address related but different parts of Bittensor reward vocabulary. A netuid
-identifies a subnet market on the network, while emission names the full generation and allocation
-process that distributes currency to participants inside and across subnets. The
-[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid) places netuid at the
-subnet level, and the
-[Glossary: Emission](https://docs.learnbittensor.org/resources/glossary#emission) describes the
-combined injection and distribution process.
-
-For readers, a netuid answers which subnet is being discussed, while emission names the broader
-process through which that subnet receives and distributes rewards.
-
-References: [Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid),
-[Glossary: Emission](https://docs.learnbittensor.org/resources/glossary#emission)
-
-## Relationship to Flow-Based Emissions
-
-A netuid and flow-based emissions address related but different parts of cross-subnet tokenomics
-vocabulary. A netuid identifies one subnet on the network, while flow-based emissions describe how
-subnets are compared for TAO injection share from net TAO flow across the network. The
-[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid) places netuid at the
-subnet level, and the
-[Emission: Distribution across subnets](https://docs.learnbittensor.org/learn/emissions#distribution-across-subnets)
-documentation describes cross-subnet allocation from net TAO flow.
-
-For readers, a netuid names one subnet being discussed, while flow-based emissions name the
-cross-subnet comparison model used when deciding injection share among identified subnets.
-
-References: [Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid),
-[Emission: Distribution across subnets](https://docs.learnbittensor.org/learn/emissions#distribution-across-subnets)
-
-## Relationship to Crowdloans
-
-A netuid and crowdloans address related but different parts of Bittensor subnet vocabulary. A netuid
-identifies a specific subnet on the network, while subnet crowdloans are a collective funding
-mechanism through which community members contribute TAO to help cover a subnet's registration or
-lease costs. The [Crowdloans](https://docs.learnbittensor.org/subnets/crowdloans) documentation
-describes crowdloans as enabling community-level participation in subnet funding, with contributor
-shares recorded on chain and subnet alpha emissions distributed pro-rata to contributors. The
-[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid) places netuid at the
-subnet-selection level inside Bittensor.
-
-Subnet crowdloans for registration or leasing are scoped to one specific subnet, which is identified
-by its netuid. The [Crowdloans](https://docs.learnbittensor.org/subnets/crowdloans) documentation
-notes that the subnet's alpha emissions are swapped to TAO before distribution, so contributors
-receive TAO rather than alpha tokens.
-
-References: [Crowdloans](https://docs.learnbittensor.org/subnets/crowdloans),
-[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)
+Selector vocabulary names which market is discussed; subnet vocabulary names the market itself
+([Glossary: Metagraph](https://docs.learnbittensor.org/resources/glossary#metagraph)).
 
 ## Reader Boundary
 
@@ -296,47 +173,17 @@ This page defines the term. It does not list current subnet names, live identiti
 state, or current subnet counts. Those values change with chain state and should be checked from
 current Bittensor sources when needed.
 
-## Relationship to Coinbase
+## Distinction from UID Slot
 
-A netuid and coinbase are related but different parts of how a subnet is identified and how its
-emissions are produced. A netuid is the unique identifier that selects which subnet context is in
-scope. Coinbase is the per-block protocol mechanism that drives TAO emission, injects TAO into
-emitting subnets' pool reserves, accumulates pending emissions, and checks epoch boundaries to
-trigger Yuma Consensus rounds. The
-[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid) defines the subnet
-identifier, and the
-[Coinbase Implementation](https://docs.learnbittensor.org/navigating-subtensor/emissions-coinbase)
-documentation describes the per-block emission operation.
+A netuid and a UID slot identify different levels of the network. A netuid is the number identifying
+a whole subnet, while a UID slot is a position within one subnet that a single neuron occupies, so a
+neuron is located by the pair of its netuid and its UID slot
+([Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid),
+[Glossary: UID Slot](https://docs.learnbittensor.org/resources/glossary#uid-slot),
+[The Subnet Metagraph](https://docs.learnbittensor.org/subnets/metagraph)).
 
-A netuid is the selector coinbase uses to keep each subnet's emission accounting separate. When
-coinbase runs, it accumulates pending emissions and applies epoch logic per subnet, and the netuid
-is what distinguishes one subnet's reserves, pending emissions, and epoch boundary from another's.
-The netuid performs no emission itself; it scopes which subnet a given coinbase operation acts on.
-One names which subnet is being discussed, while the other names the mechanism that produces and
-distributes that subnet's emissions.
-
-## Staking and Pool State Are netuid-Local
-
-The
-[Staking and delegation overview](https://docs.learnbittensor.org/staking-and-delegation/delegation)
-describes staking as local to a subnet. A netuid therefore selects which subnet market holds
-delegated stake, alpha-denominated positions, and pool reserves rather than naming a global balance
-label detached from subnet context
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
-
-Readers comparing stake on netuid 1 with stake on another subnet should keep the netuid attached.
-Subnet-local vocabulary applies to delegation, slippage, and alpha price reading on the selected
-subnet.
-
-## Metagraph Snapshots Read One netuid at a Time
-
-[Subnet Metagraph](https://docs.learnbittensor.org/subnets/metagraph) documentation describes the
-metagraph as a subnet snapshot keyed by netuid. Netuid vocabulary therefore marks which participant
-set, hyperparameter context, and subnet fields are in scope for a given read.
-
-That scoping keeps metagraph evidence subnet-specific. A UID or validator field observed under one
-netuid does not by itself describe participant state on another subnet
-([Glossary: Metagraph](https://docs.learnbittensor.org/resources/glossary#metagraph)).
+- **Netuid** — the number identifying a whole subnet.
+- **UID slot** — a neuron's position within a single subnet.
 
 ## Further Reading
 

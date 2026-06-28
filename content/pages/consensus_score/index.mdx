@@ -42,121 +42,170 @@ rank after consensus filtering
 That benchmark belongs inside the Yuma process. It is calculated from validator-submitted weights,
 then used before final rank results are produced
 ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
-[Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights)).
+[Glossary: Weight Vector](https://docs.learnbittensor.org/resources/glossary#weight-vector)).
 
-## Agreement Benchmark
+## Distinction from Kappa
 
-Consensus score sits between validator weight signals and final rank aggregation. Validators provide
-weights, the consensus process establishes a stake-weighted benchmark, and later steps use that
-benchmark to reduce outlier influence
+Kappa is the subnet hyperparameter that sets how much stake-weighted validator support must back a
+weight level before that level becomes the clipping ceiling. Consensus score is the stake-weighted
+median benchmark Yuma compares individual weight values against after that ceiling is derived
+([Subnet Hyperparameters: Kappa](https://docs.learnbittensor.org/subnets/subnet-hyperparameters#kappa),
+[Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score),
+[Yuma Consensus: Clipping](https://docs.learnbittensor.org/learn/yuma-consensus#clipping)).
+
+- **Kappa** — configured stake fraction input to the clipping ceiling.
+- **Consensus score** — resulting agreement benchmark used during clipping.
+
+## Distinction from Validator Trust
+
+Consensus score is the stake-weighted median benchmark used when clipping outlier weights. Validator
+trust sums clipped weights a validator successfully contributed across neurons after filtering
 ([Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score),
+[Glossary: Validator Trust](https://docs.learnbittensor.org/resources/glossary#validator-trust),
 [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-That makes consensus score a filtering benchmark. Validator weights and weight matrices provide
-input signals; rank and trust describe later outputs.
+- **Consensus score** — agreement benchmark inside the clipping step.
+- **Validator trust** — validator-side influence after clipping.
 
-Stake weighting is part of the benchmark itself. The score reflects weighted agreement across the
-validator signal set, so it is different from a simple count of validators with similar values
-([Glossary: Stake Weight](https://docs.learnbittensor.org/resources/glossary#stake-weight),
+## Distinction from Rank
+
+Consensus score is the stake-weighted benchmark used when clipping outlier weights. Rank is the
+miner-side standing read after that clipping and aggregation on the selected subnet
+([Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score),
+[Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank),
+[Yuma Consensus: Clipping](https://docs.learnbittensor.org/learn/yuma-consensus#clipping)).
+
+- **Consensus score** — agreement benchmark inside the clipping step.
+- **Rank** — miner-side outcome after filtered weights are combined.
+
+## Distinction from Trust
+
+Consensus score shapes clipping before rank is finalized. Trust compares pre-rank support to final
+rank after that step on the selected subnet
+([Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score),
+[Glossary: Trust](https://docs.learnbittensor.org/resources/glossary#trust)).
+
+- **Consensus score** — agreement benchmark inside the clipping step.
+- **Trust** — miner-side support preserved through clipping.
+
+Benchmark vocabulary names the clipping target; trust vocabulary names support preservation
+([Yuma Consensus: Clipping](https://docs.learnbittensor.org/learn/yuma-consensus#clipping)).
+
+## Distinction from Weight Vector
+
+A weight vector is one validator's submitted miner scores. Consensus score is the stake-weighted
+median benchmark derived from many such submissions on the selected subnet
+([Glossary: Weight Vector](https://docs.learnbittensor.org/resources/glossary#weight-vector),
 [Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score)).
 
-## Clipping Role
+Weight vectors are inputs; consensus score is the agreement level those inputs produce before rank.
 
-Yuma Consensus uses the consensus benchmark as part of clipping. Weight values above the benchmark
-can be reduced before final aggregation, which limits isolated high assignments from dominating the
-result ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
-[Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score)).
+## Distinction from Weight Matrix
 
-Clipping is also why the term belongs near validator-weight vocabulary. A validator weight can be a
-valid signal while still being reduced by the consensus process before rank is finalized.
-
-The clipping role keeps the benchmark practical. It gives Yuma Consensus a way to limit outlier
-signals while still using validator-submitted weights as the starting point
-([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
-
-## Rank and Trust
-
-Consensus score, rank, and trust are related Yuma terms with different roles. Consensus score names
-the benchmark. Rank names the aggregate miner-side result after filtering. Trust indicates how much
-support remains after clipping
-([Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank),
-[Glossary: Trust](https://docs.learnbittensor.org/resources/glossary#trust),
-[Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score)).
-
-Keeping those terms separate prevents the benchmark from being mistaken for an outcome. Consensus
-score helps shape rank, but it is not the rank itself.
-
-Trust has a similar placement. It reflects support that remains after clipping, while consensus
-score names the benchmark used during the clipping step
-([Glossary: Trust](https://docs.learnbittensor.org/resources/glossary#trust),
-[Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score)).
-
-## Validator Weights
-
-Validator weights are the signals being evaluated by the consensus process. Consensus score is the
-benchmark produced from those signals for clipping and aggregation
-([Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights),
-[Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score)).
-
-This distinction keeps input vocabulary separate from filtering vocabulary. A validator weight is a
-signal; consensus score is an agreement benchmark around the set of signals.
-
-Weight-matrix vocabulary sits one layer earlier. The matrix is the collection of validator weight
-signals, while consensus score is a benchmark derived within the Yuma process around those signals
+A weight matrix stacks validator vectors into subnet-wide consensus input. Consensus score is read
+from that grouped input when clipping filters individual weight values on the selected subnet
 ([Glossary: Weight Matrix](https://docs.learnbittensor.org/resources/glossary#weight-matrix),
+[Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score),
 [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-That order keeps input storage, validator evaluations, and consensus filtering from being collapsed
-into one term.
+- **Weight matrix** — assembled validator input.
+- **Consensus score** — clipping benchmark derived from that input.
 
-## Consensus-Based Weights
+## Distinction from Incentives
 
-Consensus-based weights, also known as liquid alpha, are related because they depend on consensus
-alignment over time
-([Consensus-based Weights](https://docs.learnbittensor.org/concepts/consensus-based-weights),
+Consensus score belongs to the clipping step inside Yuma. Incentives are miner-facing emission
+outcomes credited after rank is normalized later in the same pass
+([Glossary: Incentives](https://docs.learnbittensor.org/resources/glossary#incentives),
+[Yuma Consensus: Miner emissions](https://docs.learnbittensor.org/learn/yuma-consensus#miner-emissions)).
+
+- **Consensus score** — clipping benchmark inside Yuma.
+- **Incentives** — miner-facing credited results after rank is normalized.
+
+Consensus score answers how clipping is benchmarked; incentives answer what miners are credited.
+
+## Distinction from Dividends
+
+Consensus score is the stake-weighted agreement benchmark Yuma uses when clipping validator weights.
+Validator dividends are the validator-side emission share produced after that pass
+([Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score),
+[Yuma Consensus: Validator emissions](https://docs.learnbittensor.org/learn/yuma-consensus#validator-emissions)).
+
+- **Consensus score** — clipping benchmark inside Yuma.
+- **Validator dividends** — validator-side payout after consensus and bond accounting.
+
+Benchmark vocabulary sits upstream of payout vocabulary
+([Glossary: Validator-Miner Bonds](https://docs.learnbittensor.org/resources/glossary#validator-miner-bonds)).
+
+## Distinction from Weight Copying
+
+Weight copying is when a validator reuses visible weight signals instead of independently evaluating
+miners. Consensus score is the stake-weighted median benchmark Yuma Consensus uses to clip outlier
+weights, which is the same benchmark copiers may try to forecast from visible submissions
+([Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor),
+[Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+- **Weight copying** — dependence on another validator's published scores.
+- **Consensus score** — clipping benchmark derived from validator submissions.
+
+## Distinction from Subnet Scoring Model
+
+A subnet scoring model is the subnet-specific method a validator uses to judge returned miner work.
+Consensus score is the stake-weighted agreement benchmark Yuma derives from submitted weights when
+clipping outliers
+([Glossary: Subnet Scoring Model](https://docs.learnbittensor.org/resources/glossary#subnet-scoring-model),
 [Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score)).
 
-Consensus score is narrower. It names the stake-weighted benchmark around validator weights, while
-consensus-based weights describe how agreement influences bonds and incentives over repeated
-updates.
+- **Subnet scoring model** — upstream per-validator evaluation rule.
+- **Consensus score** — downstream clipping benchmark from submitted weights.
 
-That distinction keeps the single-step benchmark separate from longer-running weight behavior.
-Consensus score belongs to the filtering step; consensus-based weights describe how agreement can
-shape later bond and incentive behavior
+Evaluation-rule vocabulary sits upstream of network benchmark vocabulary
+([Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
+
+The scoring model produces the raw weights validators submit, while consensus score is the
+protocol-level, stake-weighted agreement Yuma computes from those weights across validators
+([Glossary: Subnet Scoring Model](https://docs.learnbittensor.org/resources/glossary#subnet-scoring-model),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+## Distinction from Self Weighting
+
+Self-weighting inflates weights toward entities a validator controls. Consensus score is the
+stake-weighted agreement benchmark Yuma uses to clip outlier weights that depart from broader
+validator agreement
+([Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score),
+[Yuma Consensus: Clipping](https://docs.learnbittensor.org/learn/yuma-consensus#clipping)).
+
+- **Self-weighting** — inflated weights toward entities the validator controls.
+- **Consensus score** — clipping benchmark derived from validator submissions.
+
+Exploit vocabulary names self-preference; consensus-score vocabulary names the clipping benchmark
+([Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
+
+## Distinction from Yuma Consensus
+
+A consensus score is the stake-weighted agreement figure Yuma uses when it clips validator weights
+that depart too far from the group. It names one clipping input inside the tempo pass, not the full
+settlement process that follows
+([Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score),
+[Yuma Consensus: Clipping](https://docs.learnbittensor.org/learn/yuma-consensus#clipping)).
+
+Yuma Consensus is the broader on-chain tempo step. It reads submitted validator weights, applies
+clipping against that agreement benchmark, runs bonding, and then assigns miner incentives and
+validator dividends on the selected netuid
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission: Distribution](https://docs.learnbittensor.org/learn/emissions#distribution)).
+
+The subnet scoring model section above covers how validators judge work before submission. Consensus
+score vocabulary belongs after submission, when Yuma compares individual weight signals to the
+shared benchmark
 ([Consensus-based Weights](https://docs.learnbittensor.org/concepts/consensus-based-weights)).
 
-## Network Examples
+Readers should not treat a consensus score as a payout quote or a miner quality grade on its own. It
+is the agreement reference Yuma uses while filtering weight signals before rank and emission
+outcomes are assigned ([Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank)).
 
-Bittensor separates localnet, testnet, and mainnet environments. Consensus-score examples from one
-environment are not evidence for another because validator sets, weights, and subnet state are
-environment-specific
-([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks),
-[Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)).
-
-Localnet examples are isolated development examples. Testnet examples are shared non-production
-examples. Mainnet consensus score concerns production validator weights and production Yuma
-Consensus behavior.
-
-Specific examples belong to the subnet, network, validator set, and weight data that produced the
-benchmark. Consensus score describes the benchmark inside that setting, while rank and trust
-describe later Yuma outputs.
-
-## Weight Copying Can Forecast the Benchmark
-
-[Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor)
-documentation describes copiers who use a stake-weighted median of visible validator scores to
-predict the [consensus score](https://docs.learnbittensor.org/resources/glossary#consensus-score)
-that Yuma Consensus will form. That forecast targets the same benchmark this article names, not a
-separate scoring rule.
-
-The copying pattern matters because consensus score is derived from validator-submitted weights.
-When fresh weights are readable, a copier can align with the predicted median rather than evaluate
-miners independently
-([Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights)).
-
-References:
-[Weight Copying Problem](https://docs.learnbittensor.org/concepts/weight-copying-in-bittensor),
-[Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score)
+- **Consensus score** — stake-weighted agreement benchmark used when clipping weights.
+- **Yuma Consensus** — tempo step that turns submitted weights into emission shares.
 
 ## Reader Boundary
 
@@ -166,31 +215,6 @@ Consensus filters validator weight signals
 ([Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score),
 [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-## Clipping Reduces Weights Above the Benchmark
-
-Yuma Consensus describes weights that exceed the stake-weighted consensus benchmark as candidates
-for clipping. Inflated ratings that depart from broader agreement are trimmed rather than fully
-rewarded ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
-[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
-
-For readers, clipping applies to over-evaluation above the benchmark, not to every low or merely
-different score.
-
-## Rank Results Finalize at Tempo Boundaries
-
-The [Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank) states that each
-miner's rank is computed by Yuma Consensus from validator miner-ratings submitted during a
-[tempo](https://docs.learnbittensor.org/resources/glossary#tempo), with outlier weights removed
-through consensus clipping first. Consensus score belongs to that same filtering step before rank is
-finalized.
-
-On a subnet such as netuid 1, those rank outcomes are credited when tempo-bound distribution runs
-rather than updating on every intermediate weight submission
-([Emission](https://docs.learnbittensor.org/learn/emissions)).
-
-References: [Glossary: Tempo](https://docs.learnbittensor.org/resources/glossary#tempo),
-[Emission](https://docs.learnbittensor.org/learn/emissions)
-
 ## Further Reading
 
 - [Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score)
@@ -198,7 +222,8 @@ References: [Glossary: Tempo](https://docs.learnbittensor.org/resources/glossary
 - [Consensus-based Weights](https://docs.learnbittensor.org/concepts/consensus-based-weights)
 - [Glossary: Rank](https://docs.learnbittensor.org/resources/glossary#rank)
 - [Glossary: Trust](https://docs.learnbittensor.org/resources/glossary#trust)
-- [Glossary: Validator Weights](https://docs.learnbittensor.org/resources/glossary#validator-weights)
+- [Glossary: Weight Vector](https://docs.learnbittensor.org/resources/glossary#weight-vector)
+- [Glossary: Subnet Scoring Model](https://docs.learnbittensor.org/resources/glossary#subnet-scoring-model)
 - [Glossary: Weight Matrix](https://docs.learnbittensor.org/resources/glossary#weight-matrix)
 - [Glossary: Stake Weight](https://docs.learnbittensor.org/resources/glossary#stake-weight)
 - [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)

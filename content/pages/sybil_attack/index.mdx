@@ -20,107 +20,112 @@ infoboxRows:
 
 # Sybil Attack
 
-A Sybil attack is an attempt by a single actor to gain outsized influence over a network by creating
-many separate identities that appear independent. In a Bittensor subnet, that would mean one party
-registering many neurons or hotkeys, for example on a subnet such as netuid 1, hoping that
-controlling more identities translates into controlling more of the rewards or consensus.
+A Sybil attack is an attempt by a single actor to gain outsized influence by creating many separate
+identities that appear independent. In a Bittensor subnet, that would mean one party registering
+many neurons or hotkeys hoping that more identities buy more rewards or consensus influence
+([Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
 
-References:
-[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)
+## What It Represents
 
-## What It Would Target
+The attack seeks leverage from numbers: many UIDs might hope to sway weights or capture more
+emissions than a single honest participant. Bittensor weights influence by stake rather than
+headcount, so low-stake identity floods carry little weight in Yuma aggregation
+([Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
 
-The goal of a Sybil attack is leverage from numbers. In Bittensor terms, an attacker holding many
-UIDs might hope to sway the weights that feed consensus, or to capture a larger share of emissions
-than an honest single participant. The attack only works if having more identities, on its own, buys
-more influence.
+Each registration also consumes TAO through a dynamic burn that rises with each successful
+registration, bounded by documented `MinBurn` and `MaxBurn` parameters
+([Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register),
+[Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)).
 
-References:
-[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)
+Subnet slot ceilings such as `max_allowed_uids` further cap how many identities can coexist on one
+subnet at once ([Glossary: UID Slot](https://docs.learnbittensor.org/resources/glossary#uid-slot)).
 
-## Why Identity Count Alone Does Not Win
+Examples tied to netuid 1 illustrate one subnet's Sybil-resistance path. They should not be read as
+representing production registration economics on another network
+([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
 
-Bittensor weights influence by stake rather than by headcount. The documentation describes Yuma
-Consensus using the stake associated with each UID when it calculates emissions, so a crowd of
-low-stake identities carries little weight. Gaining real influence still requires proportional
-stake, which cannot be conjured simply by registering more keys. This stake weighting is a core
-reason identity flooding does not pay off.
+## Distinction from Collusion
 
-References:
-[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism),
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
+A Sybil actor multiplies identities at registration. Collusion coordinates validator weights toward
+favored miners inside an existing participant set
+([Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
 
-## The Cost of Each Identity
+- **Sybil attack** — one actor registering many identities to seek outsized influence.
+- **Collusion** — validators coordinating inflated weights toward chosen miners.
 
-Numbers also are not free. Registering a neuron carries an economic cost, since registration
-consumes TAO, so every additional identity an attacker creates has a real price. Combined with stake
-weighting, this means a Sybil attempt pays a growing cost for identities that, without matching
-stake, add little influence. The economics are arranged so that flooding a subnet with identities is
-expensive and weak rather than cheap and powerful.
+## Distinction from Burn Cost
 
-References:
-[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism),
-[Register](https://docs.learnbittensor.org/resources/glossary#register)
+Burn cost is the TAO each registration burns. Sybil attack names the identity-flooding threat that
+rising burn cost is meant to blunt
+([Glossary: Burn Cost](https://docs.learnbittensor.org/resources/glossary#burn-cost)).
+
+- **Sybil attack** — flooding a subnet with identities to seek disproportionate influence.
+- **Burn cost** — per-registration TAO cost that raises the price of each new identity.
+
+## Distinction from Register
+
+Register is the subnet-entry process that assigns a UID slot after the registration burn. Sybil
+attack names the multi-identity threat at that entry boundary
+([Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register)).
+
+- **Sybil attack** — identity flooding to seek disproportionate influence.
+- **Register** — controlled subnet-entry process that assigns a UID slot.
+
+## Distinction from Self-Weighting
+
+Self-weighting is one validator inflating weights for entities it already controls. Sybil flooding
+adds identities at the registration boundary
+([Yuma Consensus: Clipping excess weights](https://docs.learnbittensor.org/learn/yuma-consensus#clipping-excess-weights)).
+
+- **Sybil attack** — multiplying identities at registration to seek leverage from numbers.
+- **Self-weighting** — one validator inflating weights without multiplying registrations.
+
+## Distinction from Max Allowed UIDs
+
+Max allowed UIDs is the hyperparameter ceiling on subnet population size. Sybil attack names the
+attempt to occupy as many of those slots as possible
+([Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)).
+
+- **Sybil attack** — flooding a subnet with identities to seek disproportionate influence.
+- **Max allowed UIDs** — hyperparameter ceiling on how many UIDs a subnet may hold.
+
+## Distinction from Yuma Consensus
+
+A Sybil attack is the risk of flooding a subnet with many fake identities to distort incentives or
+governance outcomes. It names identity-spawning exploitation at registration, not the recurring
+settlement step that converts validator weight submissions into emission shares
+([Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism),
+[Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register)).
+
+Yuma Consensus is the on-chain mechanism that runs at the epoch boundary on each subnet. It reads
+the weight matrix from eligible validators, applies clipping and bonding, and converts the result
+into miner incentives and validator dividend shares
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Earlier sections separate Sybil resistance from registration burn and from UID slot limits. Economic
+entry costs raise the price of many identities; Yuma settles evaluation signals from eligible
+validators who hold active slots—not the registration transaction itself
+([Glossary: UID Slot](https://docs.learnbittensor.org/resources/glossary#uid-slot)).
+
+Readers should treat Sybil attack as identity-flooding risk vocabulary, and Yuma as the
+epoch-boundary mechanism that allocates subnet rewards from consensus while validators remain
+active.
+
+- **Sybil attack** — many fake identities meant to distort incentives.
+- **Yuma Consensus** — epoch-boundary settlement from eligible validator weights to emission shares.
 
 ## Reader Boundary
 
 This page defines the concept and Bittensor's economic resistance at a high level. It does not claim
-attacks are impossible, quantify any specific defense, or describe how to attempt one. The exact
-registration cost and stake distribution that determine how strong the resistance is on any subnet
-are live chain state and vary over time.
-
-References:
-[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)
-
-## Collusion Seeks Coordinated Weights, Not Extra UIDs
-
-[Collusion](https://docs.learnbittensor.org/resources/glossary#collusion) in Bittensor concerns
-validators coordinating inflated weights toward favored miners. The documentation describes
-collusion as an attempt to capture more emissions than honest evaluation would allow by moving the
-consensus outcome through coordinated weights. A Sybil attack instead tries to gain leverage by
-registering many separate identities that appear independent.
-
-The two threats use different tools. Collusion manipulates scoring agreement; Sybil flooding tries
-to multiply UID count. They should not be treated as the same attack pattern
+attacks are impossible or describe how to attempt one. Registration cost and stake distribution are
+live chain state that vary over time
 ([Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
-
-References: [Collusion](https://docs.learnbittensor.org/resources/glossary#collusion),
-[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)
-
-## Subnet Slot Ceilings Cap Total UID Count
-
-Each subnet has a configurable maximum number of UID slots. The
-[Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters) reference
-includes `max_allowed_uids` as that ceiling. A Sybil actor cannot accumulate unlimited on-subnet
-identities without either winning open slots or displacing existing participants under the official
-deregistration rules.
-
-That capacity limit is separate from stake weighting. Even before emissions are calculated, the slot
-ceiling bounds how many registrations can coexist on one subnet at once
-([Glossary: UID Slot](https://docs.learnbittensor.org/resources/glossary#uid-slot)).
-
-References:
-[Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters),
-[Mining: Miner deregistration](https://docs.learnbittensor.org/miners#miner-deregistration)
-
-## Neuron Lifecycle Includes a Post-Registration Immunity Window
-
-[Understanding Neurons](https://docs.learnbittensor.org/learn/neurons) lists registration and UID
-assignment as the first lifecycle steps, followed by an
-[immunity period](https://docs.learnbittensor.org/resources/glossary#immunity-period) during which a
-newly registered neuron is protected from ordinary pruning. Performance metrics build after that
-grace window rather than at the instant of registration.
-
-Each additional identity an attacker registers therefore pays its own entry cost and enters with the
-same post-registration immunity rules as any other neuron. This page does not treat that window as a
-complete Sybil defense on its own
-([Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register)).
-
-References: [Understanding Neurons](https://docs.learnbittensor.org/learn/neurons),
-[Glossary: Immunity Period](https://docs.learnbittensor.org/resources/glossary#immunity-period)
 
 ## Further Reading
 
 - [Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)
 - [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
-- [Register](https://docs.learnbittensor.org/resources/glossary#register)
+- [Glossary: Register](https://docs.learnbittensor.org/resources/glossary#register)
+- [Subnet Hyperparameters](https://docs.learnbittensor.org/subnets/subnet-hyperparameters)

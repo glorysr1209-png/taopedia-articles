@@ -26,121 +26,121 @@ Bittensor subnet
 [Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
 
 The term belongs to incentive-mechanism vocabulary. It names how responses become evaluation scores,
-so validators can turn returned work into signals used later in the incentive process.
+so validators can turn returned work into signals used later in the incentive process
+([Glossary: Subnet Scoring Model](https://docs.learnbittensor.org/resources/glossary#subnet-scoring-model)).
 
-## Evaluation Method
+## What It Represents
 
-The scoring model explains how returned work is judged. The subnet task describes what miners are
-asked to produce, while the scoring model describes how validators evaluate the responses they
-receive
-([Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism),
-[Glossary: Subnet Task](https://docs.learnbittensor.org/resources/glossary#subnet-task),
-[Glossary: Subnet Scoring Model](https://docs.learnbittensor.org/resources/glossary#subnet-scoring-model)).
-
-Task vocabulary and scoring vocabulary stay separate. The task asks for work; the scoring model
-evaluates returned work.
-
-The scoring model is therefore the evaluation method, not the whole incentive mechanism. It turns
-responses into scores, while other parts of the system handle interaction, aggregation, emissions,
-and role-specific outcomes.
-
-## Task and Protocol
-
-Subnet task, subnet protocol, and subnet scoring model describe adjacent pieces of the same flow.
-The task names the work target, the protocol describes the request-and-response pattern, and the
-scoring model describes how returned responses are judged
-([Glossary: Subnet Protocol](https://docs.learnbittensor.org/resources/glossary#subnet-protocol),
-[Glossary: Subnet Scoring Model](https://docs.learnbittensor.org/resources/glossary#subnet-scoring-model)).
-
-That distinction keeps work design, interaction rules, and evaluation criteria from collapsing into
-one phrase. A subnet can change how work is requested or represented without making every protocol
-detail part of the scoring model.
-
-The protocol creates the interaction surface. The scoring model explains the evaluation method
-applied to that surface.
-
-## Scores Before Weights
-
-A scoring model sits earlier in the evaluation path than final weight signals. Weight vectors are
-structured signals formed after validator evaluation and sent onward for consensus processing
-([Glossary: Weight Vector](https://docs.learnbittensor.org/resources/glossary#weight-vector),
-[Glossary: Subnet Scoring Model](https://docs.learnbittensor.org/resources/glossary#subnet-scoring-model)).
-
-This distinction keeps scoring formulas and weight vocabulary separate. The scoring model produces
-evaluation scores; weight vocabulary describes the signals that later carry evaluation into
-consensus.
-
-A score is an assessment of returned work. A weight vector is the structured validator signal that
-can carry those assessments into the downstream consensus process. Keeping those terms separate
-helps explain why a scoring method is earlier than final incentive outcomes.
-
-That order gives the term its narrow scope. The scoring model belongs to the evaluation step, while
-weight vectors and Yuma Consensus describe later signal and aggregation steps
-([Glossary: Weight Vector](https://docs.learnbittensor.org/resources/glossary#weight-vector),
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
-
-## Miner and Validator Roles
-
-Miners produce responses for the subnet, and validators evaluate those responses under subnet
-standards. Miners and validators are separate subnet roles
-([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
-[Glossary: Subnet Miner](https://docs.learnbittensor.org/resources/glossary#subnet-miner),
-[Glossary: Subnet Validator](https://docs.learnbittensor.org/resources/glossary#subnet-validator),
-[Glossary: Subnet Scoring Model](https://docs.learnbittensor.org/resources/glossary#subnet-scoring-model)).
-
-The scoring model is the method validators apply to that work. It links miner responses to validator
-evaluation without replacing either role.
-
-Role language stays clearest when those parts remain distinct. Miner describes the party producing
-work, validator describes the party evaluating work, and subnet scoring model describes the method
-used to judge returned work.
-
-## Mechanism Scope
-
-When a subnet uses multiple incentive mechanisms, each mechanism can have its own scoring method.
-The multiple-mechanism documentation describes separate mechanisms inside one subnet
-([Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets),
-[Glossary: Subnet Scoring Model](https://docs.learnbittensor.org/resources/glossary#subnet-scoring-model)).
-
-A scoring standard for one mechanism belongs to that mechanism. It does not automatically describe
-every task, evaluation path, or incentive pathway inside the subnet.
-
-Mechanism labels therefore matter when comparing scoring examples.
-
-This matters because the same subnet can contain more than one pathway for work and evaluation.
-Concrete scoring examples belong with the subnet, mechanism, network, and source that produced them.
-
-## Consensus Path
-
-Yuma Consensus is downstream of validator evaluation. A scoring model can shape the evaluation a
-validator performs, while consensus aggregates validator signals into incentive and dividend
-outcomes ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
-[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
-
-This keeps evaluation methods separate from final consensus outputs. Scoring is part of how work is
-judged; consensus is the process that aggregates validator signals.
-
-The distinction also keeps payout language precise. A scoring model can influence the evaluation
-that enters validator signals, but emissions, incentives, and dividends depend on downstream
-mechanism behavior.
-
-## Network Reading
-
-The
-[Introduction to Bittensor](https://docs.learnbittensor.org/learn/introduction#subnet-development)
-describes subnet development as moving from localnet to testnet and then mainnet. The subnet scoring
-model concept applies across the Bittensor lifecycle: evaluation methods can be developed in
-localnet for isolated testing, exercised on testnet in a shared non-production environment, and
-applied on mainnet for live emission-relevant scoring.
-
-Bittensor network material separates mainnet, testnet, and localnet. Scoring model examples or
-evaluation outcomes from one environment do not automatically describe production subnet performance
-in another environment
+A subnet scoring model defines how returned miner work is judged before validators submit weight
+vectors on chain. Examples tied to netuid 1 illustrate one subnet's evaluation method; they should
+not be read as representing production validator behavior on another network
 ([Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
 
-Localnet examples are isolated development examples. Testnet examples are shared non-production
-examples. Mainnet scoring interpretation concerns live subnet behavior, production validator
-evaluation, and the incentive mechanism actually running on that subnet.
+## Distinction from Subnet Protocol
+
+Subnet scoring model names how validators judge returned miner work. Subnet protocol names the
+exchange rules for how that work is requested and returned
+([Glossary: Subnet Scoring Model](https://docs.learnbittensor.org/resources/glossary#subnet-scoring-model),
+[Glossary: Subnet Protocol](https://docs.learnbittensor.org/resources/glossary#subnet-protocol),
+[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
+
+- **Subnet scoring model** — how validators judge returned miner work.
+- **Subnet protocol** — exchange rules for how that work is requested and returned.
+
+## Distinction from Subnet Task
+
+Subnet task names the work a mechanism asks miners to produce. Subnet scoring model names how
+validators evaluate responses against that work target
+([Glossary: Subnet Task](https://docs.learnbittensor.org/resources/glossary#subnet-task),
+[Glossary: Subnet Scoring Model](https://docs.learnbittensor.org/resources/glossary#subnet-scoring-model),
+[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
+
+- **Subnet scoring model** — how returned work is judged.
+- **Subnet task** — the work miners are asked to produce.
+
+## Distinction from Subnet Miner
+
+Subnet miner names the work-producing role. Subnet scoring model names the evaluation method
+validators apply to miner responses
+([Glossary: Subnet Miner](https://docs.learnbittensor.org/resources/glossary#subnet-miner),
+[Glossary: Subnet Scoring Model](https://docs.learnbittensor.org/resources/glossary#subnet-scoring-model),
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
+
+- **Subnet scoring model** — evaluation method applied to miner responses.
+- **Subnet miner** — the work-producing role.
+
+## Distinction from Subnet Validator
+
+Subnet validator names the evaluating role. Subnet scoring model names the method that role uses to
+turn returned work into scores before weight submission
+([Glossary: Subnet Validator](https://docs.learnbittensor.org/resources/glossary#subnet-validator),
+[Glossary: Subnet Scoring Model](https://docs.learnbittensor.org/resources/glossary#subnet-scoring-model),
+[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
+
+- **Subnet scoring model** — the method for turning returned work into scores.
+- **Subnet validator** — the evaluating role that applies that method.
+
+## Distinction from Weight Vector
+
+Subnet scoring model names the subnet-defined method a validator uses to judge returned miner work.
+A weight vector is the structured set of miner scores that method produces before on-chain
+submission
+([Glossary: Subnet Scoring Model](https://docs.learnbittensor.org/resources/glossary#subnet-scoring-model),
+[Glossary: Weight Vector](https://docs.learnbittensor.org/resources/glossary#weight-vector),
+[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
+
+- **Subnet scoring model** — the evaluation rule applied to returned work.
+- **Weight vector** — the structured miner scores a validator submits after evaluation.
+
+## Distinction from Subjective Evaluation
+
+The subnet scoring model is the subnet-defined method that turns returned work into the scores
+validators submit, while subjective evaluation is the challenge that subnet work often has no single
+correct answer, so validators may score the same submission differently
+([Glossary: Subnet Scoring Model](https://docs.learnbittensor.org/resources/glossary#subnet-scoring-model),
+[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
+
+- **Subnet scoring model** — the subnet-defined method for turning work into scores.
+- **Subjective evaluation** — the challenge that subnet work often has no single correct answer.
+
+## Distinction from Consensus Score
+
+A subnet scoring model is the subnet-specific method a validator uses to turn returned miner work
+into scores before submitting weights. A consensus score is the stake-weighted agreement benchmark
+Yuma Consensus computes from the submitted weights to decide clipping
+([Glossary: Subnet Scoring Model](https://docs.learnbittensor.org/resources/glossary#subnet-scoring-model),
+[Glossary: Consensus Score](https://docs.learnbittensor.org/resources/glossary#consensus-score),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+- **Subnet scoring model** — subnet-specific method for scoring miner work before submission.
+- **Consensus score** — stake-weighted benchmark Yuma uses to clip submitted weights.
+
+## Distinction from Off-Chain Validation Systems
+
+Off-chain validation systems name the subnet-side evaluation layer where validators judge miner work
+before chain-facing signals exist. The subnet scoring model names the subnet-defined method that
+turns returned work into the scores used in that judgment
+([Glossary: Subnet Scoring Model](https://docs.learnbittensor.org/resources/glossary#subnet-scoring-model),
+[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)).
+
+- **Subnet scoring model** — how returned work is scored in that evaluation layer.
+- **Off-chain validation systems** — subnet-side evaluation layer before chain-facing signals.
+
+## Distinction from Yuma Consensus
+
+A subnet scoring model is the subnet-defined rubric validators use to grade miner responses before
+they submit weights on chain. Yuma Consensus aggregates those submitted weight vectors into emission
+shares each tempo
+([Glossary: Subnet Scoring Model](https://docs.learnbittensor.org/resources/glossary#subnet-scoring-model),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission: Distribution](https://docs.learnbittensor.org/learn/emissions#distribution)).
+
+- **Subnet scoring model** — subnet-defined method for scoring miner work before weights are set.
+- **Yuma Consensus** — tempo pass that aggregates submitted weights into emission shares.
+
+The scoring model describes what validators measure locally; Yuma describes how recorded
+measurements become emission shares at tempo boundaries
+([Glossary: Weight Setting](https://docs.learnbittensor.org/resources/glossary#weight-setting)).
 
 ## Reader Boundary
 
@@ -150,56 +150,9 @@ mechanism
 ([Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism),
 [Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)).
 
-Subnet task names the work target. Subnet protocol names the validator-miner exchange. Subnet
-scoring model names how returned work is evaluated before signals move toward weight vectors and
-Yuma Consensus
-([Glossary: Weight Vector](https://docs.learnbittensor.org/resources/glossary#weight-vector),
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
-
-## Mechanisms Require Task, Protocol, and Scoring Together
-
-Official
-[Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)
-documentation states that each mechanism must supply a protocol for validator-miner exchange, a task
-definition, and a scoring method validators can apply to returned work. The scoring model is
-therefore one required design piece rather than an optional add-on to task or protocol vocabulary.
-
-Subnet creators define all three before evaluation can produce meaningful validator signals for a
-subnet market.
-
-## Scoring Precedes Weight Vector Submission
-
-The [Glossary: Weight Vector](https://docs.learnbittensor.org/resources/glossary#weight-vector)
-names the structured miner scores a validator submits after evaluation. A subnet scoring model
-explains how returned work becomes those scores; the weight vector carries the scores into the
-subnet-level [weight matrix](https://docs.learnbittensor.org/resources/glossary#weight-matrix) that
-Yuma Consensus reads ([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
-
-That ordering keeps method and signal separate. Scoring names the evaluation rule; weight vocabulary
-names the submitted consensus input built from that evaluation.
-
-## Clipping Filters Scores After They Enter Consensus
-
-[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) clipping compares submitted
-weights against a stake-weighted benchmark and trims values above that level. Scoring models
-therefore sit upstream of filtering: they shape validator judgments, while clipping decides how much
-of each judgment can affect final [rank](https://docs.learnbittensor.org/resources/glossary#rank)
-and [incentives](https://docs.learnbittensor.org/resources/glossary#incentives).
-
-A high local score from a scoring model does not by itself guarantee unchanged influence after
-consensus processing.
-
 ## Further Reading
 
 - [Glossary: Subnet Scoring Model](https://docs.learnbittensor.org/resources/glossary#subnet-scoring-model)
-- [Glossary: Subnet Task](https://docs.learnbittensor.org/resources/glossary#subnet-task)
-- [Glossary: Subnet Protocol](https://docs.learnbittensor.org/resources/glossary#subnet-protocol)
-- [Glossary: Subnet Miner](https://docs.learnbittensor.org/resources/glossary#subnet-miner)
-- [Glossary: Subnet Validator](https://docs.learnbittensor.org/resources/glossary#subnet-validator)
 - [Understanding Incentive Mechanisms](https://docs.learnbittensor.org/learn/anatomy-of-incentive-mechanism)
-- [Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets)
 - [Glossary: Weight Vector](https://docs.learnbittensor.org/resources/glossary#weight-vector)
-- [Multiple Incentive Mechanisms Within Subnets](https://docs.learnbittensor.org/subnets/understanding-multiple-mech-subnets)
 - [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)
-- [Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)
-- [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)

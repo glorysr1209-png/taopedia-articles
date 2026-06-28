@@ -35,6 +35,9 @@ surface being inspected.
 The inspection guide frames Polkadot.js as a way to query chain state, inspect runtime metadata,
 browse blocks, inspect events, and submit extrinsics when signing authority is available
 ([Inspecting the Chain with Polkadot.js](https://docs.learnbittensor.org/concepts/inspecting-the-chain)).
+Polkadot.js sits inside the broader Bittensor Tools overview alongside other interfaces, such as the
+Bittensor SDK, which gives programmatic access to similar network activity rather than a
+browser-based inspection view ([Bittensor Tools](https://docs.learnbittensor.org/concepts/tools)).
 
 That makes the tool useful for evidence gathering. It can show a storage value, constant, event, or
 block from a connected chain, while the relevant Subtensor reference explains what that surface
@@ -50,7 +53,70 @@ connected chain exposes; an extrinsic asks the runtime to process a submitted ac
 ([Inspecting the Chain with Polkadot.js](https://docs.learnbittensor.org/concepts/inspecting-the-chain),
 [Subtensor extrinsics](https://docs.learnbittensor.org/subtensor-api/extrinsics)).
 
-## Network and Block Context
+## Chain Surfaces
+
+Storage, constants, events, and blocks are related inspection surfaces, but they are not
+interchangeable. Storage names state entries, constants name configured runtime values, events name
+records emitted during processing, and blocks provide ordering context
+([Subtensor Storage](https://docs.learnbittensor.org/subtensor-api/storage),
+[Subtensor Constants](https://docs.learnbittensor.org/subtensor-api/constants),
+[Subtensor Events](https://docs.learnbittensor.org/subtensor-api/events),
+[Glossary: Block](https://docs.learnbittensor.org/resources/glossary#block)).
+
+This separation helps prevent a single visible value from carrying more weight than it should. A
+constant can explain a configured bound, a storage entry can show recorded state, and an event can
+show that the runtime emitted a named record.
+
+The surfaces can be read together when they describe the same chain activity. They should still keep
+their own roles in prose, because each one answers a different evidence question.
+
+Extrinsics belong beside those read surfaces as a separate submission surface rather than another
+read view, so the cited surface should stay attached to each observation
+([Inspecting the Chain with Polkadot.js](https://docs.learnbittensor.org/concepts/inspecting-the-chain),
+[Subtensor extrinsics](https://docs.learnbittensor.org/subtensor-api/extrinsics)).
+
+## Distinction from Chain Reads
+
+Inspecting the chain with Polkadot.js is one concrete way to perform a chain read. Chain reads are
+the general category of looking at public chain state without asking Subtensor to record a change,
+while inspecting the chain names a specific tool-based method of doing so
+([Inspecting the Chain with Polkadot.js](https://docs.learnbittensor.org/concepts/inspecting-the-chain),
+[Transaction Fees in Bittensor](https://docs.learnbittensor.org/learn/fees)).
+
+Both stay on the read side and neither writes state, which is why fee documentation treats reads
+differently from runtime actions that can change chain state
+([Subtensor extrinsics](https://docs.learnbittensor.org/subtensor-api/extrinsics),
+[Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
+
+- **Chain reads** — the general read-only category of viewing public chain state.
+- **Inspecting the chain** — a Polkadot.js method of performing such reads.
+
+## Distinction from Extrinsic
+
+Inspecting the chain and an extrinsic sit on opposite sides of the read/write line. Inspecting the
+chain is read-only observation of what the connected chain already exposes, while an extrinsic is a
+submitted call that asks the Subtensor runtime to process an action and record a state change, so
+inspection looks at chain state without altering it and an extrinsic is how that state is changed
+([Inspecting the Chain with Polkadot.js](https://docs.learnbittensor.org/concepts/inspecting-the-chain),
+[Subtensor extrinsics](https://docs.learnbittensor.org/subtensor-api/extrinsics)).
+
+- **Inspecting the chain** — read-only observation of existing chain state.
+- **Extrinsic** — a submitted call that asks the runtime to record a state change.
+
+## Distinction from Bittensor SDK
+
+Inspecting the chain with Polkadot.js and the Bittensor SDK are two tools that reach similar chain
+activity differently. Inspecting the chain uses the Polkadot.js browser app to observe storage,
+constants, blocks, and events by hand, while the Bittensor SDK gives programmatic access to similar
+network activity from code, so one is a browser-based inspection view and the other a scripting
+interface
+([Inspecting the Chain with Polkadot.js](https://docs.learnbittensor.org/concepts/inspecting-the-chain),
+[Bittensor Tools](https://docs.learnbittensor.org/concepts/tools)).
+
+- **Inspecting the chain** — manual, browser-based observation through Polkadot.js.
+- **Bittensor SDK** — programmatic access to similar network activity from code.
+
+## Distinction from Network
 
 The connected network is part of the evidence. Bittensor documentation separates mainnet, testnet,
 and localnet contexts
@@ -70,24 +136,7 @@ For that reason, a useful inspection note keeps both the network and the block c
 the value being discussed
 ([Subtensor Storage](https://docs.learnbittensor.org/subtensor-api/storage)).
 
-## Chain Surfaces
-
-Storage, constants, events, and blocks are related inspection surfaces, but they are not
-interchangeable. Storage names state entries, constants name configured runtime values, events name
-records emitted during processing, and blocks provide ordering context
-([Subtensor Storage](https://docs.learnbittensor.org/subtensor-api/storage),
-[Subtensor Constants](https://docs.learnbittensor.org/subtensor-api/constants),
-[Subtensor Events](https://docs.learnbittensor.org/subtensor-api/events),
-[Glossary: Block](https://docs.learnbittensor.org/resources/glossary#block)).
-
-This separation helps prevent a single visible value from carrying more weight than it should. A
-constant can explain a configured bound, a storage entry can show recorded state, and an event can
-show that the runtime emitted a named record.
-
-The surfaces can be read together when they describe the same chain activity. They should still keep
-their own roles in prose, because each one answers a different evidence question.
-
-## Subtensor Context
+## Distinction from Subtensor
 
 Polkadot.js inspection connects to Bittensor's Subtensor blockchain layer rather than to a single
 subnet application. The
@@ -102,6 +151,28 @@ records protocol activity
 An inspected value or block therefore belongs to Subtensor chain evidence. It can support
 subnet-related questions, but the inspection interface is observing the protocol record layer.
 
+## Distinction from Yuma Consensus
+
+Inspecting the chain with Polkadot.js means using a browser tool to read Subtensor storage,
+constants, blocks, and events. It names public chain-observation vocabulary, not the on-chain step
+that turns validator weight submissions into emission shares
+([Inspecting the Chain with Polkadot.js](https://docs.learnbittensor.org/concepts/inspecting-the-chain)).
+
+Yuma Consensus is the on-chain process that converts submitted validator weights into emission
+shares after evaluation completes. Polkadot.js can display weight-related state at a block, but Yuma
+Consensus names the settlement mechanism itself
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+Readers should keep inspection vocabulary separate from the settlement step. Inspecting the chain
+answers how to read live Subtensor state; Yuma Consensus answers how validator weights become
+emission shares in a subnet
+([Inspecting the Chain with Polkadot.js](https://docs.learnbittensor.org/concepts/inspecting-the-chain),
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus)).
+
+- **Inspecting the chain** — read-only observation of Subtensor state through Polkadot.js.
+- **Yuma Consensus** — on-chain weight aggregation that settles emissions.
+
 ## Reader Boundary
 
 Inspecting the chain is strongest when the observation is narrow: which network, which block or
@@ -112,15 +183,6 @@ corresponding protocol reference and surrounding context
 [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)).
 
 Use Polkadot.js evidence to support claims about what the connected chain exposed.
-
-## Storage, Constants, and Events Are Separate Surfaces
-
-The inspecting-the-chain guide treats storage, constants, events, and extrinsics as different chain
-data surfaces rather than interchangeable labels
-([Inspecting the Chain with Polkadot.js](https://docs.learnbittensor.org/concepts/inspecting-the-chain)).
-
-Each surface answers a different inspection question, so the cited surface should stay attached to
-the observation.
 
 ## Development Stage Context
 
@@ -134,6 +196,7 @@ An inspected value belongs to the network and block context where it was observe
 
 - [Introduction to Bittensor: Subnet development](https://docs.learnbittensor.org/learn/introduction#subnet-development)
 - [Inspecting the Chain with Polkadot.js](https://docs.learnbittensor.org/concepts/inspecting-the-chain)
+- [Bittensor Tools](https://docs.learnbittensor.org/concepts/tools)
 - [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks)
 - [Subtensor Storage](https://docs.learnbittensor.org/subtensor-api/storage)
 - [Subtensor Constants](https://docs.learnbittensor.org/subtensor-api/constants)

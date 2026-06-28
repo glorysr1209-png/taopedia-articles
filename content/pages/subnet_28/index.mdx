@@ -36,19 +36,6 @@ That Finney identity reports netuid 28, subnet name "gm", contact `hi@saygm.com`
 [saygm.com](https://saygm.com/), and description "say gm to AI." The GitHub, Discord, and additional
 fields are blank.
 
-## Relationship to Yuma Consensus
-
-Subnet 28 uses [Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus) to convert
-validator weight vectors into the emission shares distributed to miners and validators within the
-subnet each tempo. The linked documentation describes how validator weight submissions are
-aggregated into consensus weights for each miner registered on the subnet.
-
-gm's on-chain identity lists a project URL and contact information but no GitHub repository. No
-public source provides a source-verified description of how validators score miners on Subnet 28
-beyond what the registered identity fields contain. The
-[Emission](https://docs.learnbittensor.org/learn/emissions) documentation describes how consensus
-weights determine each participant's share of the subnet's accumulated emission each tempo.
-
 ## Development Stage Context
 
 The
@@ -61,6 +48,45 @@ On mainnet, gm (SN28) is registered as the live production subnet at netuid 28. 
 [Bittensor Networks](https://docs.learnbittensor.org/concepts/bittensor-networks) reference
 separates mainnet, testnet, and localnet. Participation examples or emission outcomes from one
 environment should not be read as representing production subnet performance in another environment.
+
+## Netuid 28 Identifies the Subnet On-Chain
+
+Bittensor assigns every subnet a unique numeric identifier called a netuid, and Subnet 28 is the
+subnet registered at netuid 28
+([Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)). The
+[Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets) reference
+explains that each subnet runs its own incentive mechanism while sharing the same underlying
+Subtensor chain, so the netuid is the stable handle that distinguishes gm from every other subnet.
+
+For a reader, this means "Subnet 28" and "netuid 28" refer to the same on-chain slot. A claim about
+gm should be tied to that netuid rather than to the registered name alone, because the name field
+can be changed on-chain while the netuid stays fixed.
+
+## Miner and Validator Roles
+
+Subnet 28 operates under the standard Bittensor two-role structure. Miners supply the subnet's
+capability and validators evaluate those contributions and set weights. Reward distribution follows
+[Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus), whose consensus weights then
+help determine per-tempo [emissions](https://docs.learnbittensor.org/learn/emissions).
+
+## Distinction from Yuma Consensus
+
+gm on netuid 28 is registered with lightweight identity metadata and no published mechanism
+documentation. Yuma Consensus is the separate mechanism that converts validator weight submissions
+into emission shares each tempo
+([Yuma Consensus](https://docs.learnbittensor.org/learn/yuma-consensus),
+[Emission](https://docs.learnbittensor.org/learn/emissions)).
+
+- **Subnet 28 (gm)** — identity-record subnet with say-gm description.
+- **Yuma Consensus** — mechanism that turns validator weights into emission shares.
+
+## Reader Boundary
+
+Subnet 28 gm should not be read as generic Bittensor subnet documentation, confirmation that the
+subnet has a published, working mechanism, or a substitute for the subnet's own primary sources. It
+names the on-chain subnet registered at netuid 28 under the identity "gm"
+([Understanding Subnets](https://docs.learnbittensor.org/subnets/understanding-subnets),
+[Glossary: Netuid](https://docs.learnbittensor.org/resources/glossary#netuid)).
 
 ## Further Reading
 
